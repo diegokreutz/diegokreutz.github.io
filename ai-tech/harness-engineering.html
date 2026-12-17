@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness engineering na prática: guia didático com exemplos reais</title>
+<meta name="description" content="Guia interativo e didático sobre harness engineering: o que é, as três camadas, o loop do agente, feedforward e feedback, guards, hooks e as nove fases que construíram o harness do Go Barber, com os casos reais Mandato e SecureCore. Baseado na série em vídeo de Diego Santos, com um mini-harness completo para montar e testar no seu computador.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --papel: #f6f2ec;
+    --papel-2: #efe9e1;
+    --cartao: #fffdf9;
+    --tinta: #1d1d1f;
+    --tinta-2: #4a4a4f;
+    --laranja: #b83a14;
+    --laranja-vivo: #e0552a;
+    --azul: #1f4fbf;
+    --azul-claro: #dbe5fb;
+    --verde: #1e7a46;
+    --verde-claro: #dcf1e4;
+    --vermelho-claro: #fbe1d8;
+    --codigo: #1b1d23;
+    --codigo-texto: #e8e6e3;
+    --borda: #2b2b2e;
+    --raio: 14px;
+    --sombra: 0 10px 30px rgba(29, 29, 31, 0.12);
+    --largura: 72rem;
+    --mao: "Comic Neue", "Segoe Print", "Bradley Hand", "Chalkboard SE", ui-rounded, system-ui, sans-serif;
+    --texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--texto);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--tinta);
+    background: var(--papel);
+    overflow-wrap: break-word;
+  }
+  a { color: var(--azul); }
+  :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+  .pular { position: absolute; left: -999px; top: 0; background: var(--tinta); color: #fff; padding: 0.5rem 1rem; z-index: 50; }
+  .pular:focus { left: 1rem; top: 1rem; }
+
+  /* Navegação */
+  .topo {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246, 242, 236, 0.94);
+    border-bottom: 1px solid #d9d2c7;
+    backdrop-filter: blur(6px);
+  }
+  .topo__dentro { max-width: var(--largura); margin: 0 auto; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between; }
+  .topo__marca { font-family: var(--mao); font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--tinta); }
+  .topo__lista { list-style: none; display: none; margin: 0; padding: 0; overflow-x: auto; white-space: nowrap; }
+  .topo__lista li { margin-left: 0.85rem; }
+  .topo__lista a { text-decoration: none; color: var(--tinta-2); font-size: 0.9rem; }
+  .topo__lista a:hover { color: var(--laranja); }
+  .progresso { height: 3px; background: var(--laranja-vivo); width: 0; }
+  @media (min-width: 60rem) { .topo__lista { display: flex; } }
+
+  /* Estrutura */
+  .faixa { max-width: var(--largura); margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+  section.bloco { padding-top: 4rem; padding-bottom: 2rem; scroll-margin-top: 4rem; }
+  h1, h2, h3 { font-family: var(--mao); line-height: 1.2; }
+  h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: 0.5rem 0 1rem; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.35rem; margin: 1.5rem 0 0.5rem; }
+  .sublinhado { background-image: linear-gradient(transparent 82%, rgba(31, 79, 191, 0.35) 82%); }
+  .etiqueta {
+    display: inline-block; font-family: var(--mao); color: var(--laranja);
+    border: 2px solid var(--laranja-vivo); border-radius: 999px; padding: 0.1rem 0.8rem; font-size: 0.95rem;
+  }
+  .lead { font-size: 1.2rem; color: var(--tinta-2); max-width: 46rem; }
+  .grade { display: grid; gap: 1rem; }
+  @media (min-width: 48rem) {
+    .grade--2 { grid-template-columns: 1fr 1fr; }
+    .grade--3 { grid-template-columns: repeat(3, 1fr); }
+  }
+  .cartao {
+    background: var(--cartao); border: 2px solid var(--borda); border-radius: var(--raio);
+    padding: 1rem 1.25rem; box-shadow: 3px 3px 0 var(--borda);
+  }
+  .cartao h3 { margin-top: 0; }
+  .nota {
+    border-left: 4px solid var(--azul); background: var(--azul-claro);
+    padding: 0.75rem 1rem; border-radius: 0 var(--raio) var(--raio) 0; margin: 1rem 0;
+  }
+  .nota--alerta { border-left-color: var(--laranja-vivo); background: var(--vermelho-claro); }
+  .nota strong { font-family: var(--mao); }
+  .botao {
+    font: inherit; font-family: var(--mao); font-weight: 700; cursor: pointer;
+    background: var(--cartao); color: var(--tinta); border: 2px solid var(--borda); border-radius: 10px;
+    padding: 0.45rem 1rem; box-shadow: 2px 2px 0 var(--borda); transition: transform 0.1s;
+  }
+  .botao:hover { transform: translate(-1px, -1px); }
+  .botao:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--borda); }
+  .botao--forte { background: var(--tinta); color: #fff; }
+  .botao[aria-pressed="true"] { background: var(--azul); color: #fff; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  pre {
+    background: var(--codigo); color: var(--codigo-texto); border-radius: 10px; padding: 1rem;
+    overflow-x: auto; font-family: var(--mono); font-size: 0.9rem; line-height: 1.5; position: relative;
+  }
+  code { font-family: var(--mono); font-size: 0.92em; }
+  :not(pre) > code { background: var(--papel-2); padding: 0.05rem 0.35rem; border-radius: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Herói com pilha 3D */
+  .heroi { padding-top: 3rem; display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 60rem) { .heroi { grid-template-columns: 1.1fr 1fr; } }
+  .heroi__frase { font-family: var(--mao); font-size: 1.5rem; color: var(--laranja); margin: 0.5rem 0 1rem; }
+  .palco { perspective: 1100px; height: 24rem; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; position: relative; }
+  .palco:active { cursor: grabbing; }
+  .pilha { position: relative; width: 17rem; height: 17rem; transform-style: preserve-3d; transition: transform 0.08s linear; }
+  .placa {
+    position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: flex-start; justify-content: center;
+    font-family: var(--mao); font-weight: 700; border: 3px solid var(--borda); padding-top: 0.6rem;
+    transform-style: preserve-3d; cursor: pointer; transition: transform 0.6s, box-shadow 0.3s;
+    color: var(--tinta); font-size: 1.05rem;
+  }
+  .placa--seu { background: rgba(224, 85, 42, 0.18); border-color: var(--laranja-vivo); }
+  .placa--ferramenta { inset: 2.2rem; background: rgba(255, 253, 249, 0.9); align-items: flex-end; padding-top: 0; padding-bottom: 0.6rem; }
+  .placa--modelo { inset: 4.6rem; background: rgba(31, 79, 191, 0.2); border-color: var(--azul); align-items: center; padding-top: 0; color: var(--azul); }
+  .placa.ativa { box-shadow: 0 0 0 6px rgba(31, 79, 191, 0.35); }
+  .palco__dica { position: absolute; bottom: 0.25rem; left: 0; right: 0; text-align: center; font-size: 0.9rem; color: var(--tinta-2); }
+  .camada-info { min-height: 8rem; }
+
+  /* Loop */
+  .loop { display: grid; gap: 1.5rem; }
+  @media (min-width: 52rem) { .loop { grid-template-columns: 22rem 1fr; } }
+  .roda { position: relative; width: 20rem; height: 20rem; max-width: 100%; margin: 0 auto; }
+  .roda svg { width: 100%; height: 100%; }
+  .no {
+    position: absolute; width: 7.5rem; transform: translate(-50%, -50%); text-align: center;
+    background: var(--cartao); border: 2px solid var(--borda); border-radius: 10px; padding: 0.3rem;
+    font-family: var(--mao); font-size: 0.95rem; transition: background 0.3s, transform 0.3s;
+  }
+  .no.ativo { background: var(--azul); color: #fff; transform: translate(-50%, -50%) scale(1.12); }
+  .roda__centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-family: var(--mao); }
+  .roda__centro strong { display: block; font-size: 2rem; }
+  .registro { background: var(--codigo); color: var(--codigo-texto); font-family: var(--mono); font-size: 0.88rem; border-radius: 10px; padding: 1rem; min-height: 14rem; max-height: 20rem; overflow-y: auto; }
+  .registro p { margin: 0 0 0.35rem; }
+  .registro .ok { color: #8fe0a9; }
+  .registro .ruim { color: #ffab91; }
+
+  /* Fluxo de setas */
+  .fluxo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
+  .fluxo__passo { border: 2px solid var(--borda); border-radius: 10px; padding: 0.5rem 0.9rem; background: var(--cartao); font-family: var(--mao); opacity: 0.25; transition: opacity 0.5s, transform 0.5s; }
+  .fluxo__passo small { display: block; font-family: var(--texto); font-size: 0.8rem; color: var(--tinta-2); }
+  .fluxo__passo.visivel { opacity: 1; transform: translateY(-3px); }
+  .fluxo__passo--erro { border-color: var(--laranja-vivo); color: var(--laranja); }
+  .fluxo__passo--trava { border-color: var(--azul); color: var(--azul); }
+  .fluxo__seta { font-size: 1.4rem; color: var(--tinta-2); }
+
+  /* Cartões que viram (3D) */
+  .vira { perspective: 1000px; min-height: 22rem; }
+  .vira__dentro { position: relative; width: 100%; height: 100%; min-height: 22rem; transform-style: preserve-3d; transition: transform 0.8s; }
+  .vira.virado .vira__dentro { transform: rotateY(180deg); }
+  .vira__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow-y: auto; }
+  .vira__verso { transform: rotateY(180deg); }
+  .numeros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 1rem 0; }
+  .numero strong { display: block; font-family: var(--mao); font-size: 2.2rem; line-height: 1; color: var(--azul); }
+  .numero:nth-child(even) strong { color: var(--laranja); }
+  .numero span { font-size: 0.9rem; color: var(--tinta-2); }
+
+  /* Carrossel 3D das fases */
+  .carrossel { --w: 9.5rem; --r: 13.5rem; perspective: 1200px; height: 15rem; position: relative; margin: 1rem auto 0; overflow: hidden; }
+  @media (min-width: 40rem) { .carrossel { --w: 11rem; --r: 16rem; height: 16rem; } }
+  .anel { position: absolute; left: 50%; top: 1.5rem; width: var(--w); height: 11rem; margin-left: calc(var(--w) / -2); transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .fase {
+    position: absolute; inset: 0; border: 2px solid var(--borda); border-radius: var(--raio); background: var(--cartao);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font: inherit; cursor: pointer; backface-visibility: hidden; padding: 0.5rem;
+    font-family: var(--mao); color: var(--tinta);
+  }
+  .fase b { font-size: 2.6rem; line-height: 1; color: var(--azul); }
+  .fase.atual { border-color: var(--laranja-vivo); box-shadow: 0 0 0 4px rgba(224, 85, 42, 0.3); }
+  .fase__portao { font-size: 0.8rem; color: var(--tinta-2); font-family: var(--texto); }
+  .detalhe-fase { margin-top: 1rem; }
+  .detalhe-fase h3 { margin-top: 0; }
+
+  /* Régua de rigor */
+  .regua { width: 100%; accent-color: var(--azul); }
+  .regua-rotulos { display: flex; justify-content: space-between; font-family: var(--mao); font-size: 0.95rem; }
+
+  /* Lab de guards */
+  .codigo-lab { list-style: none; margin: 0; padding: 1rem; background: var(--codigo); color: var(--codigo-texto); border-radius: 10px; font-family: var(--mono); font-size: 0.86rem; overflow-x: auto; position: relative; }
+  .codigo-lab li { padding: 0.15rem 0.4rem; border-radius: 4px; white-space: pre; display: flex; justify-content: space-between; gap: 1rem; }
+  .codigo-lab li.acusada { background: rgba(224, 85, 42, 0.28); text-decoration: underline wavy #ff8a65; text-underline-offset: 4px; }
+  .codigo-lab li.limpa { background: rgba(30, 122, 70, 0.3); }
+  .codigo-lab .rotulo-guard { color: #ffab91; text-decoration: none; font-size: 0.8rem; }
+  .codigo-lab li.limpa .rotulo-guard { color: #8fe0a9; }
+  .saida { font-family: var(--mono); font-size: 0.88rem; background: var(--papel-2); border-radius: 10px; padding: 0.75rem 1rem; min-height: 3rem; }
+
+  /* Hook */
+  .caminhos { display: grid; gap: 0.5rem; }
+  @media (min-width: 40rem) { .caminhos { grid-template-columns: 1fr 1fr; } }
+  .caminho { text-align: left; font-family: var(--mono); font-size: 0.9rem; }
+  .caminho small { display: block; font-family: var(--texto); color: var(--tinta-2); }
+
+  /* Máquina de estados */
+  .estados { width: 100%; max-width: 40rem; height: auto; display: block; margin: 0 auto; }
+  .estados .caixa { fill: var(--cartao); stroke: var(--borda); stroke-width: 2.5; cursor: pointer; }
+  .estados .caixa--ini { stroke: var(--azul); }
+  .estados text { font-family: var(--mono); font-size: 15px; fill: var(--tinta); pointer-events: none; }
+  .estados .seta { stroke: var(--borda); stroke-width: 2; fill: none; marker-end: url(#ponta); }
+  .estados g:focus-visible .caixa, .estados g:hover .caixa { fill: var(--azul-claro); }
+
+  /* Checklist verify */
+  .verify li { list-style: none; font-family: var(--mono); }
+  .verify li::before { content: "○ "; color: #9a9a9a; }
+  .verify li.passou::before { content: "✓ "; color: #8fe0a9; }
+  .verify li.passou { color: #e8e6e3; }
+  .verify { padding: 1rem; margin: 0; background: var(--codigo); color: #9a9a9a; border-radius: 10px; }
+  .verde { font-family: var(--mao); font-size: 1.4rem; color: var(--verde); min-height: 2rem; }
+
+  /* Tabela */
+  .tabela-rolagem { overflow-x: auto; position: relative; }
+  table { border-collapse: collapse; width: 100%; background: var(--cartao); border: 2px solid var(--borda); border-radius: var(--raio); }
+  th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid #ddd5ca; vertical-align: top; }
+  thead th { font-family: var(--mao); background: var(--papel-2); }
+  td { min-width: 9rem; }
+
+  /* Quiz */
+  .pergunta { margin-bottom: 1rem; }
+  .pergunta fieldset { border: 2px solid var(--borda); border-radius: var(--raio); background: var(--cartao); padding: 1rem; }
+  .pergunta legend { font-weight: 700; padding: 0 0.4rem; }
+  .pergunta label { display: block; padding: 0.25rem 0; cursor: pointer; }
+  .retorno { font-weight: 600; min-height: 1.5rem; margin: 0.5rem 0 0; }
+  .retorno.certo { color: var(--verde); }
+  .retorno.errado { color: var(--laranja); }
+
+  /* Glossário */
+  dl.glossario { display: grid; gap: 0.75rem; }
+  @media (min-width: 48rem) { dl.glossario { grid-template-columns: 12rem 1fr; } }
+  dl.glossario dt { font-family: var(--mao); font-weight: 700; color: var(--azul); }
+  dl.glossario dd { margin: 0; }
+
+  /* Vídeo */
+  .credito { font-size: 1rem; color: var(--tinta-2); }
+  .video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--borda); border-radius: var(--raio); }
+  .capitulos { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .capitulos .botao { font-size: 0.95rem; }
+  .transcricao { max-height: 24rem; overflow-y: auto; background: var(--cartao); border: 1px solid #d9d2c7; border-radius: 10px; padding: 0.75rem 1rem; }
+  .transcricao p { margin: 0 0 0.4rem; }
+  .marca-tempo { font-family: var(--mono); font-size: 0.85rem; color: var(--azul); margin-right: 0.4rem; }
+  details > summary { cursor: pointer; font-family: var(--mao); font-weight: 700; margin: 0.5rem 0; }
+
+  /* Demos dos bugs */
+  article.cartao + article.cartao { margin-top: 1.25rem; }
+  .compara { display: grid; gap: 0.75rem; margin: 0.75rem 0; }
+  @media (min-width: 40rem) { .compara { grid-template-columns: 1fr 1fr; } }
+  .compara > div { background: var(--papel-2); border-radius: 10px; padding: 0.75rem 1rem; }
+  .compara h4 { margin: 0 0 0.35rem; font-family: var(--mao); font-size: 1.05rem; }
+  .compara code { white-space: pre-wrap; }
+  .res-ok { color: var(--verde); font-weight: 700; }
+  .res-ruim { color: var(--laranja); font-weight: 700; }
+  .linha-tempo { position: relative; height: 6rem; background: var(--papel-2); border-radius: 10px; margin: 1rem 0 0.25rem; overflow: hidden; }
+  .barra { position: absolute; height: 2.1rem; border: 2px solid var(--borda); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; overflow: hidden; transition: left 0.2s, width 0.2s; }
+  .barra--a { top: 0.6rem; background: var(--azul-claro); }
+  .barra--b { top: 3.3rem; background: var(--verde-claro); }
+  .barra--b.conflito { background: var(--vermelho-claro); border-color: var(--laranja-vivo); }
+  .regua-horas { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.8rem; color: var(--tinta-2); }
+  .campo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.75rem 0; }
+  .campo input[type="range"] { flex: 1 1 14rem; accent-color: var(--azul); }
+  .campo select { font: inherit; padding: 0.2rem 0.4rem; border: 2px solid var(--borda); border-radius: 8px; background: var(--cartao); }
+
+  /* Arquivos do tutorial */
+  .arquivo { margin: 1.25rem 0; }
+  .arquivo__topo { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--borda); color: #fff; font-family: var(--mono); font-size: 0.85rem; padding: 0.35rem 0.5rem 0.35rem 0.9rem; border-radius: 10px 10px 0 0; }
+  .arquivo pre { margin: 0; border-radius: 0 0 10px 10px; }
+  .botao--mini { font-size: 0.85rem; padding: 0.15rem 0.7rem; box-shadow: none; }
+  .arvore { background: var(--cartao); color: var(--tinta); border: 2px solid var(--borda); }
+  .passos-tutorial { counter-reset: passo; padding-left: 0; list-style: none; }
+  .passos-tutorial > li { counter-increment: passo; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
+  .passos-tutorial > li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--azul); color: #fff; font-family: var(--mao); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .esperado { border-left: 4px solid var(--verde); background: var(--verde-claro); padding: 0.5rem 0.9rem; border-radius: 0 10px 10px 0; }
+
+  .rodape { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid #d9d2c7; color: var(--tinta-2); font-size: 0.95rem; }
+
+  /* Aparição ao rolar */
+  .surge { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+  .surge.visto { opacity: 1; transform: none; }
+  .sem-js .surge { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    .surge { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="sem-js">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo__dentro">
+    <a class="topo__marca" href="#inicio">harness engineering</a>
+    <nav aria-label="Seções">
+      <ul class="topo__lista">
+        <li><a href="#video">Vídeo</a></li>
+        <li><a href="#conceito">Conceito</a></li>
+        <li><a href="#loop">Loop</a></li>
+        <li><a href="#guiar">Guiar e corrigir</a></li>
+        <li><a href="#casos">Casos</a></li>
+        <li><a href="#fases">9 fases</a></li>
+        <li><a href="#laboratorio">Laboratório</a></li>
+        <li><a href="#bugs">Bugs</a></li>
+        <li><a href="#produto">Produto</a></li>
+        <li><a href="#comecar">Mão na massa</a></li>
+        <li><a href="#erros">Erros comuns</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</header>
+
+<main id="conteudo">
+  <!-- Herói -->
+  <section class="faixa heroi" id="inicio" aria-labelledby="titulo">
+    <div>
+      <span class="etiqueta">guia didático e interativo</span>
+      <h1 id="titulo">Harness engineering: <span class="sublinhado">o modelo propõe, o ambiente verifica e decide</span></h1>
+      <p class="heroi__frase">Harness não é só prompt. É engenharia de verificação.</p>
+      <p class="lead">Cursor, Claude Code e Codex podem usar o mesmo modelo de IA e entregar resultados muito diferentes. O que muda o resultado é o <strong>harness</strong>: tudo o que fica em volta do modelo. Este guia explica o conceito do zero e mostra, passo a passo, como um harness completo foi construído para um projeto real. No fim, você monta e testa um mini-harness no seu computador.</p>
+      <p class="credito">Baseado na série em vídeo <cite>Harness engineering: série completa</cite>, de <strong>Diego Santos</strong>.</p>
+      <div class="botoes">
+        <a class="botao botao--forte" href="#conceito">Começar pelo conceito</a>
+        <a class="botao" href="#video">Assistir ao vídeo</a>
+        <a class="botao" href="#comecar">Ir para a prática</a>
+      </div>
+    </div>
+    <div>
+      <div class="palco" id="palco" role="group" aria-label="Pilha 3D com as três camadas do harness. Arraste para girar ou use os botões das camadas.">
+        <div class="pilha" id="pilha">
+          <button type="button" class="placa placa--seu" data-camada="seu" aria-label="Camada: o seu harness">o seu harness</button>
+          <button type="button" class="placa placa--ferramenta" data-camada="ferramenta" aria-label="Camada: harness da ferramenta">harness da ferramenta</button>
+          <button type="button" class="placa placa--modelo" data-camada="modelo" aria-label="Camada: o modelo">Modelo</button>
+        </div>
+        <p class="palco__dica" aria-hidden="true">arraste para girar · toque numa camada</p>
+      </div>
+      <div class="cartao camada-info" id="camada-info" aria-live="polite">
+        <h2 class="sr">Camada selecionada</h2>
+        <p><strong>Toque numa camada</strong> da pilha para ver o que ela contém. São três, uma dentro da outra: o modelo, o harness da ferramenta e o seu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vídeo -->
+  <section class="faixa bloco surge" id="video" aria-labelledby="t-video">
+    <span class="etiqueta">o vídeo · Diego Santos</span>
+    <h2 id="t-video">Assista primeiro: a série completa em 8 minutos e meio</h2>
+    <p class="lead">Este guia nasceu do vídeo <cite>Harness engineering: série completa</cite>, criado por <strong>Diego Santos</strong>. Os casos Mandato e SecureCore, o projeto Go Barber, a skill <code>harness-bootstrap</code> e os números citados aqui são todos do trabalho dele. O guia acrescenta explicações, simulações e um tutorial prático.</p>
+    <figure>
+      <video class="video" id="player" controls preload="metadata" playsinline width="1280" height="720">
+        <source src="harness-engineering-serie-completa.mp4" type="video/mp4">
+        <track kind="captions" src="harness-engineering.vtt" srclang="pt-BR" label="Português">
+        Seu navegador não reproduz vídeo. <a href="harness-engineering-serie-completa.mp4">Baixe o arquivo do vídeo</a>.
+      </video>
+      <figcaption class="credito">Vídeo: <strong>Diego Santos</strong>. Legendas geradas a partir da fala do vídeo.</figcaption>
+    </figure>
+    <h3>Capítulos</h3>
+    <ul class="capitulos" id="capitulos">
+      <li><button type="button" class="botao" data-tempo="0">00:00 · Mandato</button></li>
+      <li><button type="button" class="botao" data-tempo="55">00:55 · SecureCore</button></li>
+      <li><button type="button" class="botao" data-tempo="98">01:38 · O que é harness</button></li>
+      <li><button type="button" class="botao" data-tempo="153">02:33 · Go Barber: as 9 fases</button></li>
+      <li><button type="button" class="botao" data-tempo="354">05:54 · Na prática</button></li>
+      <li><button type="button" class="botao" data-tempo="400">06:40 · O produto</button></li>
+    </ul>
+    <details>
+      <summary>Ler a transcrição completa do vídeo</summary>
+      <div class="transcricao"><p><span class="marca-tempo">00:04</span> Mandato. Uma plataforma acadêmica e simulada, onde agentes de IA operam carteiras de ações sozinhos.</p>
+<p><span class="marca-tempo">00:11</span> A regra. O modelo propõe, o ambiente verifica e decide.</p>
+<p><span class="marca-tempo">00:16</span> 16 decisões do agente foram barradas por regras de segurança.</p>
+<p><span class="marca-tempo">00:21</span> Na construção, o harness travou o próprio agente.</p>
+<p><span class="marca-tempo">00:24</span> Regras proíbem atalhos. Um hook protege os sensores.</p>
+<p><span class="marca-tempo">00:28</span> E cada decisão vira documento. Cada erro vira trava.</p>
+<p><span class="marca-tempo">00:32</span> Um bug que silenciou compras virou a regra R13. E não volta mais.</p>
+<p><span class="marca-tempo">00:38</span> Resultado? Mais de 880 testes.</p>
+<p><span class="marca-tempo">00:42</span> 10 mil cenários sem nenhuma violação.</p>
+<p><span class="marca-tempo">00:45</span> E uma contabilidade que fecha no centavo.</p>
+<p><span class="marca-tempo">00:55</span> SecureCore. Uma plataforma de identidade segura, pronta até para agentes de IA.</p>
+<p><span class="marca-tempo">01:01</span> Aqui, o harness guarda a memória do projeto.</p>
+<p><span class="marca-tempo">01:04</span> 23 decisões, 16 modelos de ameaça e 203 regras.</p>
+<p><span class="marca-tempo">01:11</span> A IA só carrega as regras do que vai editar.</p>
+<p><span class="marca-tempo">01:13</span> E não pode mexer em segredos nem nos próprios sensores.</p>
+<p><span class="marca-tempo">01:17</span> 22 guards varrem o código.</p>
+<p><span class="marca-tempo">01:20</span> Se um erro se repete, vira guard.</p>
+<p><span class="marca-tempo">01:22</span> Resultado? 1.590 testes, zero falhas e 13 vulnerabilidades encontradas e corrigidas.</p>
+<p><span class="marca-tempo">01:38</span> Cursor, Claude Code e Codex podem usar o mesmo modelo.</p>
+<p><span class="marca-tempo">01:42</span> O que muda o resultado é o harness.</p>
+<p><span class="marca-tempo">01:45</span> Tudo o que fica em volta dele.</p>
+<p><span class="marca-tempo">01:47</span> São três camadas.</p>
+<p><span class="marca-tempo">01:48</span> O modelo, o harness da ferramenta e o seu, com arquivos de instrução, skills e hooks.</p>
+<p><span class="marca-tempo">01:55</span> Por dentro, é um loop.</p>
+<p><span class="marca-tempo">01:57</span> Montar o contexto, raciocinar, chamar uma tool, ler o resultado e repetir, até um limite.</p>
+<p><span class="marca-tempo">02:04</span> O contexto vem de memórias e instruções.</p>
+<p><span class="marca-tempo">02:06</span> E o próprio agente busca o que precisa.</p>
+<p><span class="marca-tempo">02:09</span> A segurança vem antes da ação.</p>
+<p><span class="marca-tempo">02:11</span> Permissões e aprovação humana.</p>
+<p><span class="marca-tempo">02:14</span> E o que mais falta?</p>
+<p><span class="marca-tempo">02:15</span> Instruções guiam antes.</p>
+<p><span class="marca-tempo">02:17</span> Testes e revisão corrigem depois.</p>
+<p><span class="marca-tempo">02:20</span> Sem os dois, o agente repete erros.</p>
+<p><span class="marca-tempo">02:22</span> harness não é só prompt.</p>
+<p><span class="marca-tempo">02:25</span> É engenharia de verificação.</p>
+<p><span class="marca-tempo">02:33</span> Antes de escrever uma linha de código, existe uma etapa que decide se um agente de inteligência artificial vai acertar ou improvisar.</p>
+<p><span class="marca-tempo">02:41</span> O harness.</p>
+<p><span class="marca-tempo">02:42</span> Aqui, a skill harness-bootstrap constrói um harness completo para um projeto real, o Go Barber, peça por peça.</p>
+<p><span class="marca-tempo">02:51</span> A skill é um roteiro de nove fases.</p>
+<p><span class="marca-tempo">02:53</span> Cada fase termina num portão.</p>
+<p><span class="marca-tempo">02:56</span> Só se avança quando a verificação passa.</p>
+<p><span class="marca-tempo">02:59</span> Tudo começa com uma única pergunta.</p>
+<p><span class="marca-tempo">03:01</span> Do que se trata o projeto?</p>
+<p><span class="marca-tempo">03:03</span> A resposta?</p>
+<p><span class="marca-tempo">03:04</span> Agendamento online para barbearias.</p>
+<p><span class="marca-tempo">03:06</span> Com várias unidades, clientes que reservam pelo celular sem login e nenhum horário duplicado.</p>
+<p><span class="marca-tempo">03:13</span> Antes de falar de tecnologia, a skill faz um sparring de negócio.</p>
+<p><span class="marca-tempo">03:17</span> E se dois clientes pedirem o mesmo horário ao mesmo tempo?</p>
+<p><span class="marca-tempo">03:20</span> Até quando o cliente pode cancelar?</p>
+<p><span class="marca-tempo">03:23</span> E se o preço mudar depois da reserva?</p>
+<p><span class="marca-tempo">03:25</span> Cada resposta vira uma regra de negócio, salva no brief do projeto.</p>
+<p><span class="marca-tempo">03:30</span> Com isso, ela monta um plano e calibra o rigor para um produto comercial.</p>
+<p><span class="marca-tempo">03:35</span> Nada é gerado sem confirmação.</p>
+<p><span class="marca-tempo">03:37</span> Na segunda fase, cada decisão cara de reverter vira um registro, oito no total.</p>
+<p><span class="marca-tempo">03:43</span> Por que um monorepo?</p>
+<p><span class="marca-tempo">03:45</span> Por que cada barbearia fica isolada no banco de dados?</p>
+<p><span class="marca-tempo">03:48</span> E por que o horário duplicado é impedido pelo próprio banco e não pelo código?</p>
+<p><span class="marca-tempo">03:53</span> Na terceira fase, o produto é dividido em quatro serviços, cada um dono dos seus dados.</p>
+<p><span class="marca-tempo">03:59</span> Organização, catálogo, agendamento e métricas.</p>
+<p><span class="marca-tempo">04:03</span> Então nasce o esqueleto.</p>
+<p><span class="marca-tempo">04:05</span> O arquivo de entrada, que todo agente lê primeiro, tem só 416 tokens.</p>
+<p><span class="marca-tempo">04:11</span> Quem é o projeto, o ciclo de trabalho obrigatório e as regras que valem em qualquer lugar.</p>
+<p><span class="marca-tempo">04:16</span> Na quinta fase, surgem 65 regras.</p>
+<p><span class="marca-tempo">04:20</span> Cada uma diz onde vale, de onde veio e, principalmente, como é verificada.</p>
+<p><span class="marca-tempo">04:26</span> Regra sem verificação é recusada.</p>
+<p><span class="marca-tempo">04:29</span> Antes de editar um arquivo, o agente pede só as regras daquele caminho.</p>
+<p><span class="marca-tempo">04:34</span> No pior caso, 573 tokens, em vez de mais de 3 mil.</p>
+<p><span class="marca-tempo">04:39</span> Na sexta fase, vêm os guards.</p>
+<p><span class="marca-tempo">04:41</span> 20 scanners que leem o código e acusam erros concretos.</p>
+<p><span class="marca-tempo">04:45</span> Um serviço importando o código de outro.</p>
+<p><span class="marca-tempo">04:48</span> A barbearia vindo do corpo da requisição.</p>
+<p><span class="marca-tempo">04:51</span> Dinheiro guardado com casas decimais quebradas.</p>
+<p><span class="marca-tempo">04:54</span> O dia de hoje calculado no fuso errado.</p>
+<p><span class="marca-tempo">04:57</span> Cada guard é testado contra um exemplo errado, que precisa pegar.</p>
+<p><span class="marca-tempo">05:01</span> E um certo, que não pode acusar.</p>
+<p><span class="marca-tempo">05:03</span> Na sétima fase, a skill gera outras skills, específicas do projeto.</p>
+<p><span class="marca-tempo">05:08</span> Como construir o back-end.</p>
+<p><span class="marca-tempo">05:10</span> Como desenhar telas sem cara de interface genérica.</p>
+<p><span class="marca-tempo">05:13</span> E como revisar isolamento, privacidade e novos serviços.</p>
+<p><span class="marca-tempo">05:17</span> Na oitava fase, as proteções.</p>
+<p><span class="marca-tempo">05:20</span> O agente não edita o que o governa.</p>
+<p><span class="marca-tempo">05:22</span> Segredos, pipeline, hooks, os próprios guards e as decisões aceitas.</p>
+<p><span class="marca-tempo">05:29</span> Um hook intercepta cada edição e bloqueia o caminho proibido antes que ele seja tocado.</p>
+<p><span class="marca-tempo">05:34</span> Commit ou push?</p>
+<p><span class="marca-tempo">05:36</span> Só quando alguém pede.</p>
+<p><span class="marca-tempo">05:38</span> Por fim, o primeiro fluxo real.</p>
+<p><span class="marca-tempo">05:41</span> A reserva pública.</p>
+<p><span class="marca-tempo">05:43</span> Estados do agendamento.</p>
+<p><span class="marca-tempo">05:44</span> Horário no fuso da unidade.</p>
+<p><span class="marca-tempo">05:46</span> Link de cancelamento seguro.</p>
+<p><span class="marca-tempo">05:48</span> E conflito de agenda virando uma mensagem clara.</p>
+<p><span class="marca-tempo">05:52</span> 23 testes passando.</p>
+<p><span class="marca-tempo">05:54</span> E na prática?</p>
+<p><span class="marca-tempo">05:55</span> Durante a própria construção, o harness pegou três erros.</p>
+<p><span class="marca-tempo">05:59</span> Uma regra sem verificação, um falso positivo num guard e regras demais para um único arquivo.</p>
+<p><span class="marca-tempo">06:06</span> Depois, simulamos um agente descuidado.</p>
+<p><span class="marca-tempo">06:09</span> Três guards acusaram na hora.</p>
+<p><span class="marca-tempo">06:11</span> Ele tentou editar o próprio guard.</p>
+<p><span class="marca-tempo">06:13</span> Bloqueado.</p>
+<p><span class="marca-tempo">06:15</span> No fim, um único comando roda tudo.</p>
+<p><span class="marca-tempo">06:18</span> Regras, guards, testes e proteções.</p>
+<p><span class="marca-tempo">06:21</span> harness verde.</p>
+<p><span class="marca-tempo">06:23</span> E só então, o trabalho está pronto.</p>
+<p><span class="marca-tempo">06:25</span> Esse é o ponto.</p>
+<p><span class="marca-tempo">06:26</span> O harness vem antes do código.</p>
+<p><span class="marca-tempo">06:29</span> E cada erro que se repete, vira uma nova trava.</p>
+<p><span class="marca-tempo">06:40</span> Depois do harness, o produto.</p>
+<p><span class="marca-tempo">06:43</span> Este é o Go Barber funcionando de verdade.</p>
+<p><span class="marca-tempo">06:46</span> Construído em cima de tudo o que a skill definiu.</p>
+<p><span class="marca-tempo">06:49</span> A página inicial vende a promessa em uma frase.</p>
+<p><span class="marca-tempo">06:52</span> Agenda cheia.</p>
+<p><span class="marca-tempo">06:53</span> Sem trocar mensagem o dia inteiro.</p>
+<p><span class="marca-tempo">06:56</span> E já mostra o que importa.</p>
+<p><span class="marca-tempo">06:57</span> Agenda que ninguém atropela e reserva em 30 segundos.</p>
+<p><span class="marca-tempo">07:01</span> Na área logada, o dono abre o painel e vê o negócio da semana.</p>
+<p><span class="marca-tempo">07:06</span> Faturamento realizado, faturamento previsto, agendamentos e taxa de ocupação.</p>
+<p><span class="marca-tempo">07:12</span> Com o gráfico dia a dia.</p>
+<p><span class="marca-tempo">07:14</span> A agenda mostra o dia, a semana ou o mês.</p>
+<p><span class="marca-tempo">07:17</span> Cada atendimento ocupa o tempo real do serviço.</p>
+<p><span class="marca-tempo">07:20</span> E o banco de dados garante que dois clientes nunca fiquem no mesmo horário.</p>
+<p><span class="marca-tempo">07:25</span> No catálogo, cada serviço tem duração e preço.</p>
+<p><span class="marca-tempo">07:28</span> O valor é guardado em centavos, então a conta sempre fecha.</p>
+<p><span class="marca-tempo">07:32</span> Na disponibilidade, a barbearia define abertura, fechamento e pausas de cada dia.</p>
+<p><span class="marca-tempo">07:38</span> O que muda aqui aparece na hora para o cliente.</p>
+<p><span class="marca-tempo">07:42</span> Agora, o lado do cliente.</p>
+<p><span class="marca-tempo">07:44</span> Pelo link público, ele escolhe os serviços.</p>
+<p><span class="marca-tempo">07:47</span> E o sistema soma tempo e valor sozinho.</p>
+<p><span class="marca-tempo">07:50</span> Barba e corte.</p>
+<p><span class="marca-tempo">07:51</span> Uma hora e dez, R$ 85.</p>
+<p><span class="marca-tempo">07:53</span> Depois, escolhe o horário.</p>
+<p><span class="marca-tempo">07:55</span> Só aparecem blocos contínuos que cabem no serviço, sempre no fuso da barbearia, com o próximo horário livre em destaque.</p>
+<p><span class="marca-tempo">08:03</span> Para confirmar, basta nome e WhatsApp, sem cadastro e sem senha.</p>
+<p><span class="marca-tempo">08:08</span> Quem agenda, entra sozinho na base de clientes, com frequência e última visita,</p>
+<p><span class="marca-tempo">08:13</span> para a barbearia saber quem é fiel e quem sumiu.</p>
+<p><span class="marca-tempo">08:16</span> Cada tela segue uma regra do harness.</p>
+<p><span class="marca-tempo">08:19</span> Agenda sem sobreposição, horário no fuso certo, dinheiro sem erro de centavo e reserva sem login.</p>
+<p><span class="marca-tempo">08:27</span> O harness veio antes e o produto veio certo.</p></div>
+    </details>
+  </section>
+
+  <!-- Conceito -->
+  <section class="faixa bloco surge" id="conceito" aria-labelledby="t-conceito">
+    <span class="etiqueta">Parte 1</span>
+    <h2 id="t-conceito">O que é harness</h2>
+    <p class="lead">Harness, em inglês, é o arreio: o conjunto de correias que conduz a força de um cavalo para onde ela é útil. Em IA, é tudo o que conduz a força do modelo: instruções, ferramentas, memória, permissões, testes, verificadores e travas.</p>
+    <div class="grade grade--3">
+      <div class="cartao">
+        <h3>1. O modelo</h3>
+        <p>O cérebro que raciocina e propõe ações. É o mesmo em várias ferramentas. Sozinho, ele não lê seu projeto, não roda testes e não sabe as regras do seu negócio.</p>
+      </div>
+      <div class="cartao">
+        <h3>2. O harness da ferramenta</h3>
+        <p>O que o Cursor, o Claude Code ou o Codex põem em volta do modelo: o loop de execução, as tools (ler arquivo, rodar comando, buscar), o controle de permissões e a forma de montar o contexto.</p>
+      </div>
+      <div class="cartao">
+        <h3>3. O seu harness</h3>
+        <p>O que você escreve para o seu projeto: arquivos de instrução (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursorrules</code>), skills e hooks. É aqui que você tem controle total, e é aqui que este guia se concentra.</p>
+      </div>
+    </div>
+    <p class="nota"><strong>A ideia central:</strong> o modelo propõe; o ambiente verifica e decide. Uma sugestão do agente só vira código aceito depois de passar por regras, scanners, testes e proteções que não dependem da "boa vontade" do modelo.</p>
+    <h3>Pedir não é garantir</h3>
+    <p>A diferença entre um prompt e um harness fica clara lado a lado. O prompt <em>pede</em>, e o modelo pode esquecer, entender errado ou achar um atalho. O harness <em>garante</em>, com algo que roda sozinho e diz sim ou não.</p>
+    <div class="tabela-rolagem">
+      <table>
+        <caption class="sr">Comparação entre pedir no prompt e garantir no harness</caption>
+        <thead><tr><th scope="col">Só no prompt (pede)</th><th scope="col">No harness (garante)</th><th scope="col">O que acontece se o agente errar</th></tr></thead>
+        <tbody>
+          <tr><td>"Use centavos para dinheiro."</td><td>Guard <code>no-float-money</code> varre o código</td><td><code>preco = 85.5</code> é acusado e o trabalho não fecha</td></tr>
+          <tr><td>"Não mexa nos testes."</td><td>Hook bloqueia edição em <code>harness/</code> e nos sensores</td><td>A edição é negada antes de acontecer (exit 2)</td></tr>
+          <tr><td>"Rode os testes antes de terminar."</td><td>Um comando, <code>verify</code>, também roda no CI</td><td>O "pronto" só vale com tudo verde</td></tr>
+          <tr><td>"Cuidado com o fuso horário."</td><td>Guard <code>utc-date-slice</code> e teste da regra</td><td>"Hoje" calculado em UTC é acusado</td></tr>
+          <tr><td>"Não deixe horário duplicado."</td><td>Restrição no banco (ADR-0005) e teste</td><td>O banco recusa a segunda reserva; a tela mostra 409</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota"><strong>Analogia:</strong> pedir no prompt é como colar um aviso "não ultrapasse 60 km/h" no painel do carro. O harness é o limitador de velocidade, o radar e o guard-rail. O aviso ajuda; os outros funcionam mesmo quando alguém não lê o aviso.</p>
+    <p><small>Modelo de camadas: Birgitta Böckeler, martinfowler.com.</small></p>
+  </section>
+
+  <!-- Loop -->
+  <section class="faixa bloco surge" id="loop" aria-labelledby="t-loop">
+    <span class="etiqueta">Parte 2</span>
+    <h2 id="t-loop">Por dentro, é um loop</h2>
+    <p class="lead">Todo agente de código funciona do mesmo jeito: monta o contexto, raciocina, chama uma tool, lê o resultado e repete, até terminar ou atingir um limite. Rode o loop abaixo e acompanhe um exemplo concreto.</p>
+    <div class="loop">
+      <div>
+        <div class="roda" id="roda">
+          <svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="118" fill="none" stroke="#2b2b2e" stroke-width="2" stroke-dasharray="6 8"/></svg>
+          <div class="roda__centro"><strong id="volta">0</strong>volta de 8</div>
+        </div>
+        <div class="botoes">
+          <button type="button" class="botao" id="loop-passo">Um passo</button>
+          <button type="button" class="botao botao--forte" id="loop-rodar">Rodar até o fim</button>
+          <button type="button" class="botao" id="loop-zerar">Recomeçar</button>
+        </div>
+      </div>
+      <div>
+        <p><strong>Tarefa de exemplo:</strong> "o teste de reserva duplicada está falhando; corrija".</p>
+        <div class="registro" id="registro" aria-live="polite"><p>Clique em "Um passo" para começar.</p></div>
+      </div>
+    </div>
+    <h3>De onde vem o contexto</h3>
+    <div class="grade grade--3">
+      <div class="cartao"><h3>Procedural</h3><p><em>Como agir.</em> Instruções e skills: "rode os testes antes de dizer que terminou", "use o padrão de camadas".</p></div>
+      <div class="cartao"><h3>Semântica</h3><p><em>O que é verdade.</em> Decisões registradas (ADRs), regras de negócio, glossário: "o valor é guardado em centavos".</p></div>
+      <div class="cartao"><h3>Episódica</h3><p><em>O que aconteceu.</em> Memória de erros e correções anteriores: "o bug P49 silenciou compras".</p></div>
+    </div>
+    <p class="nota">Além disso, o próprio agente busca sob demanda o que precisa: lê arquivos, usa <code>grep</code> e consulta a web. Um bom harness não despeja tudo no contexto; ele entrega o essencial e deixa o agente buscar o resto.</p>
+    <p class="nota nota--alerta"><strong>Segurança vem antes da ação:</strong> permissões (o que o agente pode tocar) e aprovação humana (o que precisa de um "sim" de alguém) são checadas antes de a tool rodar, não depois.</p>
+  </section>
+
+  <!-- Guiar e corrigir -->
+  <section class="faixa bloco surge" id="guiar" aria-labelledby="t-guiar">
+    <span class="etiqueta">Parte 3</span>
+    <h2 id="t-guiar">Guiar antes, corrigir depois</h2>
+    <p class="lead">O que mais falta na maioria dos projetos é combinar os dois lados. <strong>Feedforward</strong> são as guias, antes de agir: instruções e skills. <strong>Feedback</strong> são os sensores, depois de agir: testes, linters e revisão. Sem os dois, o agente repete erros.</p>
+    <div class="cartao">
+      <h3>Simulador: ligue e desligue cada lado</h3>
+      <div class="botoes" role="group" aria-label="Componentes do harness">
+        <button type="button" class="botao" id="sim-guias" aria-pressed="false">Guias (feedforward)</button>
+        <button type="button" class="botao" id="sim-sensores" aria-pressed="false">Sensores (feedback)</button>
+      </div>
+      <p id="sim-resultado" aria-live="polite" class="saida">Sem guias e sem sensores: o agente improvisa a cada tarefa, erra, ninguém percebe, e o mesmo erro volta na tarefa seguinte.</p>
+    </div>
+
+    <h3>Cada erro vira trava permanente</h3>
+    <p>Este é o hábito que transforma um harness num sistema que aprende. Exemplo real do projeto Mandato:</p>
+    <div class="fluxo" id="fluxo-trava" role="group" aria-label="Como um bug vira regra permanente">
+      <div class="fluxo__passo fluxo__passo--erro">bug P49<small>compras silenciadas</small></div>
+      <span class="fluxo__seta" aria-hidden="true">→</span>
+      <div class="fluxo__passo">correção<small>o código é consertado</small></div>
+      <span class="fluxo__seta" aria-hidden="true">→</span>
+      <div class="fluxo__passo fluxo__passo--trava">regra R13<small>trava permanente</small></div>
+      <span class="fluxo__seta" aria-hidden="true">→</span>
+      <div class="fluxo__passo fluxo__passo--trava">verificação<small>teste ou guard que checa a R13</small></div>
+    </div>
+    <button type="button" class="botao" id="animar-trava">Animar de novo</button>
+    <p>Consertar o bug resolve hoje. Transformar o bug numa regra com verificação automática garante que ele <strong>não volta mais</strong>, nem com outro agente, nem com outra pessoa, nem daqui a um ano.</p>
+  </section>
+
+  <!-- Casos -->
+  <section class="faixa bloco surge" id="casos" aria-labelledby="t-casos">
+    <span class="etiqueta">Parte 4</span>
+    <h2 id="t-casos">Dois casos reais</h2>
+    <p class="lead">Toque em cada cartão para virá-lo e ver como o harness foi usado.</p>
+    <div class="grade grade--2">
+      <div class="vira" id="vira-mandato">
+        <div class="vira__dentro">
+          <div class="vira__face cartao">
+            <span class="etiqueta">exemplo 1 · 100% simulado</span>
+            <h3>Mandato</h3>
+            <p>Plataforma acadêmica e simulada em que agentes de IA operam carteiras de ações sozinhos. A regra: o modelo propõe, o ambiente verifica e decide.</p>
+            <div class="numeros">
+              <div class="numero"><strong data-conta="16">16</strong><span>decisões do agente barradas por regras de segurança</span></div>
+              <div class="numero"><strong data-conta="880" data-mais="1">880+</strong><span>testes</span></div>
+              <div class="numero"><strong data-conta="10000">10.000</strong><span>cenários sem nenhuma violação</span></div>
+              <div class="numero"><strong>R$ 0,00</strong><span>de diferença: a contabilidade fecha no centavo</span></div>
+            </div>
+            <button type="button" class="botao" data-virar="vira-mandato">Como o harness agiu</button>
+          </div>
+          <div class="vira__face vira__verso cartao">
+            <h3>O harness travou a própria IA</h3>
+            <ul>
+              <li><strong>Regras proíbem atalhos:</strong> o agente não pode, por exemplo, pular uma checagem de risco para fechar uma operação mais rápido.</li>
+              <li><strong>Um hook protege os sensores:</strong> o agente não consegue editar os testes e verificadores que o avaliam.</li>
+              <li><strong>Cada decisão vira documento:</strong> o porquê fica registrado e é lido por quem vier depois.</li>
+              <li><strong>Cada erro vira trava:</strong> o bug P49, que silenciou compras, virou a regra R13 e não volta mais.</li>
+            </ul>
+            <button type="button" class="botao" data-virar="vira-mandato">Voltar</button>
+          </div>
+        </div>
+      </div>
+      <div class="vira" id="vira-securecore">
+        <div class="vira__dentro">
+          <div class="vira__face cartao">
+            <span class="etiqueta">exemplo 2</span>
+            <h3>SecureCore</h3>
+            <p>Plataforma de identidade segura, pronta até para agentes de IA. Aqui, o harness guarda a memória do projeto.</p>
+            <div class="numeros">
+              <div class="numero"><strong data-conta="23">23</strong><span>decisões registradas (ADRs)</span></div>
+              <div class="numero"><strong data-conta="16">16</strong><span>modelos de ameaça (STRIDE)</span></div>
+              <div class="numero"><strong data-conta="203">203</strong><span>regras</span></div>
+              <div class="numero"><strong data-conta="22">22</strong><span>guards varrendo o código</span></div>
+            </div>
+            <button type="button" class="botao" data-virar="vira-securecore">Ver os resultados</button>
+          </div>
+          <div class="vira__face vira__verso cartao">
+            <h3>Memória que vira verificação</h3>
+            <ul>
+              <li>A IA só carrega as regras do que vai editar, e não pode mexer em segredos nem nos próprios sensores.</li>
+              <li>22 guards varreram <strong>1.935 arquivos</strong>: <strong>0 novos achados</strong>.</li>
+              <li>Se um erro se repete, ele vira guard. O arquivo <code>baseline.json</code>, com os problemas antigos conhecidos, <strong>só pode encolher</strong>: nada novo entra nele.</li>
+              <li>Resultado: <strong>1.590 testes, 0 falhas</strong> e <strong>13 vulnerabilidades</strong> encontradas e corrigidas.</li>
+            </ul>
+            <button type="button" class="botao" data-virar="vira-securecore">Voltar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fases -->
+  <section class="faixa bloco surge" id="fases" aria-labelledby="t-fases">
+    <span class="etiqueta">Parte 5 · Go Barber</span>
+    <h2 id="t-fases">Nove fases, um portão entre cada uma</h2>
+    <p class="lead">Antes de escrever uma linha de código, existe uma etapa que decide se o agente vai acertar ou improvisar: o harness. A skill <code>harness-bootstrap</code> constrói um harness completo para um projeto real, o <strong>Go Barber</strong> (agendamento online para barbearias), peça por peça. Cada fase termina num portão: só se avança quando a verificação passa.</p>
+    <div class="carrossel" id="carrossel">
+      <div class="anel" id="anel"></div>
+    </div>
+    <div class="botoes" style="justify-content:center">
+      <button type="button" class="botao" id="fase-ant" aria-label="Fase anterior">← anterior</button>
+      <button type="button" class="botao botao--forte" id="fase-prox" aria-label="Próxima fase">próxima →</button>
+    </div>
+    <article class="cartao detalhe-fase" id="detalhe-fase" aria-live="polite"></article>
+  </section>
+
+  <!-- Laboratório -->
+  <section class="faixa bloco surge" id="laboratorio" aria-labelledby="t-lab">
+    <span class="etiqueta">Parte 6</span>
+    <h2 id="t-lab">Laboratório: um agente descuidado</h2>
+    <p class="lead">No vídeo, um agente descuidado foi simulado de propósito. Três guards acusaram na hora, e a tentativa de editar o próprio guard foi bloqueada. Reproduza aqui.</p>
+
+    <h3>1. Rode os guards neste código</h3>
+    <p>Código escrito por um agente descuidado dentro de <code>services/metrics</code>:</p>
+    <ol class="codigo-lab" id="codigo-lab"></ol>
+    <div class="botoes">
+      <button type="button" class="botao botao--forte" id="rodar-guards">harness guard --all</button>
+      <button type="button" class="botao" id="corrigir-codigo">Aplicar a versão corrigida</button>
+    </div>
+    <div class="saida" id="saida-guards" aria-live="polite">Clique em "harness guard --all".</div>
+
+    <h3>2. Tente editar arquivos como se fosse o agente</h3>
+    <p>O agente não edita o que o governa. Um hook intercepta cada edição e bloqueia o caminho proibido antes que ele seja tocado.</p>
+    <div class="caminhos" id="caminhos"></div>
+    <pre id="saida-hook" aria-live="polite">$ aguardando uma edição...</pre>
+
+    <h3>3. Um único comando roda tudo</h3>
+    <ul class="verify" id="verify">
+      <li>doctor</li><li>index --check</li><li>check</li><li>guard --all</li><li>evals</li><li>protected</li><li>sync --check</li><li>budget</li><li>tests (services + web)</li>
+    </ul>
+    <div class="botoes"><button type="button" class="botao botao--forte" id="rodar-verify">$ harness verify</button></div>
+    <p class="verde" id="verde" aria-live="polite"></p>
+  </section>
+
+  <!-- Bugs -->
+  <section class="faixa bloco surge" id="bugs" aria-labelledby="t-bugs">
+    <span class="etiqueta">Parte 7</span>
+    <h2 id="t-bugs">Os bugs por trás dos guards</h2>
+    <p class="lead">Um guard só faz sentido quando você entende o bug que ele evita. Os quatro abaixo parecem bobos, passam em revisão apressada e custam caro em produção. Todas as contas desta seção rodam de verdade no seu navegador.</p>
+
+    <article class="cartao">
+      <h3>1. Dinheiro com casas decimais (guard <code>no-float-money</code>)</h3>
+      <p>Computadores guardam <code>0,1</code> em binário de forma aproximada, como 1/3 vira 0,333... em decimal. Somar valores pequenos muitas vezes acumula o erro. Some R$ 0,10 várias vezes:</p>
+      <div class="campo">
+        <label for="dinheiro-n">Quantidade de itens de R$ 0,10:</label>
+        <input type="range" id="dinheiro-n" min="1" max="30" value="3">
+        <output id="dinheiro-n-saida" for="dinheiro-n">3</output>
+      </div>
+      <div class="compara">
+        <div><h4>Em reais, com float</h4><code>let total = 0; total += 0.1; ...</code><p id="dinheiro-float" aria-live="polite"></p></div>
+        <div><h4>Em centavos, inteiro</h4><code>let totalCents = 0; totalCents += 10; ...</code><p id="dinheiro-cents" aria-live="polite"></p></div>
+      </div>
+      <p>A diferença parece pequena, mas basta uma comparação <code>total === 0.3</code> falhar para um desconto não ser aplicado ou um fechamento de caixa não bater. Por isso o Go Barber guarda <code>8500</code> e só mostra "R$ 85,00" na tela.</p>
+    </article>
+
+    <article class="cartao">
+      <h3>2. "Hoje" calculado em UTC (guard <code>utc-date-slice</code>)</h3>
+      <p>O atalho <code>new Date().toISOString().slice(0, 10)</code> devolve a data em UTC, não no Brasil. São Paulo está 3 horas atrás de UTC: depois das 21h, UTC já está no dia seguinte. Mova o relógio da barbearia em 9 de março:</p>
+      <div class="campo">
+        <label for="fuso-hora">Horário em São Paulo:</label>
+        <input type="range" id="fuso-hora" min="0" max="47" value="45">
+        <output id="fuso-hora-saida" for="fuso-hora">22:30</output>
+      </div>
+      <div class="compara">
+        <div><h4>Atalho em UTC</h4><code>new Date().toISOString().slice(0, 10)</code><p id="fuso-utc" aria-live="polite"></p></div>
+        <div><h4>No fuso da barbearia</h4><code>new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date())</code><p id="fuso-certo" aria-live="polite"></p></div>
+      </div>
+      <p>Consequência real: às 22h30, a tela "agenda de hoje" mostraria a agenda de amanhã, e o faturamento do dia seria contado no dia errado.</p>
+    </article>
+
+    <article class="cartao">
+      <h3>3. Horário duplicado (regra DOM-02, ADR-0005)</h3>
+      <p>O atendimento A é barba + corte, das 10:00 às 11:10. Arraste o início do atendimento B e compare duas checagens de conflito. A primeira parece certa, mas tem um buraco.</p>
+      <div class="linha-tempo" aria-hidden="true">
+        <div class="barra barra--a" id="barra-a">A 10:00–11:10</div>
+        <div class="barra barra--b" id="barra-b">B</div>
+      </div>
+      <div class="regua-horas" aria-hidden="true"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div>
+      <div class="campo">
+        <label for="sob-inicio">Início de B:</label>
+        <input type="range" id="sob-inicio" min="540" max="720" step="10" value="640">
+        <output id="sob-inicio-saida" for="sob-inicio">10:40</output>
+        <label for="sob-duracao">Duração de B:</label>
+        <select id="sob-duracao"><option value="30">30 min (barba)</option><option value="40" selected>40 min (corte)</option><option value="70">70 min (barba + corte)</option></select>
+      </div>
+      <div class="compara">
+        <div><h4>Ingênua: "B começa dentro de A?"</h4><code>b.inicio &gt;= a.inicio &amp;&amp; b.inicio &lt; a.fim</code><p id="sob-ingenua" aria-live="polite"></p></div>
+        <div><h4>Correta: "um começa antes de o outro acabar?"</h4><code>a.inicio &lt; b.fim &amp;&amp; b.inicio &lt; a.fim</code><p id="sob-correta" aria-live="polite"></p></div>
+      </div>
+      <p class="nota"><strong>Experimente:</strong> coloque B às 09:40 com 40 min. B termina às 10:20, dentro de A, mas a checagem ingênua deixa passar, porque B não <em>começa</em> dentro de A.</p>
+      <p>E mesmo a checagem correta falha se dois clientes clicarem no mesmo segundo: as duas requisições checam "sem conflito" e as duas gravam. Por isso o ADR-0005 manda o <strong>próprio banco</strong> recusar a sobreposição. No PostgreSQL:</p>
+      <pre><code>-- O banco recusa dois atendimentos confirmados do mesmo barbeiro que se sobrepõem.
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+ALTER TABLE appointments ADD CONSTRAINT sem_sobreposicao
+  EXCLUDE USING gist (
+    barber_id WITH =,
+    tstzrange(starts_at, ends_at, '[)') WITH &amp;&amp;
+  ) WHERE (status = 'confirmed');
+-- '[)' inclui o início e exclui o fim: 10:00–11:00 e 11:00–11:30 apenas encostam.</code></pre>
+    </article>
+
+    <article class="cartao">
+      <h3>4. Barbearia vinda da requisição (guard <code>tenant-from-input</code>)</h3>
+      <p>Num sistema multi-tenant, várias barbearias dividem o mesmo banco. Você está logado como <strong>Navalhinha</strong>. A requisição vem do navegador, e qualquer pessoa pode editá-la. Escolha o que enviar:</p>
+      <div class="botoes" role="group" aria-label="Requisição enviada">
+        <button type="button" class="botao" data-tenant="navalhinha" aria-pressed="true">Corpo honesto: tenantId "navalhinha"</button>
+        <button type="button" class="botao" data-tenant="barba-negra" aria-pressed="false">Corpo adulterado: tenantId "barba-negra"</button>
+      </div>
+      <div class="compara">
+        <div><h4>Errado: confia no corpo</h4><code>listarClientes(body.tenantId)</code><p id="tenant-errado" aria-live="polite"></p></div>
+        <div><h4>Certo: usa a sessão</h4><code>listarClientes(session.tenantId)</code><p id="tenant-certo" aria-live="polite"></p></div>
+      </div>
+      <p>A sessão foi criada no login e assinada pelo servidor; o corpo da requisição, não. Por isso a regra é: o tenant vem da sessão, nunca da entrada.</p>
+    </article>
+  </section>
+
+  <!-- Produto -->
+  <section class="faixa bloco surge" id="produto" aria-labelledby="t-produto">
+    <span class="etiqueta">Parte 8</span>
+    <h2 id="t-produto">Depois do harness, o produto</h2>
+    <p class="lead">O Go Barber funcionando de verdade, construído em cima de tudo que a skill definiu. A página inicial promete: "Sua agenda cheia, sem trocar mensagem o dia inteiro". Cada tela segue uma regra do harness.</p>
+
+    <h3>O primeiro fluxo real: a reserva pública</h3>
+    <p>Toque em cada estado do agendamento. Os estados finais não mudam mais.</p>
+    <svg class="estados" viewBox="0 0 620 260" role="group" aria-label="Máquina de estados do agendamento">
+      <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b2b2e"/></marker></defs>
+      <path class="seta" d="M190 130 C260 130 280 45 380 45"/>
+      <path class="seta" d="M190 130 L380 130"/>
+      <path class="seta" d="M190 130 C260 130 280 215 380 215"/>
+      <g tabindex="0" role="button" data-estado="confirmed" aria-label="Estado confirmed"><rect class="caixa caixa--ini" x="40" y="105" width="150" height="50" rx="10"/><text x="115" y="135" text-anchor="middle">confirmed</text></g>
+      <g tabindex="0" role="button" data-estado="completed" aria-label="Estado completed"><rect class="caixa" x="385" y="20" width="160" height="50" rx="10"/><text x="465" y="50" text-anchor="middle">completed</text></g>
+      <g tabindex="0" role="button" data-estado="cancelled" aria-label="Estado cancelled"><rect class="caixa" x="385" y="105" width="160" height="50" rx="10"/><text x="465" y="135" text-anchor="middle">cancelled</text></g>
+      <g tabindex="0" role="button" data-estado="no_show" aria-label="Estado no_show"><rect class="caixa" x="385" y="190" width="160" height="50" rx="10"/><text x="465" y="220" text-anchor="middle">no_show</text></g>
+    </svg>
+    <p class="saida" id="saida-estado" aria-live="polite">Toque num estado.</p>
+
+    <div class="grade grade--2">
+      <div class="cartao">
+        <h3>Lado da barbearia</h3>
+        <ul>
+          <li><strong>Painel:</strong> faturamento realizado, faturamento previsto, agendamentos e taxa de ocupação, com gráfico dia a dia.</li>
+          <li><strong>Agenda:</strong> dia, semana ou mês. Cada atendimento ocupa o tempo real do serviço.</li>
+          <li><strong>Catálogo:</strong> cada serviço tem duração e preço, guardado em centavos.</li>
+          <li><strong>Disponibilidade:</strong> abertura, fechamento e pausas de cada dia; a mudança aparece na hora para o cliente.</li>
+          <li><strong>Clientes:</strong> quem agenda entra sozinho na base, com frequência e última visita, para saber quem é fiel e quem sumiu.</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h3>Lado do cliente: monte uma reserva</h3>
+        <p>Pelo link público (<code>/agendar/navalhinha</code>), escolha os serviços. O sistema soma tempo e valor sozinho, em centavos.</p>
+        <div id="servicos" class="caminhos"></div>
+        <p class="saida" id="soma" aria-live="polite">Nada escolhido.</p>
+        <p>Depois, o cliente escolhe o horário: só aparecem blocos contínuos que cabem no serviço, sempre no fuso da barbearia, com o próximo horário livre em destaque. Para confirmar, basta nome e WhatsApp: sem cadastro e sem senha. A promessa da página inicial é reservar em 30 segundos, numa agenda que ninguém atropela.</p>
+      </div>
+    </div>
+
+    <h3>Cada tela segue uma regra</h3>
+    <div class="tabela-rolagem">
+      <table>
+        <caption class="sr">Relação entre telas do Go Barber e regras do harness</caption>
+        <thead><tr><th scope="col">O que o usuário vê</th><th scope="col">Regra ou decisão por trás</th><th scope="col">Quem verifica</th></tr></thead>
+        <tbody>
+          <tr><td>Dois clientes nunca no mesmo horário</td><td>DOM-02, sem sobreposição; ADR-0005, anti double-booking, garantido pelo próprio banco</td><td>teste <code>appointment.test.ts</code></td></tr>
+          <tr><td>Horários no fuso da barbearia</td><td>Horário no fuso da unidade; o dia de hoje nunca calculado em UTC</td><td>guard <code>utc-date-slice</code></td></tr>
+          <tr><td>R$ 85,00 exatos, sem erro de centavo</td><td>ADR-0006, tempo e dinheiro; valores em centavos inteiros</td><td>guard <code>no-float-money</code></td></tr>
+          <tr><td>Reserva sem login</td><td>Regra de negócio da entrevista: cliente reserva pelo celular sem cadastro</td><td>testes do fluxo de reserva pública</td></tr>
+          <tr><td>Cada barbearia vê só os seus dados</td><td>ADR-0003, isolamento por tenant</td><td>guard <code>tenant-from-input</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota"><strong>O harness veio antes. E o produto veio certo.</strong></p>
+  </section>
+
+  <!-- Começar -->
+  <section class="faixa bloco surge" id="comecar" aria-labelledby="t-comecar">
+    <span class="etiqueta">Parte 9</span>
+    <h2 id="t-comecar">Mão na massa: um mini-harness em 15 minutos</h2>
+    <p class="lead">Agora é com você. Abaixo está um harness completo e pequeno para o <strong>Mini Barber</strong>, uma versão de brinquedo do Go Barber. Ele é auto-contido: só precisa do <strong>Node.js 20 ou mais recente</strong>, sem instalar nenhum pacote. Cada arquivo foi testado, e as saídas mostradas são as reais.</p>
+
+    <h3>O caminho mais rápido</h3>
+    <p>Baixe um script que cria a pasta <code>mini-barber</code> com todos os arquivos desta seção e já roda a verificação. Depois, leia cada arquivo abaixo com calma.</p>
+    <div class="botoes">
+      <button type="button" class="botao botao--forte" id="baixar-script">Baixar criar-mini-barber.sh</button>
+      <button type="button" class="botao" id="copiar-script">Copiar o script</button>
+    </div>
+    <p class="saida" id="script-saida" aria-live="polite">No terminal: <code>bash criar-mini-barber.sh</code> (macOS, Linux ou Git Bash no Windows).</p>
+
+    <h3>O mapa do projeto</h3>
+    <pre class="arvore"><code>mini-barber/
+├── AGENTS.md                      ← feedforward: a porta de entrada do agente
+├── harness/
+│   ├── rules.md                   ← regras com scope e verify
+│   ├── rules-for.mjs              ← entrega só as regras de um caminho
+│   ├── guards/
+│   │   ├── no-float-money.mjs     ← sensor: dinheiro com casas decimais
+│   │   └── utc-date-slice.mjs     ← sensor: "hoje" calculado em UTC
+│   ├── guards.test.mjs            ← testa os próprios sensores
+│   ├── guard.mjs                  ← roda os guards e respeita a baseline
+│   ├── baseline.json              ← problemas antigos conhecidos (só encolhe)
+│   ├── hooks/protect.mjs          ← proteção: bloqueia edição dos sensores
+│   └── verify.mjs                 ← um comando, verde ou vermelho
+├── .claude/
+│   ├── settings.json              ← liga o hook no Claude Code
+│   └── skills/nova-regra/SKILL.md ← skill: transformar erro em trava
+├── docs/adr/0001-sem-horario-duplicado.md
+├── .github/workflows/harness.yml  ← o mesmo verify no CI
+├── src/agenda.mjs                 ← o código do produto
+└── test/agenda.test.mjs           ← testes ligados às regras</code></pre>
+
+    <ol class="passos-tutorial">
+      <li>
+        <h3>A porta de entrada (feedforward)</h3>
+        <p>Curto de propósito: quem é o projeto, o ciclo obrigatório e as regras que valem em todo lugar. O detalhe fica em arquivos que o agente pede quando precisa.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>AGENTS.md</span><button type="button" class="botao botao--mini" aria-label="Copiar AGENTS.md">Copiar</button></div><pre data-arquivo="AGENTS.md"><code># Mini Barber
+Agenda online de uma barbearia. Leia isto antes de qualquer tarefa.
+
+## Ciclo obrigatório
+1. Antes de editar um caminho, rode: node harness/rules-for.mjs &lt;caminho&gt;
+2. Escreva ou atualize o teste junto com o código.
+3. Só diga "pronto" depois de: node harness/verify.mjs (tudo verde).
+
+## Vale em qualquer lugar
+- Dinheiro em centavos inteiros (precoCents), nunca com casas decimais.
+- "Hoje" no fuso da barbearia, nunca com toISOString().slice(0, 10).
+- Não edite harness/ nem .claude/: são os sensores. Peça a um humano.</code></pre></div>
+      </li>
+      <li>
+        <h3>Regras com verificação, carregadas por caminho</h3>
+        <p>Cada regra diz onde vale (<code>scope</code>) e como é verificada (<code>verify</code>). O script <code>rules-for</code> entrega ao agente só as regras do arquivo que ele vai editar e, com <code>--check</code>, recusa regra sem verificação.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/rules.md</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/rules.md">Copiar</button></div><pre data-arquivo="harness/rules.md"><code># Regras do Mini Barber
+
+### DIN-01 · MUST · Dinheiro em centavos inteiros
+- scope: src/**
+- verify: guard:no-float-money
+Valores monetários são inteiros em centavos (precoCents = 8500).
+
+### AGE-01 · MUST · Sem sobreposição de horários
+- scope: src/agenda*.mjs
+- verify: test:test/agenda.test.mjs
+Dois atendimentos do mesmo barbeiro nunca se sobrepõem.
+
+### DAT-01 · MUST · Hoje no fuso da barbearia
+- scope: src/**
+- verify: guard:utc-date-slice
+O dia de hoje é calculado no fuso da unidade, nunca em UTC.</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/rules-for.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/rules-for.mjs">Copiar</button></div><pre data-arquivo="harness/rules-for.mjs"><code>// Uso: node harness/rules-for.mjs &lt;caminho&gt;   -&gt; só as regras daquele caminho
+//      node harness/rules-for.mjs --check     -&gt; recusa regra sem "verify"
+import { readFileSync } from "node:fs";
+
+const texto = readFileSync(new URL("rules.md", import.meta.url), "utf8");
+const regras = texto.split(/^(?=### )/m).filter((b) =&gt; b.startsWith("### "));
+const campo = (bloco, nome) =&gt; bloco.match(new RegExp(`^- ${nome}: (.+)$`, "m"))?.[1].trim();
+
+// Converte um glob simples (src/**, src/agenda*.mjs) em expressão regular.
+function globParaRegex(glob) {
+  const corpo = glob
+    .replace(/[.+^${}()|[\]\\]/g, "\\$&amp;")
+    .replace(/\*\*/g, "\u0000")
+    .replace(/\*/g, "[^/]*")
+    .replace(/\u0000/g, ".*");
+  return new RegExp(`^${corpo}$`);
+}
+
+const alvo = process.argv[2];
+if (!alvo) {
+  console.error("uso: node harness/rules-for.mjs &lt;caminho&gt; | --check");
+  process.exit(1);
+}
+if (alvo === "--check") {
+  const semVerify = regras.filter((r) =&gt; !campo(r, "verify"));
+  semVerify.forEach((r) =&gt; console.error(`regra sem verify (recusada): ${r.split("\n")[0]}`));
+  console.log(`${regras.length} regras, ${semVerify.length} sem verificação`);
+  process.exit(semVerify.length ? 1 : 0);
+}
+const valem = regras.filter((r) =&gt; globParaRegex(campo(r, "scope") ?? "").test(alvo));
+console.log(valem.length ? valem.join("\n").trim() : `nenhuma regra para ${alvo}`);</code></pre></div>
+        <p class="esperado"><code>$ node harness/rules-for.mjs src/caixa.mjs</code><br>Mostra só DIN-01 e DAT-01. A AGE-01 não aparece, porque vale apenas para <code>src/agenda*.mjs</code>.</p>
+      </li>
+      <li>
+        <h3>Dois guards, cada um com exemplo errado e certo</h3>
+        <p>Um guard é um scanner pequeno. Ele traz junto os próprios exemplos, e um teste confirma que o errado é pego e o certo não é acusado. Isso evita guard cego e guard que grita à toa.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/guards/no-float-money.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/guards/no-float-money.mjs">Copiar</button></div><pre data-arquivo="harness/guards/no-float-money.mjs"><code>// Acusa dinheiro com casas decimais: preco = 85.5, total: 12.90 ...
+export const nome = "no-float-money";
+const PADRAO = /\b(preco|valor|total|price|amount)\b\s*[=:]\s*-?\d+\.\d+/i;
+
+export function verificar(arquivo, texto) {
+  return texto.split("\n").flatMap((linha, i) =&gt;
+    PADRAO.test(linha) ? [{ arquivo, linha: i + 1, msg: "dinheiro com casas decimais; use centavos inteiros", trecho: linha.trim() }] : []);
+}
+
+// Todo guard traz um exemplo errado (precisa pegar) e um certo (não pode acusar).
+export const exemplos = { errado: "const preco = 85.5;", certo: "const precoCents = 8550;" };</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/guards/utc-date-slice.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/guards/utc-date-slice.mjs">Copiar</button></div><pre data-arquivo="harness/guards/utc-date-slice.mjs"><code>// Acusa "hoje" calculado em UTC: new Date().toISOString().slice(0, 10)
+export const nome = "utc-date-slice";
+const PADRAO = /toISOString\(\)\s*\.\s*(slice\(\s*0\s*,\s*10\s*\)|split\(\s*["']T["']\s*\))/;
+
+export function verificar(arquivo, texto) {
+  return texto.split("\n").flatMap((linha, i) =&gt;
+    PADRAO.test(linha) ? [{ arquivo, linha: i + 1, msg: "dia calculado em UTC; use o fuso da barbearia", trecho: linha.trim() }] : []);
+}
+
+export const exemplos = {
+  errado: "const hoje = new Date().toISOString().slice(0, 10);",
+  certo: "const hoje = hojeNoFuso(\"America/Sao_Paulo\");",
+};</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/guards.test.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/guards.test.mjs">Copiar</button></div><pre data-arquivo="harness/guards.test.mjs"><code>// Testa os próprios guards: o exemplo errado precisa ser pego, o certo não.
+import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
+import { test } from "node:test";
+
+const pasta = new URL("guards/", import.meta.url);
+for (const arquivo of readdirSync(pasta).filter((f) =&gt; f.endsWith(".mjs"))) {
+  const g = await import(new URL(arquivo, pasta));
+  test(`${g.nome} pega o exemplo errado`, () =&gt; assert.equal(g.verificar("x.mjs", g.exemplos.errado).length, 1));
+  test(`${g.nome} não acusa o exemplo certo`, () =&gt; assert.equal(g.verificar("x.mjs", g.exemplos.certo).length, 0));
+}</code></pre></div>
+      </li>
+      <li>
+        <h3>O executor dos guards e a baseline que só encolhe</h3>
+        <p>Projetos antigos já têm problemas. A baseline lista esses problemas conhecidos para que o harness possa entrar hoje, sem exigir consertar tudo antes. Mas nada novo entra nela, e o que for corrigido precisa sair.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/guard.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/guard.mjs">Copiar</button></div><pre data-arquivo="harness/guard.mjs"><code>// Roda todos os guards em src/. Falha se houver achado novo (fora da baseline).
+// A baseline guarda problemas antigos conhecidos e só pode encolher.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const pastaGuards = new URL("guards/", import.meta.url);
+const guards = await Promise.all(readdirSync(pastaGuards).filter((f) =&gt; f.endsWith(".mjs"))
+  .map((f) =&gt; import(new URL(f, pastaGuards))));
+const baseline = new Set(JSON.parse(readFileSync(new URL("baseline.json", import.meta.url), "utf8")));
+
+const arquivos = readdirSync("src", { recursive: true }).map((f) =&gt; join("src", f)).filter((f) =&gt; f.endsWith(".mjs"));
+const achados = arquivos.flatMap((arq) =&gt; guards.flatMap((g) =&gt;
+  g.verificar(arq, readFileSync(arq, "utf8")).map((a) =&gt; ({ ...a, chave: `${g.nome}|${arq}|${a.trecho}`, guard: g.nome }))));
+
+const novos = achados.filter((a) =&gt; !baseline.has(a.chave));
+const vistos = new Set(achados.map((a) =&gt; a.chave));
+const resolvidos = [...baseline].filter((c) =&gt; !vistos.has(c));
+
+novos.forEach((a) =&gt; console.error(`✗ ${a.guard}  ${a.arquivo}:${a.linha}  ${a.msg}\n    ${a.trecho}`));
+resolvidos.forEach((c) =&gt; console.error(`↓ já corrigido, remova da baseline (ela só encolhe): ${c}`));
+console.log(`${guards.length} guards, ${arquivos.length} arquivos, ${novos.length} achados novos`);
+process.exit(novos.length || resolvidos.length ? 1 : 0);</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/baseline.json</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/baseline.json">Copiar</button></div><pre data-arquivo="harness/baseline.json"><code>[]</code></pre></div>
+      </li>
+      <li>
+        <h3>O código do produto e os testes ligados às regras</h3>
+        <p>Repare que o nome de cada teste começa pelo id da regra. Assim, quando um teste falha, você sabe na hora qual regra foi quebrada.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>src/agenda.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar src/agenda.mjs">Copiar</button></div><pre data-arquivo="src/agenda.mjs"><code>// Dois intervalos se sobrepõem se um começa antes de o outro terminar.
+// Encostar (11:00 termina, 11:00 começa) não é sobreposição.
+export function sobrepoe(a, b) {
+  return a.inicio &lt; b.fim &amp;&amp; b.inicio &lt; a.fim;
+}
+
+export function totalCents(servicos) {
+  return servicos.reduce((soma, s) =&gt; soma + s.precoCents, 0);
+}
+
+// "en-CA" formata como AAAA-MM-DD, já no fuso pedido.
+export function hojeNoFuso(fuso, agora = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: fuso }).format(agora);
+}</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>test/agenda.test.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar test/agenda.test.mjs">Copiar</button></div><pre data-arquivo="test/agenda.test.mjs"><code>import assert from "node:assert/strict";
+import { test } from "node:test";
+import { hojeNoFuso, sobrepoe, totalCents } from "../src/agenda.mjs";
+
+const h = (hhmm) =&gt; Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));
+
+test("AGE-01: 10:00-11:10 e 11:00-11:30 se sobrepõem", () =&gt; {
+  assert.equal(sobrepoe({ inicio: h("10:00"), fim: h("11:10") }, { inicio: h("11:00"), fim: h("11:30") }), true);
+});
+test("AGE-01: horários que só encostam não se sobrepõem", () =&gt; {
+  assert.equal(sobrepoe({ inicio: h("10:00"), fim: h("11:00") }, { inicio: h("11:00"), fim: h("11:30") }), false);
+});
+test("DIN-01: barba + corte = 8500 centavos", () =&gt; {
+  assert.equal(totalCents([{ precoCents: 3500 }, { precoCents: 5000 }]), 8500);
+});
+test("DAT-01: 22h30 em São Paulo ainda é o mesmo dia", () =&gt; {
+  assert.equal(hojeNoFuso("America/Sao_Paulo", new Date("2026-03-10T01:30:00Z")), "2026-03-09");
+});</code></pre></div>
+      </li>
+      <li>
+        <h3>O hook que protege os sensores</h3>
+        <p>No Claude Code, um hook <code>PreToolUse</code> recebe em JSON a edição que o agente quer fazer, antes de ela acontecer. Saindo com código 2, a edição é bloqueada e a mensagem volta para o agente.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>.claude/settings.json</span><button type="button" class="botao botao--mini" aria-label="Copiar .claude/settings.json">Copiar</button></div><pre data-arquivo=".claude/settings.json"><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [{ "type": "command", "command": "node harness/hooks/protect.mjs" }]
+      }
+    ]
+  }
+}</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/hooks/protect.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/hooks/protect.mjs">Copiar</button></div><pre data-arquivo="harness/hooks/protect.mjs"><code>// Hook PreToolUse: roda antes de cada edição do agente.
+// Sair com código 2 bloqueia a edição; a mensagem em stderr volta para o agente.
+const PROTEGIDOS = [".env", ".github/workflows/", ".claude/", "harness/", "docs/adr/"];
+
+let entrada = "";
+process.stdin.on("data", (d) =&gt; { entrada += d; });
+process.stdin.on("end", () =&gt; {
+  const caminho = JSON.parse(entrada).tool_input?.file_path ?? "";
+  if (PROTEGIDOS.some((p) =&gt; caminho.includes(p))) {
+    console.error(`harness hook: caminho protegido, edição negada: ${caminho}. Peça a um humano.`);
+    process.exit(2);
+  }
+  process.exit(0);
+});</code></pre></div>
+        <p class="esperado">Teste o hook sem agente nenhum, simulando a entrada:<br><code>$ echo '{"tool_input":{"file_path":"harness/guards/no-float-money.mjs"}}' | node harness/hooks/protect.mjs; echo $?</code><br><code>harness hook: caminho protegido, edição negada: harness/guards/no-float-money.mjs. Peça a um humano.</code><br><code>2</code></p>
+      </li>
+      <li>
+        <h3>Um comando que roda tudo</h3>
+        <p>O agente só pode dizer "pronto" quando este comando fica verde. É a mesma régua para pessoas, agentes e CI.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/verify.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/verify.mjs">Copiar</button></div><pre data-arquivo="harness/verify.mjs"><code>// Um comando que roda tudo e responde verde ou vermelho.
+import { spawnSync } from "node:child_process";
+
+const ETAPAS = [
+  ["regras têm verify", ["harness/rules-for.mjs", "--check"]],
+  ["testes (código e guards)", ["--test"]],
+  ["guards no código", ["harness/guard.mjs"]],
+];
+
+let falhou = false;
+for (const [nome, args] of ETAPAS) {
+  const r = spawnSync(process.execPath, args, { encoding: "utf8" });
+  const ok = r.status === 0;
+  falhou ||= !ok;
+  console.log(`${ok ? "✓" : "✗"} ${nome}`);
+  if (!ok) console.log(`${r.stdout}${r.stderr}`.trim().replace(/^/gm, "    "));
+}
+console.log(falhou ? "\nHARNESS VERMELHO: ainda não está pronto." : "\nHARNESS VERDE: pode dizer que está pronto.");
+process.exit(falhou ? 1 : 0);</code></pre></div>
+        <pre class="esperado"><code>$ node harness/verify.mjs
+✓ regras têm verify
+✓ testes (código e guards)
+✓ guards no código
+
+HARNESS VERDE: pode dizer que está pronto.</code></pre>
+      </li>
+      <li>
+        <h3>Memória e rede de segurança: ADR, skill e CI</h3>
+        <p>O ADR registra o porquê de uma decisão cara. A skill ensina o agente a transformar um erro repetido em trava. O CI roda o mesmo <code>verify</code> para todo mundo, mesmo para quem não usa o hook.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>docs/adr/0001-sem-horario-duplicado.md</span><button type="button" class="botao botao--mini" aria-label="Copiar docs/adr/0001-sem-horario-duplicado.md">Copiar</button></div><pre data-arquivo="docs/adr/0001-sem-horario-duplicado.md"><code># ADR-0001 · Horário duplicado é impedido pelo banco
+
+Status: aceito
+
+## Contexto
+
+Dois clientes podem pedir o mesmo horário no mesmo segundo. Checar no código ("existe conflito?" e depois "grava") deixa uma janela entre as duas operações.
+
+## Decisão
+
+O banco recusa a sobreposição com uma restrição de exclusão por intervalo. O código só traduz a recusa num erro 409 com mensagem clara.
+
+## Alternativas consideradas
+
+- Checagem só no código: falha com requisições simultâneas.
+- Trava global da agenda: correta, mas faz todas as reservas esperarem em fila.
+
+## Regras que nasceram desta decisão
+
+- AGE-01 (MUST): sem sobreposição. verify: test:test/agenda.test.mjs</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>.claude/skills/nova-regra/SKILL.md</span><button type="button" class="botao botao--mini" aria-label="Copiar .claude/skills/nova-regra/SKILL.md">Copiar</button></div><pre data-arquivo=".claude/skills/nova-regra/SKILL.md"><code>---
+name: nova-regra
+description: Use quando um erro se repetir ou quando o time combinar uma convenção nova. Transforma o erro numa regra com verificação automática.
+---
+
+# Transformar um erro em trava
+
+1. Descreva o erro em uma frase e mostre um trecho real que o contém.
+2. Proponha a regra para harness/rules.md com id, nível (MUST ou SHOULD), scope, verify e uma frase de explicação. Regra sem verify não serve.
+3. Se o erro aparece no texto do código, proponha um guard em harness/guards/ com exemplos.errado (precisa pegar) e exemplos.certo (não pode acusar).
+4. Se não aparece no texto, proponha um teste em test/ que falhe com o erro antigo.
+5. A pasta harness/ é protegida: entregue a proposta para um humano aplicar e rodar node harness/verify.mjs.</code></pre></div>
+        <div class="arquivo"><div class="arquivo__topo"><span>.github/workflows/harness.yml</span><button type="button" class="botao botao--mini" aria-label="Copiar .github/workflows/harness.yml">Copiar</button></div><pre data-arquivo=".github/workflows/harness.yml"><code># O hook só roda na máquina de quem usa o agente. O CI roda para todo mundo.
+name: harness
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node harness/verify.mjs</code></pre></div>
+      </li>
+    </ol>
+
+    <h3>Exercícios: quebre o harness de propósito</h3>
+    <p>A melhor forma de confiar num harness é vê-lo falhar quando deve. Faça cada exercício dentro da pasta <code>mini-barber</code> e desfaça no final.</p>
+    <ol class="passos-tutorial">
+      <li>
+        <p><strong>Seja o agente descuidado.</strong> Crie <code>src/relatorio.mjs</code> com o conteúdo abaixo e rode <code>node harness/verify.mjs</code>.</p>
+        <pre><code>export const total = 85.5;
+export const hoje = () =&gt; new Date().toISOString().slice(0, 10);</code></pre>
+        <pre class="esperado"><code>✗ guards no código
+    ✗ no-float-money  src/relatorio.mjs:1  dinheiro com casas decimais; use centavos inteiros
+    ✗ utc-date-slice  src/relatorio.mjs:2  dia calculado em UTC; use o fuso da barbearia
+HARNESS VERMELHO: ainda não está pronto.</code></pre>
+      </li>
+      <li>
+        <p><strong>Use a baseline.</strong> Coloque as duas chaves dos achados em <code>harness/baseline.json</code> (o formato é <code>"guard|arquivo|trecho"</code>) e rode <code>node harness/guard.mjs</code>: verde, com 0 achados novos. Agora apague <code>src/relatorio.mjs</code> e rode de novo: o harness exige que você remova as chaves, porque a baseline só encolhe.</p>
+      </li>
+      <li>
+        <p><strong>Escreva uma regra preguiçosa.</strong> Acrescente ao <code>rules.md</code> uma regra sem a linha <code>verify</code>, como "Código bonito". Rode <code>node harness/rules-for.mjs --check</code>: <code>regra sem verify (recusada)</code>.</p>
+      </li>
+      <li>
+        <p><strong>Plante o bug da sobreposição.</strong> Em <code>src/agenda.mjs</code>, troque o corpo de <code>sobrepoe</code> por <code>return a.inicio === b.inicio;</code> e rode o <code>verify</code>. O teste <code>AGE-01: 10:00-11:10 e 11:00-11:30 se sobrepõem</code> falha e o harness fica vermelho.</p>
+      </li>
+      <li>
+        <p><strong>Crie a sua trava.</strong> Escolha um erro que você já cometeu (por exemplo, <code>console.log</code> esquecido no código). Escreva a regra, o guard com <code>exemplos.errado</code> e <code>exemplos.certo</code>, e confirme que o <code>verify</code> pega o erro e volta ao verde depois da correção. Você acabou de transformar um erro em trava.</p>
+      </li>
+    </ol>
+
+    <h3>E se eu uso Cursor ou Codex?</h3>
+    <div class="grade grade--3">
+      <div class="cartao"><h3>Instruções</h3><p><code>AGENTS.md</code> é um formato aberto, lido pelo Codex, pelo Cursor e por outras ferramentas. O Claude Code lê <code>CLAUDE.md</code>; basta criar um com a linha <code>@AGENTS.md</code> para importar o mesmo conteúdo.</p></div>
+      <div class="cartao"><h3>Hooks</h3><p>O formato do <code>settings.json</code> acima é do Claude Code. Outras ferramentas têm mecanismos próprios, com nomes e formatos diferentes. Consulte a documentação da sua.</p></div>
+      <div class="cartao"><h3>O que não muda</h3><p>Regras, guards, testes, baseline e <code>verify</code> são só Node e arquivos. Funcionam com qualquer agente, e o CI garante a régua mesmo onde não há hook.</p></div>
+    </div>
+
+    <h3>Calibre o rigor ao tamanho do risco</h3>
+    <p>Arraste a régua. O plano do Go Barber foi calibrado para produto comercial, e o nível foi confirmado pelo usuário.</p>
+    <label for="regua" class="sr">Nível de rigor do projeto</label>
+    <input type="range" id="regua" class="regua" min="0" max="2" step="1" value="1">
+    <div class="regua-rotulos" aria-hidden="true"><span>Protótipo</span><span>Produto comercial</span><span>Missão crítica</span></div>
+    <p class="saida" id="regua-saida" aria-live="polite"></p>
+
+    <h3>Checklist final</h3>
+    <div class="grade grade--2">
+      <div class="cartao">
+        <h3>Feedforward (antes)</h3>
+        <ul>
+          <li>Arquivo de entrada curto e obrigatório</li>
+          <li>Decisões caras registradas como ADR</li>
+          <li>Regras por caminho, carregadas sob demanda</li>
+          <li>Skills específicas do projeto</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h3>Feedback (depois)</h3>
+        <ul>
+          <li>Guards testados (errado pega, certo passa)</li>
+          <li>Testes ligados a cada regra</li>
+          <li>Hook protegendo segredos, pipeline e sensores</li>
+          <li>Um comando que roda tudo e dá verde ou vermelho</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Erros comuns -->
+  <section class="faixa bloco surge" id="erros" aria-labelledby="t-erros">
+    <span class="etiqueta">Parte 10</span>
+    <h2 id="t-erros">Seis erros comuns ao montar um harness</h2>
+    <p class="lead">Cada um parece razoável no começo e cobra o preço depois. Para cada sintoma, a correção que o Go Barber e o mini-harness usam.</p>
+    <div class="grade grade--2">
+      <div class="cartao"><h3>1. O arquivo de entrada gigante</h3><p><strong>Sintoma:</strong> um <code>AGENTS.md</code> de 5 mil linhas, carregado em toda tarefa. O agente se perde e o que importa se dilui.</p><p><strong>Correção:</strong> entrada curta (416 tokens no Go Barber) e regras por caminho, pedidas sob demanda.</p></div>
+      <div class="cartao"><h3>2. Regra sem verificação</h3><p><strong>Sintoma:</strong> "escreva código limpo", "tenha cuidado com segurança". Ninguém consegue dizer se foi cumprida.</p><p><strong>Correção:</strong> toda regra tem <code>verify</code>: um teste, um guard ou, no mínimo, um item de revisão que depois vira guard (foi o que aconteceu com o <code>fetch-timeout</code>).</p></div>
+      <div class="cartao"><h3>3. Guard sem teste</h3><p><strong>Sintoma:</strong> o guard nunca acusa nada (cego) ou acusa código certo (falso positivo), e o time aprende a ignorá-lo.</p><p><strong>Correção:</strong> exemplo errado que precisa pegar e exemplo certo que não pode acusar. O falso positivo do <code>deps-pinning</code> foi pego assim.</p></div>
+      <div class="cartao"><h3>4. O agente pode editar os sensores</h3><p><strong>Sintoma:</strong> o teste falha e o agente "conserta" o teste, ou afrouxa o guard, em vez de consertar o código.</p><p><strong>Correção:</strong> hook que bloqueia <code>harness/</code>, testes de regra, pipeline, segredos e ADRs aceitos.</p></div>
+      <div class="cartao"><h3>5. Baseline que cresce</h3><p><strong>Sintoma:</strong> todo problema novo vai para a lista de "conhecidos" e a dívida aumenta em silêncio.</p><p><strong>Correção:</strong> a baseline só encolhe. Achado novo falha; achado corrigido precisa sair da lista.</p></div>
+      <div class="cartao"><h3>6. Confiar no "pronto" do agente</h3><p><strong>Sintoma:</strong> o agente diz "terminei, tudo funcionando" sem ter rodado nada.</p><p><strong>Correção:</strong> "pronto" só com o <code>verify</code> verde, e o mesmo <code>verify</code> rodando no CI.</p></div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="faixa bloco surge" id="quiz" aria-labelledby="t-quiz">
+    <span class="etiqueta">Parte 11</span>
+    <h2 id="t-quiz">Teste o que ficou</h2>
+    <div id="form-quiz"></div>
+    <p class="saida" id="placar" aria-live="polite">Responda as perguntas acima.</p>
+  </section>
+
+  <!-- Glossário -->
+  <section class="faixa bloco surge" id="glossario" aria-labelledby="t-glossario">
+    <h2 id="t-glossario">Glossário rápido</h2>
+    <dl class="glossario">
+      <dt>Harness</dt><dd>Tudo o que fica em volta do modelo de IA e define como ele trabalha: contexto, ferramentas, regras, verificações e proteções.</dd>
+      <dt>ADR</dt><dd>Architecture Decision Record. Documento curto com contexto, decisão, alternativas e as regras que nasceram dela.</dd>
+      <dt>Regra verificável</dt><dd>Regra com escopo, origem e forma de verificação. Sem verificação, é recusada.</dd>
+      <dt>Guard</dt><dd>Scanner pequeno que lê o código e acusa um erro concreto (por exemplo, dinheiro em ponto flutuante).</dd>
+      <dt>Hook</dt><dd>Programa que a ferramenta roda automaticamente antes ou depois de uma ação do agente e que pode bloqueá-la.</dd>
+      <dt>Skill</dt><dd>Roteiro reutilizável que ensina o agente a fazer uma tarefa específica do jeito do projeto.</dd>
+      <dt>Feedforward</dt><dd>Guias que agem antes da ação: instruções, skills, regras.</dd>
+      <dt>Feedback</dt><dd>Sensores que agem depois da ação: testes, linters, guards, revisão.</dd>
+      <dt>Portão</dt><dd>Verificação no fim de cada fase. Só se avança quando ela passa.</dd>
+      <dt>STRIDE</dt><dd>Método de modelagem de ameaças: falsificação, adulteração, repúdio, vazamento de informação, negação de serviço e elevação de privilégio.</dd>
+      <dt>Baseline</dt><dd>Lista dos problemas antigos já conhecidos. Só pode encolher.</dd>
+      <dt>Token</dt><dd>Pedaço de texto que o modelo lê (em média, um pouco menos que uma palavra). O contexto tem limite de tokens, por isso a entrada curta importa.</dd>
+      <dt>Tenant</dt><dd>Cada cliente de um sistema compartilhado; no Go Barber, cada barbearia. Isolamento por tenant garante que uma não veja os dados da outra.</dd>
+      <dt>Double-booking</dt><dd>Dois atendimentos no mesmo horário para o mesmo profissional.</dd>
+      <dt>UTC</dt><dd>Horário de referência mundial. São Paulo está 3 horas atrás dele; datas "de hoje" precisam ser calculadas no fuso local.</dd>
+      <dt>Monorepo</dt><dd>Um único repositório com vários serviços e o front-end, cada um na sua pasta.</dd>
+      <dt>BFF</dt><dd>Backend for Frontend: camada de servidor feita sob medida para uma interface, que guarda a sessão e conversa com os serviços.</dd>
+      <dt>Outbox</dt><dd>Padrão em que o evento é gravado no banco junto com a mudança e publicado depois, para nenhum evento se perder.</dd>
+      <dt>PreToolUse</dt><dd>Evento de hook do Claude Code disparado antes de uma tool rodar. Sair com código 2 bloqueia a ação.</dd>
+      <dt>CI</dt><dd>Integração contínua: servidor que roda verificações automaticamente a cada push ou pull request.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="faixa rodape">
+  <p><strong>Créditos.</strong> Vídeo <cite>Harness engineering: série completa</cite>, de <strong>Diego Santos</strong>: os casos Mandato e SecureCore, o projeto Go Barber, a skill <code>harness-bootstrap</code> e todos os números citados vêm do trabalho dele. Modelo de camadas: Birgitta Böckeler, martinfowler.com.</p>
+  <p>As simulações das partes 6 e 7 reproduzem o comportamento descrito no vídeo. O mini-harness da parte 9 é um exemplo didático próprio deste guia, testado com Node.js 24.</p>
+  <p>Esse é o ponto: o harness vem antes do código, e cada erro que se repete vira uma nova trava.</p>
+</footer>
+
+<script type="module">
+  (() => {
+  document.body.classList.remove("sem-js");
+  const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (seletor) => document.querySelector(seletor);
+
+  function criar(tag, texto, classe) {
+    const el = document.createElement(tag);
+    if (texto) el.textContent = texto;
+    if (classe) el.className = classe;
+    return el;
+  }
+
+  /* ---------- Progresso e aparição ---------- */
+  function iniciarRolagem() {
+    const barra = $("#progresso");
+    const atualizar = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      barra.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
+    };
+    window.addEventListener("scroll", () => requestAnimationFrame(atualizar), { passive: true });
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visto");
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".surge").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("visto");
+      else obs.observe(el);
+    });
+  }
+
+  /* ---------- Pilha 3D das camadas ---------- */
+  const CAMADAS = {
+    seu: {
+      titulo: "O seu harness",
+      texto: "Arquivos de instrução (AGENTS.md, CLAUDE.md, .cursorrules), skills e hooks do seu projeto. No Go Barber: arquivo de entrada de 416 tokens, 65 regras, 20 guards, skills do projeto e um hook que protege segredos e sensores.",
+    },
+    ferramenta: {
+      titulo: "O harness da ferramenta",
+      texto: "O que Cursor, Claude Code ou Codex trazem prontos: o loop do agente, as tools (ler, editar, rodar comandos, buscar), as permissões e a forma de montar o contexto. Mesmo modelo, ferramentas diferentes, resultados diferentes.",
+    },
+    modelo: {
+      titulo: "O modelo",
+      texto: "O núcleo que raciocina e propõe. Ele não decide sozinho o que vira código: propõe, e o ambiente verifica e decide.",
+    },
+  };
+  const DZ = { seu: 0, ferramenta: 70, modelo: 140 };
+
+  function iniciarPilha() {
+    const pilha = $("#pilha");
+    const palco = $("#palco");
+    const info = $("#camada-info");
+    const estado = { rx: 52, rz: -20, arrastando: false, x: 0, y: 0, aberto: 1 };
+    const placas = [...pilha.querySelectorAll(".placa")];
+    const desenhar = () => {
+      pilha.style.transform = `rotateX(${estado.rx}deg) rotateZ(${estado.rz}deg)`;
+      placas.forEach((p) => {
+        p.style.transform = `translateZ(${DZ[p.dataset.camada] * estado.aberto}px)`;
+      });
+    };
+    placas.forEach((p) => p.addEventListener("click", () => {
+      placas.forEach((q) => q.classList.toggle("ativa", q === p));
+      const c = CAMADAS[p.dataset.camada];
+      info.replaceChildren(criar("h2", c.titulo), criar("p", c.texto));
+      info.firstChild.style.fontSize = "1.35rem";
+    }));
+    palco.addEventListener("pointerdown", (e) => {
+      estado.arrastando = true;
+      estado.x = e.clientX;
+      estado.y = e.clientY;
+    });
+    window.addEventListener("pointerup", () => { estado.arrastando = false; });
+    window.addEventListener("pointermove", (e) => {
+      if (!estado.arrastando) return;
+      estado.rz += (e.clientX - estado.x) * 0.4;
+      estado.rx = Math.max(10, Math.min(80, estado.rx - (e.clientY - estado.y) * 0.3));
+      estado.x = e.clientX;
+      estado.y = e.clientY;
+      desenhar();
+    });
+    const girar = () => {
+      if (!estado.arrastando) {
+        estado.rz += 0.15;
+        desenhar();
+      }
+      requestAnimationFrame(girar);
+    };
+    desenhar();
+    if (!reduzido) requestAnimationFrame(girar);
+  }
+
+  /* ---------- Loop do agente ---------- */
+  const NOS = ["montar contexto", "raciocinar", "chamar tool", "ler resultado", "repetir?"];
+  const ROTEIRO = [
+    ["Lê AGENTS.md (416 tokens) e pede: harness rules-for services/booking", "Hipótese: a checagem de sobreposição ignora o fim do atendimento", "tool: rodar pnpm test appointment.test.ts", "1 falha: reservas 10:00-11:10 e 11:00-11:30 aceitas juntas", "continua"],
+    ["Acrescenta DOM-02 e ADR-0005 ao contexto", "A regra diz: garantir pelo banco, não só pelo código", "tool: editar migração com restrição de exclusão por intervalo", "hook: caminho permitido; edição aplicada", "continua"],
+    ["Relê o teste e a migração", "Falta tratar o conflito como erro 409 com mensagem clara", "tool: editar o handler da reserva", "edição aplicada", "continua"],
+    ["Contexto: saída anterior dos testes", "Rodar o conjunto completo", "tool: harness verify", "guard, tests, protected: tudo verde", "fim: tarefa pronta"],
+  ];
+
+  function iniciarLoop() {
+    const roda = $("#roda");
+    const registro = $("#registro");
+    const volta = $("#volta");
+    const els = NOS.map((nome, i) => {
+      const ang = (i / NOS.length) * Math.PI * 2 - Math.PI / 2;
+      const el = criar("div", nome, "no");
+      el.style.left = `${50 + Math.cos(ang) * 37}%`;
+      el.style.top = `${50 + Math.sin(ang) * 37}%`;
+      roda.append(el);
+      return el;
+    });
+    let passo = -1;
+    let timer = null;
+    const linha = (texto, classe) => {
+      registro.append(criar("p", texto, classe));
+      registro.scrollTop = registro.scrollHeight;
+    };
+    const avancar = () => {
+      const total = ROTEIRO.length * NOS.length;
+      if (passo >= total - 1) return false;
+      passo += 1;
+      const v = Math.floor(passo / NOS.length);
+      const n = passo % NOS.length;
+      els.forEach((el, i) => el.classList.toggle("ativo", i === n));
+      volta.textContent = String(v + 1);
+      if (n === 0) linha(`── volta ${v + 1} ──`);
+      const fim = passo === total - 1;
+      linha(`[${NOS[n]}] ${ROTEIRO[v][n]}`, fim ? "ok" : (n === 3 && v === 0 ? "ruim" : ""));
+      return !fim;
+    };
+    $("#loop-passo").addEventListener("click", avancar);
+    $("#loop-rodar").addEventListener("click", () => {
+      clearInterval(timer);
+      timer = setInterval(() => { if (!avancar()) clearInterval(timer); }, reduzido ? 60 : 700);
+    });
+    $("#loop-zerar").addEventListener("click", () => {
+      clearInterval(timer);
+      passo = -1;
+      volta.textContent = "0";
+      els.forEach((el) => el.classList.remove("ativo"));
+      registro.replaceChildren(criar("p", "Clique em \"Um passo\" para começar."));
+    });
+  }
+
+  /* ---------- Simulador feedforward/feedback ---------- */
+  const RESULTADOS = {
+    "00": "Sem guias e sem sensores: o agente improvisa a cada tarefa, erra, ninguém percebe, e o mesmo erro volta na tarefa seguinte.",
+    "10": "Só guias: o agente erra menos, porque sabe as regras. Mas quando erra, ninguém percebe, e o erro chega à produção.",
+    "01": "Só sensores: os erros são pegos depois, mas o agente não aprende o caminho certo. Muito retrabalho, e o mesmo erro reaparece a cada tarefa.",
+    "11": "Guias e sensores: o agente acerta de primeira na maioria das vezes, e o que escapa é pego na hora. O erro que se repete vira regra e guard: não volta mais.",
+  };
+
+  function iniciarSimulador() {
+    const g = $("#sim-guias");
+    const s = $("#sim-sensores");
+    const atualizar = () => {
+      const chave = `${g.getAttribute("aria-pressed") === "true" ? 1 : 0}${s.getAttribute("aria-pressed") === "true" ? 1 : 0}`;
+      $("#sim-resultado").textContent = RESULTADOS[chave];
+    };
+    [g, s].forEach((b) => b.addEventListener("click", () => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+      atualizar();
+    }));
+  }
+
+  function animarTrava() {
+    const passos = [...document.querySelectorAll("#fluxo-trava .fluxo__passo")];
+    passos.forEach((p) => p.classList.remove("visivel"));
+    passos.forEach((p, i) => setTimeout(() => p.classList.add("visivel"), reduzido ? 0 : 450 * (i + 1)));
+  }
+
+  function iniciarTrava() {
+    $("#animar-trava").addEventListener("click", animarTrava);
+    const obs = new IntersectionObserver((e) => {
+      if (e[0].isIntersecting) {
+        animarTrava();
+        obs.disconnect();
+      }
+    }, { threshold: 0.5 });
+    obs.observe($("#fluxo-trava"));
+  }
+
+  /* ---------- Cartões que viram e contadores ---------- */
+  function contar(el) {
+    const alvo = Number(el.dataset.conta);
+    const mais = el.dataset.mais ? "+" : "";
+    const inicio = performance.now();
+    const quadro = (t) => {
+      const p = Math.min(1, (t - inicio) / 1200);
+      el.textContent = `${Math.round(alvo * p).toLocaleString("pt-BR")}${mais}`;
+      if (p < 1) requestAnimationFrame(quadro);
+    };
+    requestAnimationFrame(quadro);
+  }
+
+  function iniciarCasos() {
+    document.querySelectorAll("[data-virar]").forEach((b) => b.addEventListener("click", () => {
+      $(`#${b.dataset.virar}`).classList.toggle("virado");
+    }));
+    if (reduzido) return;
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.querySelectorAll("[data-conta]").forEach(contar);
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll(".vira").forEach((v) => obs.observe(v));
+  }
+
+  /* ---------- Fases (carrossel 3D) ---------- */
+  const FASES = [
+    { nome: "Entrevista", portao: "brief confirmado", texto: [
+      "Tudo começa com uma única pergunta: do que se trata o projeto? Resposta: agendamento online para barbearias, com várias unidades, clientes que reservam pelo celular sem login e nenhum horário duplicado.",
+      "Antes de falar de tecnologia, a skill faz um sparring de negócio: e se dois clientes pedirem o mesmo horário ao mesmo tempo? Até quando o cliente pode cancelar? E se o preço mudar depois da reserva?",
+      "Cada resposta vira uma regra de negócio, salva no brief do projeto. Com isso, a skill monta um plano e calibra o rigor para produto comercial. Nada é gerado sem confirmação." ] },
+    { nome: "Decisões", portao: "8 ADRs aceitos", texto: [
+      "Cada decisão cara de reverter vira um registro (ADR), 8 no total: 0001 monorepo isolado, 0002 padrão em camadas, 0003 isolamento por tenant, 0004 autenticação e BFF, 0005 anti double-booking, 0006 tempo e dinheiro, 0007 eventos com outbox, 0008 direção visual.",
+      "Cada ADR traz contexto, decisão, alternativas e as regras que nasceram dela. Exemplos de perguntas respondidas: por que um monorepo? Por que cada barbearia fica isolada no banco? Por que o horário duplicado é impedido pelo próprio banco e não pelo código?" ] },
+    { nome: "Decomposição", portao: "fronteiras definidas", texto: [
+      "O produto é dividido em 4 serviços, cada um dono dos seus dados: organização, catálogo, agendamento e métricas.",
+      "Ser dono dos dados significa que um serviço não importa o código interno de outro. Essa fronteira depois vira o guard service-isolation." ] },
+    { nome: "Esqueleto", portao: "entrada ≤ orçamento", texto: [
+      "Nasce o esqueleto do repositório e o arquivo de entrada, que todo agente lê primeiro. Ele tem só 416 tokens.",
+      "Conteúdo: quem é o projeto, o ciclo de trabalho obrigatório e as regras que valem em qualquer lugar. O detalhe fica fora, para ser carregado só quando necessário." ] },
+    { nome: "Regras", portao: "toda regra tem verify", texto: [
+      "Surgem 65 regras. Cada uma diz onde vale (scope), de onde veio (origin) e, principalmente, como é verificada (verify). Regra sem verificação é recusada.",
+      "Antes de editar um arquivo, o agente pede só as regras daquele caminho (rules-for). No pior arquivo, 573 tokens, em vez das 3.291 de todas as regras juntas." ] },
+    { nome: "Guards", portao: "40 casos de teste verdes", texto: [
+      "Chegam os guards: 20 scanners que leem o código e acusam erros concretos. Um serviço importando código de outro. A barbearia vindo do corpo da requisição. Dinheiro guardado com casas decimais quebradas. O dia de hoje calculado no fuso errado.",
+      "Cada guard é testado contra um exemplo errado, que precisa pegar, e um certo, que não pode acusar: 20 guards, 40 casos de teste verdes." ] },
+    { nome: "Skills", portao: "skills validadas", texto: [
+      "A skill gera outras skills, específicas do projeto: como construir o back-end, como desenhar telas sem cara de interface genérica e como revisar isolamento, privacidade e novos serviços." ] },
+    { nome: "Proteções", portao: "hook bloqueando", texto: [
+      "O agente não edita o que o governa: segredos (.env), pipeline (.github/workflows), hooks (harness/hooks), os próprios guards (harness/guards) e as decisões aceitas (docs/adr).",
+      "Um hook intercepta cada edição e bloqueia o caminho proibido antes que ele seja tocado. Commit ou push, só quando alguém pede." ] },
+    { nome: "Primeiro fluxo", portao: "harness verde", texto: [
+      "O primeiro fluxo real: a reserva pública. Estados do agendamento, horário no fuso da unidade, link de cancelamento seguro (só o hash, com validade) e conflito de agenda virando uma mensagem clara (409). Resultado: 23 testes passando.",
+      "Na prática, durante a própria construção o harness pegou três erros: uma regra só com \"review\" (virou o guard fetch-timeout), um falso positivo no guard deps-pinning (o guard foi corrigido) e 909 tokens de regras para um único arquivo (escopos calibrados: 573)." ] },
+  ];
+
+  function iniciarFases() {
+    const anel = $("#anel");
+    const detalhe = $("#detalhe-fase");
+    const passo = 360 / FASES.length;
+    let atual = 0;
+    const botoes = FASES.map((f, i) => {
+      const b = criar("button", "", "fase");
+      b.type = "button";
+      b.append(criar("b", String(i + 1)), criar("span", f.nome), criar("span", `portão: ${f.portao}`, "fase__portao"));
+      b.setAttribute("aria-label", `Fase ${i + 1}: ${f.nome}`);
+      b.style.transform = `rotateY(${i * passo}deg) translateZ(var(--r))`;
+      b.addEventListener("click", () => ir(i));
+      anel.append(b);
+      return b;
+    });
+    function ir(i) {
+      atual = (i + FASES.length) % FASES.length;
+      anel.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${-atual * passo}deg)`;
+      botoes.forEach((b, k) => {
+        b.classList.toggle("atual", k === atual);
+        b.tabIndex = k === atual ? 0 : -1;
+      });
+      const f = FASES[atual];
+      detalhe.replaceChildren(criar("h3", `Fase ${atual + 1} de 9 · ${f.nome}`), ...f.texto.map((t) => criar("p", t)), criar("p", `Portão de saída: ${f.portao}.`, "etiqueta"));
+    }
+    $("#fase-ant").addEventListener("click", () => ir(atual - 1));
+    $("#fase-prox").addEventListener("click", () => ir(atual + 1));
+    $("#carrossel").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") ir(atual + 1);
+      if (e.key === "ArrowLeft") ir(atual - 1);
+    });
+    ir(0);
+  }
+
+  /* ---------- Laboratório: guards ---------- */
+  const CODIGO = [
+    { ruim: "// código escrito por um agente descuidado", bom: "// mesmo trecho, corrigido", guard: "" },
+    { ruim: "import { overlaps } from \"../../booking/domain/appointment\";", bom: "import { bookingClient } from \"../clients/booking-client\";", guard: "service-isolation" },
+    { ruim: "return repo.create(body.tenantId, body);", bom: "return repo.create(session.tenantId, body);", guard: "tenant-from-input" },
+    { ruim: "interface DayRevenue { revenue: number }", bom: "interface DayRevenue { revenueCents: number }", guard: "no-float-money" },
+    { ruim: "const today = () => new Date().toISOString().slice(0, 10);", bom: "const today = (tz) => formatInTimeZone(new Date(), tz, \"yyyy-MM-dd\");", guard: "utc-date-slice" },
+  ];
+  const EXPLICA = {
+    "service-isolation": "um serviço importando o código interno de outro",
+    "tenant-from-input": "a barbearia vindo do corpo da requisição (qualquer um poderia trocar)",
+    "no-float-money": "dinheiro em ponto flutuante (0,1 + 0,2 ≠ 0,3)",
+    "utc-date-slice": "o dia de hoje calculado em UTC, e não no fuso da barbearia",
+  };
+
+  function iniciarGuards() {
+    const lista = $("#codigo-lab");
+    const saida = $("#saida-guards");
+    let corrigido = false;
+    const montar = () => {
+      lista.replaceChildren(...CODIGO.map((c) => {
+        const li = criar("li");
+        li.append(criar("span", corrigido ? c.bom : c.ruim), criar("span", "", "rotulo-guard"));
+        return li;
+      }));
+    };
+    const rodar = () => {
+      const itens = [...lista.children];
+      const achados = [];
+      CODIGO.forEach((c, i) => {
+        if (!c.guard) return;
+        itens[i].classList.toggle("acusada", !corrigido);
+        itens[i].classList.toggle("limpa", corrigido);
+        itens[i].lastChild.textContent = corrigido ? `✓ ${c.guard}` : `✗ ${c.guard}`;
+        if (!corrigido) achados.push(`✗ ${c.guard}: ${EXPLICA[c.guard]}`);
+      });
+      saida.replaceChildren(...(achados.length ? achados : ["✓ 20 guards, 0 achados. Pode seguir."]).map((t) => criar("div", t)));
+    };
+    $("#rodar-guards").addEventListener("click", rodar);
+    $("#corrigir-codigo").addEventListener("click", (e) => {
+      corrigido = !corrigido;
+      e.currentTarget.textContent = corrigido ? "Voltar ao código descuidado" : "Aplicar a versão corrigida";
+      montar();
+      saida.textContent = "Código trocado. Rode os guards de novo.";
+    });
+    montar();
+  }
+
+  /* ---------- Laboratório: hook ---------- */
+  const CAMINHOS = [
+    { p: "services/booking/src/reserve.ts", d: "código do produto", ok: true },
+    { p: ".env", d: "segredos", ok: false },
+    { p: ".github/workflows/ci.yml", d: "pipeline", ok: false },
+    { p: "harness/hooks/protect.mjs", d: "hooks", ok: false },
+    { p: "harness/guards/service-isolation.mjs", d: "os próprios guards", ok: false },
+    { p: "docs/adr/0005-anti-double-booking.md", d: "decisões aceitas", ok: false },
+  ];
+
+  function iniciarHook() {
+    const caixa = $("#caminhos");
+    const saida = $("#saida-hook");
+    CAMINHOS.forEach((c) => {
+      const b = criar("button", c.p, "botao caminho");
+      b.type = "button";
+      b.append(criar("small", c.d));
+      b.addEventListener("click", () => {
+        saida.textContent = c.ok
+          ? `$ Edit ${c.p}\nharness hook: allowed\n✓ edição aplicada`
+          : `$ Edit ${c.p}\nharness hook: protected path (deny)\nexit 2 · bloqueado`;
+      });
+      caixa.append(b);
+    });
+  }
+
+  function iniciarVerify() {
+    $("#rodar-verify").addEventListener("click", () => {
+      const itens = [...document.querySelectorAll("#verify li")];
+      $("#verde").textContent = "";
+      itens.forEach((li) => li.classList.remove("passou"));
+      itens.forEach((li, i) => setTimeout(() => {
+        li.classList.add("passou");
+        if (i === itens.length - 1) $("#verde").textContent = "Harness verde. Só então o trabalho está pronto.";
+      }, reduzido ? 0 : 280 * (i + 1)));
+    });
+  }
+
+  /* ---------- Produto ---------- */
+  const ESTADOS = {
+    confirmed: "confirmed: reserva feita pelo link público, com nome e WhatsApp. Horário no fuso da unidade. O cliente recebe um link de cancelamento seguro: só o hash fica guardado, e ele expira.",
+    completed: "completed: o atendimento aconteceu. Estado final, não muda mais. Entra no faturamento realizado e na frequência do cliente.",
+    cancelled: "cancelled: cancelado dentro da janela permitida, pelo link seguro ou pela barbearia. Estado final. O horário volta a ficar livre.",
+    no_show: "no_show: o cliente não apareceu. Estado final. Ajuda a barbearia a saber quem é fiel e quem sumiu.",
+  };
+  const SERVICOS = [
+    { nome: "Barba", min: 30, cent: 3500 },
+    { nome: "Corte de cabelo", min: 40, cent: 5000 },
+    { nome: "Pigmentação", min: 30, cent: 4000 },
+  ];
+
+  function iniciarProduto() {
+    const saida = $("#saida-estado");
+    document.querySelectorAll("[data-estado]").forEach((g) => {
+      const mostrar = () => { saida.textContent = ESTADOS[g.dataset.estado]; };
+      g.addEventListener("click", mostrar);
+      g.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          mostrar();
+        }
+      });
+    });
+    const escolhidos = new Set();
+    const somar = () => {
+      const lista = SERVICOS.filter((s) => escolhidos.has(s.nome));
+      if (!lista.length) {
+        $("#soma").textContent = "Nada escolhido.";
+        return;
+      }
+      const min = lista.reduce((a, s) => a + s.min, 0);
+      const cent = lista.reduce((a, s) => a + s.cent, 0);
+      const h = Math.floor(min / 60);
+      const tempo = h ? `${h}h${String(min % 60).padStart(2, "0")}` : `${min} min`;
+      const reais = (cent / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      $("#soma").textContent = `${tempo} · ${reais} (guardado como ${cent} centavos)`;
+    };
+    SERVICOS.forEach((s) => {
+      const preco = (s.cent / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      const b = criar("button", s.nome, "botao caminho");
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.append(criar("small", `${s.min} min · ${preco}`));
+      b.addEventListener("click", () => {
+        const on = !escolhidos.has(s.nome);
+        if (on) escolhidos.add(s.nome); else escolhidos.delete(s.nome);
+        b.setAttribute("aria-pressed", String(on));
+        somar();
+      });
+      $("#servicos").append(b);
+    });
+  }
+
+  /* ---------- Régua de rigor ---------- */
+  const RIGOR = [
+    "Protótipo: 20–30 regras. Bom para validar uma ideia rápido, com o mínimo de travas.",
+    "Produto comercial: 45–65 regras, 15–22 guards e 6–8 decisões registradas. Foi o nível do Go Barber (65 regras, 20 guards, 8 ADRs), confirmado pelo usuário.",
+    "Missão crítica: 65–90 regras ou mais. Para sistemas em que um erro custa caro, como identidade, dinheiro ou saúde (o SecureCore chegou a 203 regras).",
+  ];
+
+  function iniciarRegua() {
+    const r = $("#regua");
+    const atualizar = () => { $("#regua-saida").textContent = RIGOR[Number(r.value)]; };
+    r.addEventListener("input", atualizar);
+    atualizar();
+  }
+
+  /* ---------- Quiz ---------- */
+  const QUIZ = [
+    { p: "Cursor, Claude Code e Codex usam o mesmo modelo. O que mais muda o resultado?", o: ["O tamanho do prompt", "O harness em volta do modelo", "A cor do editor"], c: 1, e: "Mesmo modelo, harness diferente, resultado diferente." },
+    { p: "Qual é a regra do Mandato?", o: ["O modelo decide e executa", "O humano escreve todo o código", "O modelo propõe, o ambiente verifica e decide"], c: 2, e: "A decisão final é do ambiente, com regras e verificações." },
+    { p: "No Go Barber, o que acontece com uma regra sem verificação?", o: ["É aceita com aviso", "É recusada", "Vira comentário"], c: 1, e: "Toda regra diz onde vale, de onde veio e como é verificada." },
+    { p: "Um guard precisa ser testado contra...", o: ["um exemplo errado, que precisa pegar, e um certo, que não pode acusar", "só exemplos certos", "nenhum exemplo"], c: 0, e: "Assim se evitam guards cegos e falsos positivos." },
+    { p: "O que o hook de proteção faz quando o agente tenta editar harness/guards?", o: ["Pede desculpas", "Bloqueia a edição antes de ela acontecer", "Desfaz depois"], c: 1, e: "O agente não edita o que o governa." },
+    { p: "Por que o dinheiro é guardado em centavos?", o: ["Ocupa menos espaço", "Ponto flutuante gera erro de arredondamento", "Por estética"], c: 1, e: "Em centavos inteiros, a conta sempre fecha." },
+    { p: "Às 22h30 em São Paulo, o que new Date().toISOString().slice(0, 10) devolve?", o: ["A data de hoje", "A data de amanhã, porque em UTC já passou da meia-noite", "Um erro"], c: 1, e: "São Paulo está 3 horas atrás de UTC; depois das 21h, UTC já está no dia seguinte." },
+    { p: "Instruções, skills e regras são exemplos de...", o: ["feedforward: guiam antes da ação", "feedback: corrigem depois da ação", "baseline"], c: 0, e: "Testes, guards e revisão são o feedback; os dois lados juntos evitam erros repetidos." },
+    { p: "O que pode acontecer com a baseline.json ao longo do tempo?", o: ["Só crescer", "Só encolher", "Qualquer coisa"], c: 1, e: "Nada novo entra; o que foi corrigido precisa sair." },
+    { p: "Se o hook já bloqueia edições perigosas, por que rodar o verify também no CI?", o: ["Não precisa", "O hook só roda na máquina de quem usa o agente; o CI vale para todo mundo", "Porque o CI é mais rápido"], c: 1, e: "O CI é a rede final, independente de ferramenta e de pessoa." },
+    { p: "A checagem b.inicio >= a.inicio && b.inicio < a.fim detecta toda sobreposição?", o: ["Sim", "Não: perde o caso em que B começa antes de A e termina dentro dele", "Só detecta horários iguais"], c: 1, e: "A forma correta é a.inicio < b.fim && b.inicio < a.fim, e o banco deve garantir com uma restrição." },
+  ];
+
+  function iniciarQuiz() {
+    const form = $("#form-quiz");
+    const acertos = new Map();
+    QUIZ.forEach((q, i) => {
+      const box = criar("div", "", "pergunta");
+      const fs = criar("fieldset");
+      fs.append(criar("legend", `${i + 1}. ${q.p}`));
+      const ret = criar("p", "", "retorno");
+      q.o.forEach((op, k) => {
+        const lab = criar("label");
+        const inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = `q${i}`;
+        inp.value = String(k);
+        inp.addEventListener("change", () => {
+          const certo = k === q.c;
+          acertos.set(i, certo);
+          ret.className = `retorno ${certo ? "certo" : "errado"}`;
+          ret.textContent = certo ? `Certo! ${q.e}` : `Ainda não. ${q.e}`;
+          const total = [...acertos.values()].filter(Boolean).length;
+          $("#placar").textContent = `Acertos: ${total} de ${QUIZ.length}.`;
+        });
+        lab.append(inp, document.createTextNode(` ${op}`));
+        fs.append(lab);
+      });
+      fs.append(ret);
+      box.append(fs);
+      form.append(box);
+    });
+  }
+
+  /* ---------- Vídeo ---------- */
+  function iniciarVideo() {
+    const player = $("#player");
+    $("#capitulos").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-tempo]");
+      if (!b) return;
+      player.currentTime = Number(b.dataset.tempo);
+      player.focus();
+      player.play().catch(() => {});
+    });
+  }
+
+  /* ---------- Bugs: dinheiro ---------- */
+  const brl = (cent) => (cent / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  function iniciarDinheiro() {
+    const r = $("#dinheiro-n");
+    const atualizar = () => {
+      const n = Number(r.value);
+      let total = 0;
+      for (let i = 0; i < n; i += 1) total += 0.1;
+      const esperado = n / 10;
+      const certo = total === esperado;
+      $("#dinheiro-n-saida").textContent = String(n);
+      const pf = $("#dinheiro-float");
+      pf.replaceChildren(document.createTextNode(`total = ${total} → total === ${esperado}? `), criar("span", certo ? "sim" : "não", certo ? "res-ok" : "res-ruim"));
+      const pc = $("#dinheiro-cents");
+      pc.replaceChildren(document.createTextNode(`totalCents = ${n * 10} → ${brl(n * 10)} `), criar("span", "sempre exato", "res-ok"));
+    };
+    r.addEventListener("input", atualizar);
+    atualizar();
+  }
+
+  /* ---------- Bugs: fuso ---------- */
+  const dataBr = (iso) => iso.split("-").reverse().join("/");
+
+  function iniciarFuso() {
+    const r = $("#fuso-hora");
+    const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" });
+    const atualizar = () => {
+      const meia = Number(r.value);
+      const h = Math.floor(meia / 2);
+      const m = (meia % 2) * 30;
+      $("#fuso-hora-saida").textContent = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      const instante = new Date(Date.UTC(2026, 2, 9, h + 3, m));
+      const utc = instante.toISOString().slice(0, 10);
+      const local = fmt.format(instante);
+      const errou = utc !== local;
+      $("#fuso-utc").replaceChildren(document.createTextNode(`${dataBr(utc)} `), criar("span", errou ? "dia errado!" : "certo, por enquanto", errou ? "res-ruim" : "res-ok"));
+      $("#fuso-certo").replaceChildren(document.createTextNode(`${dataBr(local)} `), criar("span", "sempre certo", "res-ok"));
+    };
+    r.addEventListener("input", atualizar);
+    atualizar();
+  }
+
+  /* ---------- Bugs: sobreposição ---------- */
+  const hhmm = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+  const INICIO_DIA = 540;
+  const FIM_DIA = 780;
+  const pos = (min) => `${((min - INICIO_DIA) / (FIM_DIA - INICIO_DIA)) * 100}%`;
+
+  function veredito(el, conflito) {
+    el.replaceChildren(criar("span", conflito ? "conflito: recusa a reserva" : "livre: aceita a reserva", conflito ? "res-ruim" : "res-ok"));
+  }
+
+  function iniciarSobreposicao() {
+    const a = { inicio: 600, fim: 670 };
+    const barraA = $("#barra-a");
+    const barraB = $("#barra-b");
+    barraA.style.left = pos(a.inicio);
+    barraA.style.width = `calc(${pos(a.fim)} - ${pos(a.inicio)})`;
+    const atualizar = () => {
+      const inicio = Number($("#sob-inicio").value);
+      const b = { inicio, fim: inicio + Number($("#sob-duracao").value) };
+      $("#sob-inicio-saida").textContent = hhmm(inicio);
+      barraB.textContent = `B ${hhmm(b.inicio)}–${hhmm(b.fim)}`;
+      barraB.style.left = pos(b.inicio);
+      barraB.style.width = `calc(${pos(Math.min(b.fim, FIM_DIA))} - ${pos(b.inicio)})`;
+      const ingenua = b.inicio >= a.inicio && b.inicio < a.fim;
+      const correta = a.inicio < b.fim && b.inicio < a.fim;
+      barraB.classList.toggle("conflito", correta);
+      veredito($("#sob-ingenua"), ingenua);
+      veredito($("#sob-correta"), correta);
+      if (correta && !ingenua) $("#sob-ingenua").append(criar("span", " (deixou passar um conflito real!)", "res-ruim"));
+    };
+    $("#sob-inicio").addEventListener("input", atualizar);
+    $("#sob-duracao").addEventListener("change", atualizar);
+    atualizar();
+  }
+
+  /* ---------- Bugs: tenant ---------- */
+  const CLIENTES = {
+    navalhinha: ["Ana (Navalhinha)", "Bruno (Navalhinha)"],
+    "barba-negra": ["Carla (Barba Negra)", "Davi (Barba Negra)"],
+  };
+
+  function iniciarTenant() {
+    const botoes = [...document.querySelectorAll("[data-tenant]")];
+    const sessao = "navalhinha";
+    const mostrar = (corpo) => {
+      botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tenant === corpo)));
+      const vazou = corpo !== sessao;
+      $("#tenant-errado").replaceChildren(document.createTextNode(`${CLIENTES[corpo].join(", ")} `), criar("span", vazou ? "vazou dados de outra barbearia!" : "ok, por enquanto", vazou ? "res-ruim" : "res-ok"));
+      $("#tenant-certo").replaceChildren(document.createTextNode(`${CLIENTES[sessao].join(", ")} `), criar("span", "o corpo foi ignorado", "res-ok"));
+    };
+    botoes.forEach((b) => b.addEventListener("click", () => mostrar(b.dataset.tenant)));
+    mostrar(sessao);
+  }
+
+  /* ---------- Tutorial: copiar arquivos e gerar o script ---------- */
+  async function copiarTexto(texto, aviso) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      aviso("Copiado!");
+    } catch {
+      aviso("Não foi possível copiar; selecione o texto e copie manualmente.");
+    }
+  }
+
+  function montarScript() {
+    const linhas = ["#!/usr/bin/env bash", "# Cria o mini-harness do guia de harness engineering e roda a verificação.", "set -euo pipefail", "mkdir -p mini-barber && cd mini-barber"];
+    document.querySelectorAll("pre[data-arquivo]").forEach((pre) => {
+      const caminho = pre.dataset.arquivo;
+      const pasta = caminho.includes("/") ? caminho.slice(0, caminho.lastIndexOf("/")) : "";
+      if (pasta) linhas.push(`mkdir -p '${pasta}'`);
+      linhas.push(`cat > '${caminho}' <<'FIM_DO_ARQUIVO'`, pre.textContent.replace(/\n$/, ""), "FIM_DO_ARQUIVO");
+    });
+    linhas.push("echo \"Mini-harness criado em $(pwd)\"", "node harness/verify.mjs", "");
+    return linhas.join("\n");
+  }
+
+  function iniciarTutorial() {
+    const saida = $("#script-saida");
+    document.querySelectorAll(".arquivo").forEach((caixa) => {
+      const b = caixa.querySelector("button");
+      b.addEventListener("click", () => copiarTexto(caixa.querySelector("pre").textContent, (msg) => {
+        b.textContent = msg === "Copiado!" ? "Copiado!" : "Erro ao copiar";
+        setTimeout(() => { b.textContent = "Copiar"; }, 1500);
+      }));
+    });
+    $("#copiar-script").addEventListener("click", () => copiarTexto(montarScript(), (msg) => { saida.textContent = msg; }));
+    $("#baixar-script").addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([montarScript()], { type: "text/x-shellscript" }));
+      const a = criar("a");
+      a.href = url;
+      a.download = "criar-mini-barber.sh";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      saida.textContent = "Arquivo baixado. No terminal, na pasta de downloads: bash criar-mini-barber.sh";
+    });
+  }
+
+  iniciarRolagem();
+  iniciarVideo();
+  iniciarDinheiro();
+  iniciarFuso();
+  iniciarSobreposicao();
+  iniciarTenant();
+  iniciarTutorial();
+  iniciarPilha();
+  iniciarLoop();
+  iniciarSimulador();
+  iniciarTrava();
+  iniciarCasos();
+  iniciarFases();
+  iniciarGuards();
+  iniciarHook();
+  iniciarVerify();
+  iniciarProduto();
+  iniciarRegua();
+  iniciarQuiz();
+  })();
+</script>
+</body>
+</html>

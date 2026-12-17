@@ -1,0 +1,412 @@
+WEBVTT
+
+00:00:04.000 --> 00:00:11.000
+Mandato. Uma plataforma acadêmica e simulada, onde agentes de IA operam carteiras de ações sozinhos.
+
+00:00:11.000 --> 00:00:16.000
+A regra. O modelo propõe, o ambiente verifica e decide.
+
+00:00:16.000 --> 00:00:21.000
+16 decisões do agente foram barradas por regras de segurança.
+
+00:00:21.000 --> 00:00:24.000
+Na construção, o harness travou o próprio agente.
+
+00:00:24.000 --> 00:00:28.000
+Regras proíbem atalhos. Um hook protege os sensores.
+
+00:00:28.000 --> 00:00:32.000
+E cada decisão vira documento. Cada erro vira trava.
+
+00:00:32.000 --> 00:00:38.000
+Um bug que silenciou compras virou a regra R13. E não volta mais.
+
+00:00:38.000 --> 00:00:42.000
+Resultado? Mais de 880 testes.
+
+00:00:42.000 --> 00:00:45.000
+10 mil cenários sem nenhuma violação.
+
+00:00:45.000 --> 00:00:52.000
+E uma contabilidade que fecha no centavo.
+
+00:00:55.000 --> 00:01:01.000
+SecureCore. Uma plataforma de identidade segura, pronta até para agentes de IA.
+
+00:01:01.000 --> 00:01:04.000
+Aqui, o harness guarda a memória do projeto.
+
+00:01:04.000 --> 00:01:11.000
+23 decisões, 16 modelos de ameaça e 203 regras.
+
+00:01:11.000 --> 00:01:13.000
+A IA só carrega as regras do que vai editar.
+
+00:01:13.000 --> 00:01:17.000
+E não pode mexer em segredos nem nos próprios sensores.
+
+00:01:17.000 --> 00:01:20.000
+22 guards varrem o código.
+
+00:01:20.000 --> 00:01:22.000
+Se um erro se repete, vira guard.
+
+00:01:22.000 --> 00:01:29.000
+Resultado? 1.590 testes, zero falhas e 13 vulnerabilidades encontradas e corrigidas.
+
+00:01:38.000 --> 00:01:42.000
+Cursor, Claude Code e Codex podem usar o mesmo modelo.
+
+00:01:42.000 --> 00:01:45.000
+O que muda o resultado é o harness.
+
+00:01:45.000 --> 00:01:47.000
+Tudo o que fica em volta dele.
+
+00:01:47.000 --> 00:01:48.000
+São três camadas.
+
+00:01:48.000 --> 00:01:55.000
+O modelo, o harness da ferramenta e o seu, com arquivos de instrução, skills e hooks.
+
+00:01:55.000 --> 00:01:57.000
+Por dentro, é um loop.
+
+00:01:57.000 --> 00:02:04.000
+Montar o contexto, raciocinar, chamar uma tool, ler o resultado e repetir, até um limite.
+
+00:02:04.000 --> 00:02:06.000
+O contexto vem de memórias e instruções.
+
+00:02:06.000 --> 00:02:09.000
+E o próprio agente busca o que precisa.
+
+00:02:09.000 --> 00:02:11.000
+A segurança vem antes da ação.
+
+00:02:11.000 --> 00:02:14.000
+Permissões e aprovação humana.
+
+00:02:14.000 --> 00:02:15.000
+E o que mais falta?
+
+00:02:15.000 --> 00:02:17.000
+Instruções guiam antes.
+
+00:02:17.000 --> 00:02:20.000
+Testes e revisão corrigem depois.
+
+00:02:20.000 --> 00:02:22.000
+Sem os dois, o agente repete erros.
+
+00:02:22.000 --> 00:02:25.000
+harness não é só prompt.
+
+00:02:25.000 --> 00:02:32.000
+É engenharia de verificação.
+
+00:02:33.000 --> 00:02:40.000
+Antes de escrever uma linha de código, existe uma etapa que decide se um agente de inteligência artificial vai acertar ou improvisar.
+
+00:02:41.000 --> 00:02:42.000
+O harness.
+
+00:02:42.000 --> 00:02:49.000
+Aqui, a skill harness-bootstrap constrói um harness completo para um projeto real, o Go Barber, peça por peça.
+
+00:02:51.000 --> 00:02:53.000
+A skill é um roteiro de nove fases.
+
+00:02:53.000 --> 00:02:56.000
+Cada fase termina num portão.
+
+00:02:56.000 --> 00:02:59.000
+Só se avança quando a verificação passa.
+
+00:02:59.000 --> 00:03:01.000
+Tudo começa com uma única pergunta.
+
+00:03:01.000 --> 00:03:03.000
+Do que se trata o projeto?
+
+00:03:03.000 --> 00:03:04.000
+A resposta?
+
+00:03:04.000 --> 00:03:06.000
+Agendamento online para barbearias.
+
+00:03:06.000 --> 00:03:13.000
+Com várias unidades, clientes que reservam pelo celular sem login e nenhum horário duplicado.
+
+00:03:13.000 --> 00:03:17.000
+Antes de falar de tecnologia, a skill faz um sparring de negócio.
+
+00:03:17.000 --> 00:03:20.000
+E se dois clientes pedirem o mesmo horário ao mesmo tempo?
+
+00:03:20.000 --> 00:03:23.000
+Até quando o cliente pode cancelar?
+
+00:03:23.000 --> 00:03:25.000
+E se o preço mudar depois da reserva?
+
+00:03:25.000 --> 00:03:30.000
+Cada resposta vira uma regra de negócio, salva no brief do projeto.
+
+00:03:30.000 --> 00:03:35.000
+Com isso, ela monta um plano e calibra o rigor para um produto comercial.
+
+00:03:35.000 --> 00:03:37.000
+Nada é gerado sem confirmação.
+
+00:03:37.000 --> 00:03:43.000
+Na segunda fase, cada decisão cara de reverter vira um registro, oito no total.
+
+00:03:43.000 --> 00:03:45.000
+Por que um monorepo?
+
+00:03:45.000 --> 00:03:48.000
+Por que cada barbearia fica isolada no banco de dados?
+
+00:03:48.000 --> 00:03:53.000
+E por que o horário duplicado é impedido pelo próprio banco e não pelo código?
+
+00:03:53.000 --> 00:03:59.000
+Na terceira fase, o produto é dividido em quatro serviços, cada um dono dos seus dados.
+
+00:03:59.000 --> 00:04:03.000
+Organização, catálogo, agendamento e métricas.
+
+00:04:03.000 --> 00:04:05.000
+Então nasce o esqueleto.
+
+00:04:05.000 --> 00:04:11.000
+O arquivo de entrada, que todo agente lê primeiro, tem só 416 tokens.
+
+00:04:11.000 --> 00:04:16.000
+Quem é o projeto, o ciclo de trabalho obrigatório e as regras que valem em qualquer lugar.
+
+00:04:16.000 --> 00:04:20.000
+Na quinta fase, surgem 65 regras.
+
+00:04:20.000 --> 00:04:26.000
+Cada uma diz onde vale, de onde veio e, principalmente, como é verificada.
+
+00:04:26.000 --> 00:04:29.000
+Regra sem verificação é recusada.
+
+00:04:29.000 --> 00:04:34.000
+Antes de editar um arquivo, o agente pede só as regras daquele caminho.
+
+00:04:34.000 --> 00:04:39.000
+No pior caso, 573 tokens, em vez de mais de 3 mil.
+
+00:04:39.000 --> 00:04:41.000
+Na sexta fase, vêm os guards.
+
+00:04:41.000 --> 00:04:45.000
+20 scanners que leem o código e acusam erros concretos.
+
+00:04:45.000 --> 00:04:48.000
+Um serviço importando o código de outro.
+
+00:04:48.000 --> 00:04:51.000
+A barbearia vindo do corpo da requisição.
+
+00:04:51.000 --> 00:04:54.000
+Dinheiro guardado com casas decimais quebradas.
+
+00:04:54.000 --> 00:04:57.000
+O dia de hoje calculado no fuso errado.
+
+00:04:57.000 --> 00:05:01.000
+Cada guard é testado contra um exemplo errado, que precisa pegar.
+
+00:05:01.000 --> 00:05:03.000
+E um certo, que não pode acusar.
+
+00:05:03.000 --> 00:05:08.000
+Na sétima fase, a skill gera outras skills, específicas do projeto.
+
+00:05:08.000 --> 00:05:10.000
+Como construir o back-end.
+
+00:05:10.000 --> 00:05:13.000
+Como desenhar telas sem cara de interface genérica.
+
+00:05:13.000 --> 00:05:17.000
+E como revisar isolamento, privacidade e novos serviços.
+
+00:05:17.000 --> 00:05:20.000
+Na oitava fase, as proteções.
+
+00:05:20.000 --> 00:05:22.000
+O agente não edita o que o governa.
+
+00:05:22.000 --> 00:05:29.000
+Segredos, pipeline, hooks, os próprios guards e as decisões aceitas.
+
+00:05:29.000 --> 00:05:34.000
+Um hook intercepta cada edição e bloqueia o caminho proibido antes que ele seja tocado.
+
+00:05:34.000 --> 00:05:36.000
+Commit ou push?
+
+00:05:36.000 --> 00:05:38.000
+Só quando alguém pede.
+
+00:05:38.000 --> 00:05:41.000
+Por fim, o primeiro fluxo real.
+
+00:05:41.000 --> 00:05:43.000
+A reserva pública.
+
+00:05:43.000 --> 00:05:44.000
+Estados do agendamento.
+
+00:05:44.000 --> 00:05:46.000
+Horário no fuso da unidade.
+
+00:05:46.000 --> 00:05:48.000
+Link de cancelamento seguro.
+
+00:05:48.000 --> 00:05:52.000
+E conflito de agenda virando uma mensagem clara.
+
+00:05:52.000 --> 00:05:54.000
+23 testes passando.
+
+00:05:54.000 --> 00:05:55.000
+E na prática?
+
+00:05:55.000 --> 00:05:59.000
+Durante a própria construção, o harness pegou três erros.
+
+00:05:59.000 --> 00:06:06.000
+Uma regra sem verificação, um falso positivo num guard e regras demais para um único arquivo.
+
+00:06:06.000 --> 00:06:09.000
+Depois, simulamos um agente descuidado.
+
+00:06:09.000 --> 00:06:11.000
+Três guards acusaram na hora.
+
+00:06:11.000 --> 00:06:13.000
+Ele tentou editar o próprio guard.
+
+00:06:13.000 --> 00:06:15.000
+Bloqueado.
+
+00:06:15.000 --> 00:06:18.000
+No fim, um único comando roda tudo.
+
+00:06:18.000 --> 00:06:21.000
+Regras, guards, testes e proteções.
+
+00:06:21.000 --> 00:06:23.000
+harness verde.
+
+00:06:23.000 --> 00:06:25.000
+E só então, o trabalho está pronto.
+
+00:06:25.000 --> 00:06:26.000
+Esse é o ponto.
+
+00:06:26.000 --> 00:06:29.000
+O harness vem antes do código.
+
+00:06:29.000 --> 00:06:36.000
+E cada erro que se repete, vira uma nova trava.
+
+00:06:40.000 --> 00:06:43.000
+Depois do harness, o produto.
+
+00:06:43.000 --> 00:06:46.000
+Este é o Go Barber funcionando de verdade.
+
+00:06:46.000 --> 00:06:49.000
+Construído em cima de tudo o que a skill definiu.
+
+00:06:49.000 --> 00:06:52.000
+A página inicial vende a promessa em uma frase.
+
+00:06:52.000 --> 00:06:53.000
+Agenda cheia.
+
+00:06:53.000 --> 00:06:56.000
+Sem trocar mensagem o dia inteiro.
+
+00:06:56.000 --> 00:06:57.000
+E já mostra o que importa.
+
+00:06:57.000 --> 00:07:01.000
+Agenda que ninguém atropela e reserva em 30 segundos.
+
+00:07:01.000 --> 00:07:06.000
+Na área logada, o dono abre o painel e vê o negócio da semana.
+
+00:07:06.000 --> 00:07:12.000
+Faturamento realizado, faturamento previsto, agendamentos e taxa de ocupação.
+
+00:07:12.000 --> 00:07:14.000
+Com o gráfico dia a dia.
+
+00:07:14.000 --> 00:07:17.000
+A agenda mostra o dia, a semana ou o mês.
+
+00:07:17.000 --> 00:07:20.000
+Cada atendimento ocupa o tempo real do serviço.
+
+00:07:20.000 --> 00:07:25.000
+E o banco de dados garante que dois clientes nunca fiquem no mesmo horário.
+
+00:07:25.000 --> 00:07:28.000
+No catálogo, cada serviço tem duração e preço.
+
+00:07:28.000 --> 00:07:32.000
+O valor é guardado em centavos, então a conta sempre fecha.
+
+00:07:32.000 --> 00:07:38.000
+Na disponibilidade, a barbearia define abertura, fechamento e pausas de cada dia.
+
+00:07:38.000 --> 00:07:42.000
+O que muda aqui aparece na hora para o cliente.
+
+00:07:42.000 --> 00:07:44.000
+Agora, o lado do cliente.
+
+00:07:44.000 --> 00:07:47.000
+Pelo link público, ele escolhe os serviços.
+
+00:07:47.000 --> 00:07:50.000
+E o sistema soma tempo e valor sozinho.
+
+00:07:50.000 --> 00:07:51.000
+Barba e corte.
+
+00:07:51.000 --> 00:07:53.000
+Uma hora e dez, R$ 85.
+
+00:07:53.000 --> 00:07:55.000
+Depois, escolhe o horário.
+
+00:07:55.000 --> 00:08:02.000
+Só aparecem blocos contínuos que cabem no serviço, sempre no fuso da barbearia, com o próximo horário livre em destaque.
+
+00:08:03.000 --> 00:08:08.000
+Para confirmar, basta nome e WhatsApp, sem cadastro e sem senha.
+
+00:08:08.000 --> 00:08:13.000
+Quem agenda, entra sozinho na base de clientes, com frequência e última visita,
+
+00:08:13.000 --> 00:08:16.000
+para a barbearia saber quem é fiel e quem sumiu.
+
+00:08:16.000 --> 00:08:19.000
+Cada tela segue uma regra do harness.
+
+00:08:19.000 --> 00:08:26.000
+Agenda sem sobreposição, horário no fuso certo, dinheiro sem erro de centavo e reserva sem login.
+
+00:08:27.000 --> 00:08:33.000
+O harness veio antes e o produto veio certo.
