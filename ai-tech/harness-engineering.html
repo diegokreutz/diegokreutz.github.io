@@ -114,7 +114,7 @@
   .heroi { padding-top: 3rem; display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 60rem) { .heroi { grid-template-columns: 1.1fr 1fr; } }
   .heroi__frase { font-family: var(--mao); font-size: 1.5rem; color: var(--laranja); margin: 0.5rem 0 1rem; }
-  .palco { perspective: 1100px; height: 24rem; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; position: relative; }
+  .palco { perspective: 1100px; height: 24rem; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; position: relative; }
   .palco:active { cursor: grabbing; }
   .pilha { position: relative; width: 17rem; height: 17rem; transform-style: preserve-3d; transition: transform 0.08s linear; }
   .placa {
@@ -141,6 +141,7 @@
     font-family: var(--mao); font-size: 0.95rem; transition: background 0.3s, transform 0.3s;
   }
   .no.ativo { background: var(--azul); color: #fff; transform: translate(-50%, -50%) scale(1.12); }
+  @media (max-width: 26rem) { .no { width: 6rem; font-size: 0.85rem; } }
   .roda__centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-family: var(--mao); }
   .roda__centro strong { display: block; font-size: 2rem; }
   .registro { background: var(--codigo); color: var(--codigo-texto); font-family: var(--mono); font-size: 0.88rem; border-radius: 10px; padding: 1rem; min-height: 14rem; max-height: 20rem; overflow-y: auto; }
@@ -150,9 +151,9 @@
 
   /* Fluxo de setas */
   .fluxo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
-  .fluxo__passo { border: 2px solid var(--borda); border-radius: 10px; padding: 0.5rem 0.9rem; background: var(--cartao); font-family: var(--mao); opacity: 0.25; transition: opacity 0.5s, transform 0.5s; }
+  .fluxo__passo { border: 2px solid var(--borda); border-radius: 10px; padding: 0.5rem 0.9rem; background: var(--cartao); font-family: var(--mao); transition: transform 0.5s, box-shadow 0.5s; }
   .fluxo__passo small { display: block; font-family: var(--texto); font-size: 0.8rem; color: var(--tinta-2); }
-  .fluxo__passo.visivel { opacity: 1; transform: translateY(-3px); }
+  .fluxo__passo.visivel { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--borda); }
   .fluxo__passo--erro { border-color: var(--laranja-vivo); color: var(--laranja); }
   .fluxo__passo--trava { border-color: var(--azul); color: var(--azul); }
   .fluxo__seta { font-size: 1.4rem; color: var(--tinta-2); }
@@ -255,10 +256,10 @@
   article.cartao + article.cartao { margin-top: 1.25rem; }
   .compara { display: grid; gap: 0.75rem; margin: 0.75rem 0; }
   @media (min-width: 40rem) { .compara { grid-template-columns: 1fr 1fr; } }
-  .compara > div { background: var(--papel-2); border-radius: 10px; padding: 0.75rem 1rem; }
+  .compara > div { min-width: 0; background: var(--papel-2); border-radius: 10px; padding: 0.75rem 1rem; }
   .compara h4 { margin: 0 0 0.35rem; font-family: var(--mao); font-size: 1.05rem; }
-  .compara code { white-space: pre-wrap; }
-  .res-ok { color: var(--verde); font-weight: 700; }
+  .compara code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .res-ok { color: #17613a; font-weight: 700; }
   .res-ruim { color: var(--laranja); font-weight: 700; }
   .linha-tempo { position: relative; height: 6rem; background: var(--papel-2); border-radius: 10px; margin: 1rem 0 0.25rem; overflow: hidden; }
   .barra { position: absolute; height: 2.1rem; border: 2px solid var(--borda); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; overflow: hidden; transition: left 0.2s, width 0.2s; }
@@ -273,29 +274,26 @@
   /* Arquivos do tutorial */
   .arquivo { margin: 1.25rem 0; }
   .arquivo__topo { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--borda); color: #fff; font-family: var(--mono); font-size: 0.85rem; padding: 0.35rem 0.5rem 0.35rem 0.9rem; border-radius: 10px 10px 0 0; }
+  .arquivo__topo span { min-width: 0; overflow-wrap: anywhere; }
+  .arquivo__topo .botao { flex-shrink: 0; }
   .arquivo pre { margin: 0; border-radius: 0 0 10px 10px; }
   .botao--mini { font-size: 0.85rem; padding: 0.15rem 0.7rem; box-shadow: none; }
   .arvore { background: var(--cartao); color: var(--tinta); border: 2px solid var(--borda); }
   .passos-tutorial { counter-reset: passo; padding-left: 0; list-style: none; }
-  .passos-tutorial > li { counter-increment: passo; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
+  .passos-tutorial > li { min-width: 0; counter-increment: passo; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
   .passos-tutorial > li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--azul); color: #fff; font-family: var(--mao); font-weight: 700; display: flex; align-items: center; justify-content: center; }
   .esperado { border-left: 4px solid var(--verde); background: var(--verde-claro); padding: 0.5rem 0.9rem; border-radius: 0 10px 10px 0; }
+  pre.esperado { color: var(--tinta); }
 
   .rodape { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid #d9d2c7; color: var(--tinta-2); font-size: 0.95rem; }
-
-  /* Aparição ao rolar */
-  .surge { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
-  .surge.visto { opacity: 1; transform: none; }
-  .sem-js .surge { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-    .surge { opacity: 1; transform: none; }
   }
 </style>
 </head>
-<body class="sem-js">
+<body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo">
@@ -353,7 +351,7 @@
   </section>
 
   <!-- Vídeo -->
-  <section class="faixa bloco surge" id="video" aria-labelledby="t-video">
+  <section class="faixa bloco" id="video" aria-labelledby="t-video">
     <span class="etiqueta">o vídeo · Diego Santos</span>
     <h2 id="t-video">Assista primeiro: a série completa em 8 minutos e meio</h2>
     <p class="lead">Este guia nasceu do vídeo <cite>Harness engineering: série completa</cite>, criado por <strong>Diego Santos</strong>. Os casos Mandato e SecureCore, o projeto Go Barber, a skill <code>harness-bootstrap</code> e os números citados aqui são todos do trabalho dele. O guia acrescenta explicações, simulações e um tutorial prático.</p>
@@ -517,7 +515,7 @@
   </section>
 
   <!-- Conceito -->
-  <section class="faixa bloco surge" id="conceito" aria-labelledby="t-conceito">
+  <section class="faixa bloco" id="conceito" aria-labelledby="t-conceito">
     <span class="etiqueta">Parte 1</span>
     <h2 id="t-conceito">O que é harness</h2>
     <p class="lead">Harness, em inglês, é o arreio: o conjunto de correias que conduz a força de um cavalo para onde ela é útil. Em IA, é tudo o que conduz a força do modelo: instruções, ferramentas, memória, permissões, testes, verificadores e travas.</p>
@@ -556,7 +554,7 @@
   </section>
 
   <!-- Loop -->
-  <section class="faixa bloco surge" id="loop" aria-labelledby="t-loop">
+  <section class="faixa bloco" id="loop" aria-labelledby="t-loop">
     <span class="etiqueta">Parte 2</span>
     <h2 id="t-loop">Por dentro, é um loop</h2>
     <p class="lead">Todo agente de código funciona do mesmo jeito: monta o contexto, raciocina, chama uma tool, lê o resultado e repete, até terminar ou atingir um limite. Rode o loop abaixo e acompanhe um exemplo concreto.</p>
@@ -588,7 +586,7 @@
   </section>
 
   <!-- Guiar e corrigir -->
-  <section class="faixa bloco surge" id="guiar" aria-labelledby="t-guiar">
+  <section class="faixa bloco" id="guiar" aria-labelledby="t-guiar">
     <span class="etiqueta">Parte 3</span>
     <h2 id="t-guiar">Guiar antes, corrigir depois</h2>
     <p class="lead">O que mais falta na maioria dos projetos é combinar os dois lados. <strong>Feedforward</strong> são as guias, antes de agir: instruções e skills. <strong>Feedback</strong> são os sensores, depois de agir: testes, linters e revisão. Sem os dois, o agente repete erros.</p>
@@ -617,7 +615,7 @@
   </section>
 
   <!-- Casos -->
-  <section class="faixa bloco surge" id="casos" aria-labelledby="t-casos">
+  <section class="faixa bloco" id="casos" aria-labelledby="t-casos">
     <span class="etiqueta">Parte 4</span>
     <h2 id="t-casos">Dois casos reais</h2>
     <p class="lead">Toque em cada cartão para virá-lo e ver como o harness foi usado.</p>
@@ -678,7 +676,7 @@
   </section>
 
   <!-- Fases -->
-  <section class="faixa bloco surge" id="fases" aria-labelledby="t-fases">
+  <section class="faixa bloco" id="fases" aria-labelledby="t-fases">
     <span class="etiqueta">Parte 5 · Go Barber</span>
     <h2 id="t-fases">Nove fases, um portão entre cada uma</h2>
     <p class="lead">Antes de escrever uma linha de código, existe uma etapa que decide se o agente vai acertar ou improvisar: o harness. A skill <code>harness-bootstrap</code> constrói um harness completo para um projeto real, o <strong>Go Barber</strong> (agendamento online para barbearias), peça por peça. Cada fase termina num portão: só se avança quando a verificação passa.</p>
@@ -693,7 +691,7 @@
   </section>
 
   <!-- Laboratório -->
-  <section class="faixa bloco surge" id="laboratorio" aria-labelledby="t-lab">
+  <section class="faixa bloco" id="laboratorio" aria-labelledby="t-lab">
     <span class="etiqueta">Parte 6</span>
     <h2 id="t-lab">Laboratório: um agente descuidado</h2>
     <p class="lead">No vídeo, um agente descuidado foi simulado de propósito. Três guards acusaram na hora, e a tentativa de editar o próprio guard foi bloqueada. Reproduza aqui.</p>
@@ -721,7 +719,7 @@
   </section>
 
   <!-- Bugs -->
-  <section class="faixa bloco surge" id="bugs" aria-labelledby="t-bugs">
+  <section class="faixa bloco" id="bugs" aria-labelledby="t-bugs">
     <span class="etiqueta">Parte 7</span>
     <h2 id="t-bugs">Os bugs por trás dos guards</h2>
     <p class="lead">Um guard só faz sentido quando você entende o bug que ele evita. Os quatro abaixo parecem bobos, passam em revisão apressada e custam caro em produção. Todas as contas desta seção rodam de verdade no seu navegador.</p>
@@ -804,7 +802,7 @@ ALTER TABLE appointments ADD CONSTRAINT sem_sobreposicao
   </section>
 
   <!-- Produto -->
-  <section class="faixa bloco surge" id="produto" aria-labelledby="t-produto">
+  <section class="faixa bloco" id="produto" aria-labelledby="t-produto">
     <span class="etiqueta">Parte 8</span>
     <h2 id="t-produto">Depois do harness, o produto</h2>
     <p class="lead">O Go Barber funcionando de verdade, construído em cima de tudo que a skill definiu. A página inicial promete: "Sua agenda cheia, sem trocar mensagem o dia inteiro". Cada tela segue uma regra do harness.</p>
@@ -861,7 +859,7 @@ ALTER TABLE appointments ADD CONSTRAINT sem_sobreposicao
   </section>
 
   <!-- Começar -->
-  <section class="faixa bloco surge" id="comecar" aria-labelledby="t-comecar">
+  <section class="faixa bloco" id="comecar" aria-labelledby="t-comecar">
     <span class="etiqueta">Parte 9</span>
     <h2 id="t-comecar">Mão na massa: um mini-harness em 15 minutos</h2>
     <p class="lead">Agora é com você. Abaixo está um harness completo e pequeno para o <strong>Mini Barber</strong>, uma versão de brinquedo do Go Barber. Ele é auto-contido: só precisa do <strong>Node.js 20 ou mais recente</strong>, sem instalar nenhum pacote. Cada arquivo foi testado, e as saídas mostradas são as reais.</p>
@@ -1239,7 +1237,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   </section>
 
   <!-- Erros comuns -->
-  <section class="faixa bloco surge" id="erros" aria-labelledby="t-erros">
+  <section class="faixa bloco" id="erros" aria-labelledby="t-erros">
     <span class="etiqueta">Parte 10</span>
     <h2 id="t-erros">Seis erros comuns ao montar um harness</h2>
     <p class="lead">Cada um parece razoável no começo e cobra o preço depois. Para cada sintoma, a correção que o Go Barber e o mini-harness usam.</p>
@@ -1254,7 +1252,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   </section>
 
   <!-- Quiz -->
-  <section class="faixa bloco surge" id="quiz" aria-labelledby="t-quiz">
+  <section class="faixa bloco" id="quiz" aria-labelledby="t-quiz">
     <span class="etiqueta">Parte 11</span>
     <h2 id="t-quiz">Teste o que ficou</h2>
     <div id="form-quiz"></div>
@@ -1262,7 +1260,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   </section>
 
   <!-- Glossário -->
-  <section class="faixa bloco surge" id="glossario" aria-labelledby="t-glossario">
+  <section class="faixa bloco" id="glossario" aria-labelledby="t-glossario">
     <h2 id="t-glossario">Glossário rápido</h2>
     <dl class="glossario">
       <dt>Harness</dt><dd>Tudo o que fica em volta do modelo de IA e define como ele trabalha: contexto, ferramentas, regras, verificações e proteções.</dd>
@@ -1297,7 +1295,6 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
 
 <script type="module">
   (() => {
-  document.body.classList.remove("sem-js");
   const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (seletor) => document.querySelector(seletor);
 
@@ -1308,26 +1305,22 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
     return el;
   }
 
-  /* ---------- Progresso e aparição ---------- */
+  /* ---------- Barra de progresso da leitura ---------- */
+  // O conteúdo fica sempre visível: nada é escondido à espera da rolagem.
   function iniciarRolagem() {
     const barra = $("#progresso");
+    let agendado = false;
     const atualizar = () => {
+      agendado = false;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       barra.style.width = `${total > 0 ? (window.scrollY / total) * 100 : 0}%`;
     };
-    window.addEventListener("scroll", () => requestAnimationFrame(atualizar), { passive: true });
-    const obs = new IntersectionObserver((entradas) => {
-      entradas.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visto");
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll(".surge").forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("visto");
-      else obs.observe(el);
-    });
+    window.addEventListener("scroll", () => {
+      if (agendado) return;
+      agendado = true;
+      requestAnimationFrame(atualizar);
+    }, { passive: true });
+    atualizar();
   }
 
   /* ---------- Pilha 3D das camadas ---------- */
@@ -1425,6 +1418,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
       const n = passo % NOS.length;
       els.forEach((el, i) => el.classList.toggle("ativo", i === n));
       volta.textContent = String(v + 1);
+      if (passo === 0) registro.replaceChildren(); // tira a instrução inicial
       if (n === 0) linha(`── volta ${v + 1} ──`);
       const fim = passo === total - 1;
       linha(`[${NOS[n]}] ${ROTEIRO[v][n]}`, fim ? "ok" : (n === 3 && v === 0 ? "ruim" : ""));
@@ -1549,8 +1543,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
     const botoes = FASES.map((f, i) => {
       const b = criar("button", "", "fase");
       b.type = "button";
-      b.append(criar("b", String(i + 1)), criar("span", f.nome), criar("span", `portão: ${f.portao}`, "fase__portao"));
-      b.setAttribute("aria-label", `Fase ${i + 1}: ${f.nome}`);
+      b.append(criar("span", "Fase ", "sr"), criar("b", String(i + 1)), criar("span", f.nome), criar("span", `portão: ${f.portao}`, "fase__portao"));
       b.style.transform = `rotateY(${i * passo}deg) translateZ(var(--r))`;
       b.addEventListener("click", () => ir(i));
       anel.append(b);
@@ -1949,6 +1942,20 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   iniciarProduto();
   iniciarRegua();
   iniciarQuiz();
+
+  // Link direto (#secao): o navegador pula para a seção antes de o script montar
+  // os blocos acima dela, que a empurram para baixo. Reposiciona depois de montar
+  // e de novo quando tudo carregar, se a pessoa ainda não tiver rolado.
+  function irParaAncora() {
+    const alvo = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (alvo) alvo.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+  let rolouSozinho = false;
+  window.addEventListener("wheel", () => { rolouSozinho = true; }, { once: true, passive: true });
+  window.addEventListener("touchmove", () => { rolouSozinho = true; }, { once: true, passive: true });
+  window.addEventListener("keydown", () => { rolouSozinho = true; }, { once: true });
+  irParaAncora();
+  window.addEventListener("load", () => { if (!rolouSozinho) irParaAncora(); });
   })();
 </script>
 </body>
