@@ -15,6 +15,7 @@ index.html         the whole page
 css/style.css      styling (clean academic, light theme)
 js/main.js         EN/PT/ES language toggle
 img/diego.png      photo
+students/          page linking students' dissertations, defenses and project sites
 .nojekyll          tells GitHub Pages to serve files without Jekyll processing
 ```
 
