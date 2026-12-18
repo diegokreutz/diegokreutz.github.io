@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Ranking de sites pessoais de pesquisadores</title>
+    <meta
+      name="description"
+      content="Ranking de 101 sites pessoais de pesquisadores internacionais, com notas por critério, medições e análise de estilo."
+    />
+    <style>
+      :root {
+        --texto: #1a1a1a;
+        --suave: #555;
+        --filete: #e2e2e2;
+        --fundo-linha: #f7f7f5;
+        --destaque: #8a2b0e;
+        --barra: #c9734f;
+        --barra-fundo: #efe7e2;
+        --largura: 72rem;
+        --serifa: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--texto);
+        background: #fff;
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      header,
+      main,
+      footer {
+        max-width: var(--largura);
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      header {
+        padding-top: 2.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--filete);
+      }
+
+      h1 {
+        font-family: var(--serifa);
+        font-size: clamp(1.75rem, 4vw, 2.6rem);
+        font-weight: 600;
+        line-height: 1.15;
+        margin: 0 0 0.75rem;
+      }
+
+      h2 {
+        font-family: var(--serifa);
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin: 2rem 0 0.75rem;
+      }
+
+      .lead {
+        color: var(--suave);
+        max-width: 46rem;
+        margin: 0 0 1rem;
+      }
+
+      .numeros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem 2.5rem;
+        margin: 1.25rem 0 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .numeros strong {
+        display: block;
+        font-family: var(--serifa);
+        font-size: 1.9rem;
+        font-weight: 600;
+        color: var(--destaque);
+        line-height: 1;
+      }
+
+      .numeros span {
+        color: var(--suave);
+        font-size: 0.875rem;
+      }
+
+      .rubrica {
+        color: var(--suave);
+        font-size: 0.875rem;
+        margin: 0.75rem 0 0;
+      }
+
+      .filtros {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin: 1.5rem 0 1rem;
+      }
+
+      @media (width >= 48rem) {
+        .filtros {
+          grid-template-columns: 2fr 1fr 1fr 1fr;
+        }
+      }
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--suave);
+        margin-bottom: 0.25rem;
+      }
+
+      input,
+      select {
+        width: 100%;
+        font: inherit;
+        padding: 0.45rem 0.6rem;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        background: #fff;
+        color: var(--texto);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--destaque);
+        outline-offset: 2px;
+      }
+
+      .contagem {
+        color: var(--suave);
+        font-size: 0.875rem;
+        margin: 0 0 0.5rem;
+      }
+
+      .tabela-envoltorio {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.925rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.6rem 0.5rem;
+        border-bottom: 1px solid var(--filete);
+        vertical-align: top;
+      }
+
+      th {
+        font-size: 0.8rem;
+        color: var(--suave);
+        font-weight: 600;
+        border-bottom: 2px solid var(--texto);
+        white-space: nowrap;
+      }
+
+      th button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      th button::after {
+        content: " \2195";
+        opacity: 0.4;
+      }
+
+      th[aria-sort="ascending"] button::after {
+        content: " \2191";
+        opacity: 1;
+      }
+
+      th[aria-sort="descending"] button::after {
+        content: " \2193";
+        opacity: 1;
+      }
+
+      .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pos {
+        font-family: var(--serifa);
+        font-size: 1.15rem;
+        font-weight: 600;
+        width: 3rem;
+      }
+
+      .nome a {
+        color: var(--texto);
+        font-weight: 600;
+        text-decoration-color: var(--barra);
+        text-underline-offset: 3px;
+      }
+
+      .nome a:hover {
+        color: var(--destaque);
+      }
+
+      .sub {
+        display: block;
+        color: var(--suave);
+        font-size: 0.825rem;
+      }
+
+      .etiqueta {
+        display: inline-block;
+        font-size: 0.75rem;
+        border: 1px solid var(--filete);
+        border-radius: 999px;
+        padding: 0.05rem 0.55rem;
+        white-space: nowrap;
+      }
+
+      .nota {
+        font-family: var(--serifa);
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+
+      .barra {
+        display: block;
+        height: 4px;
+        margin-top: 0.3rem;
+        background: var(--barra-fundo);
+        border-radius: 2px;
+      }
+
+      .barra span {
+        display: block;
+        height: 100%;
+        background: var(--barra);
+        border-radius: 2px;
+      }
+
+      tr.top40 td.pos {
+        color: var(--destaque);
+      }
+
+      .abrir {
+        font: inherit;
+        font-size: 0.8rem;
+        color: var(--destaque);
+        background: none;
+        border: 1px solid var(--filete);
+        border-radius: 4px;
+        padding: 0.2rem 0.5rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      tr.detalhe td {
+        background: var(--fundo-linha);
+        padding: 1rem;
+      }
+
+      .detalhe-grade {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem 2rem;
+      }
+
+      @media (width >= 48rem) {
+        .detalhe-grade {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .detalhe-grade h3 {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--suave);
+        margin: 0 0 0.25rem;
+      }
+
+      .detalhe-grade p {
+        margin: 0;
+      }
+
+      .criterios {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        gap: 0.5rem 1rem;
+        margin: 0;
+      }
+
+      .criterios dt {
+        font-size: 0.8rem;
+        color: var(--suave);
+      }
+
+      .criterios dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+
+      .col-media {
+        display: none;
+      }
+
+      @media (width >= 36rem) {
+        .col-media {
+          display: table-cell;
+        }
+      }
+
+      .col-opcional {
+        display: none;
+      }
+
+      @media (width >= 60rem) {
+        .col-opcional {
+          display: table-cell;
+        }
+      }
+
+      footer {
+        color: var(--suave);
+        font-size: 0.85rem;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .nome a {
+          transition: color 0.15s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Os melhores sites pessoais de pesquisadores</h1>
+      <p class="lead">
+        Ranking de sites pessoais de pesquisadores internacionais renomados, visitados e medidos em 18 de dezembro de 2026. Cada site recebeu notas de 0 a 10 em oito critérios ponderados; clique em "Detalhes" para ver a análise de estilo e o que vale copiar.
+      </p>
+      <ul class="numeros">
+        <li><strong>113</strong><span>candidatos medidos</span></li>
+        <li><strong>110</strong><span>sites analisados</span></li>
+        <li><strong>101</strong><span>sites ranqueados</span></li>
+        <li><strong>2</strong><span>sites multilíngues</span></li>
+      </ul>
+      <p class="rubrica">
+        Pesos: clareza 20%, design e tipografia 20%, publicações 15%, navegação 10%, desempenho 10%, responsividade e acessibilidade 10%, personalidade 10%, atualização 5%.
+      </p>
+    </header>
+
+    <main>
+      <h2>Ranking completo</h2>
+      <div class="filtros" role="search" aria-label="Filtrar o ranking">
+        <div>
+          <label for="busca">Buscar por nome, área ou instituição</label>
+          <input id="busca" type="search" autocomplete="off" placeholder="ex.: MIT, redes, Barron" />
+        </div>
+        <div>
+          <label for="grupo">Área</label>
+          <select id="grupo">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div>
+          <label for="arquetipo">Estilo</label>
+          <select id="arquetipo">
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <div>
+          <label for="faixa">Faixa</label>
+          <select id="faixa">
+            <option value="">Todos os 101</option>
+            <option value="10">Top 10</option>
+            <option value="40">Top 40</option>
+          </select>
+        </div>
+      </div>
+      <p class="contagem"><span id="contagem" aria-live="polite"></span>. Clique no cabeçalho de uma coluna para ordenar.</p>
+      <div class="tabela-envoltorio">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="num" data-chave="posicao" aria-sort="ascending"><button type="button">#</button></th>
+              <th scope="col" data-chave="nome"><button type="button">Pesquisador</button></th>
+              <th scope="col" class="col-media" data-chave="arquetipo"><button type="button">Estilo</button></th>
+              <th scope="col" class="num col-opcional" data-chave="design"><button type="button">Design</button></th>
+              <th scope="col" class="num col-opcional" data-chave="publicacoes"><button type="button">Publicações</button></th>
+              <th scope="col" class="num col-opcional" data-chave="bytes"><button type="button">HTML</button></th>
+              <th scope="col" class="num" data-chave="nota"><button type="button">Nota</button></th>
+              <th scope="col"><span class="sub">Análise</span></th>
+            </tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        Metodologia: candidatos descobertos por busca na web (listas, Hacker News, templates acadêmicos) e por conhecimento prévio; cada URL medido com curl; análise qualitativa feita por oito analistas com instrução padronizada. A nota de desempenho considera só o HTML da página inicial. Diferenças de 0,1 a 0,2 ponto não indicam diferença real de qualidade. Relatório completo em <code>relatorio.md</code>.
+      </p>
+    </footer>
+
+    <script type="application/json" id="dados">
+      __DADOS__
+    </script>
+    <script>
+      (() => {
+        const DADOS = JSON.parse(document.getElementById("dados").textContent);
+        const ROTULOS_GRUPO = {
+          "redes-seg": "Redes e segurança",
+          ia: "IA",
+          hci: "HCI",
+          sistemas: "Sistemas",
+          teoria: "Teoria",
+          pl: "Linguagens de programação",
+          outra: "Outras áreas",
+        };
+        const ROTULOS_ESTILO = {
+          "academico-classico-uma-pagina": "Acadêmico clássico",
+          "minimalista-texto": "Minimalista",
+          template: "Template",
+          "blog-ensaios": "Blog e ensaios",
+          institucional: "Institucional",
+          "portfolio-visual": "Portfólio visual",
+          "interativo-exploravel": "Interativo",
+        };
+        const CRITERIOS = [
+          ["clareza", "Clareza (20%)"],
+          ["design", "Design (20%)"],
+          ["publicacoes", "Publicações (15%)"],
+          ["navegacao", "Navegação (10%)"],
+          ["desempenho", "Desempenho (10%)"],
+          ["responsividade", "Responsividade (10%)"],
+          ["personalidade", "Personalidade (10%)"],
+          ["atualizacao", "Atualização (5%)"],
+        ];
+        const TEXTOS = [
+          ["funciona", "O que funciona"],
+          ["nao_funciona", "O que não funciona"],
+          ["copiar", "O que copiar"],
+          ["diferenciais", "Diferenciais"],
+          ["tipografia", "Tipografia"],
+          ["paleta", "Paleta"],
+          ["publicacoes_txt", "Como apresenta as publicações"],
+          ["gerador", "Tecnologia"],
+          ["estilo", "Estilo"],
+        ];
+
+        const fmt = (n, casas = 1) => n.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+        const el = (tag, props = {}, filhos = []) => {
+          const no = document.createElement(tag);
+          Object.assign(no, props);
+          filhos.forEach((f) => no.append(f));
+          return no;
+        };
+
+        const estado = { chave: "posicao", asc: true, abertos: new Set() };
+        const tbody = document.getElementById("linhas");
+        const campos = {
+          busca: document.getElementById("busca"),
+          grupo: document.getElementById("grupo"),
+          arquetipo: document.getElementById("arquetipo"),
+          faixa: document.getElementById("faixa"),
+        };
+
+        const preencherSelect = (select, rotulos, chave) => {
+          Object.entries(rotulos).forEach(([valor, texto]) => {
+            const n = DADOS.filter((d) => d[chave] === valor).length;
+            select.append(el("option", { value: valor, textContent: `${texto} (${n})` }));
+          });
+        };
+        preencherSelect(campos.grupo, ROTULOS_GRUPO, "grupo");
+        preencherSelect(campos.arquetipo, ROTULOS_ESTILO, "arquetipo");
+
+        const filtrar = () => {
+          const termo = campos.busca.value.trim().toLocaleLowerCase("pt-BR");
+          const faixa = Number(campos.faixa.value) || Infinity;
+          return DADOS.filter(
+            (d) =>
+              (!termo || d.busca.includes(termo)) &&
+              (!campos.grupo.value || d.grupo === campos.grupo.value) &&
+              (!campos.arquetipo.value || d.arquetipo === campos.arquetipo.value) &&
+              d.posicao <= faixa,
+          );
+        };
+
+        const comparar = (a, b) => {
+          const va = a[estado.chave];
+          const vb = b[estado.chave];
+          const r = typeof va === "string" ? va.localeCompare(vb, "pt-BR") : va - vb;
+          return estado.asc ? r : -r;
+        };
+
+        const celulaNota = (d) => {
+          const barra = el("span", { className: "barra" }, [el("span")]);
+          barra.firstChild.style.width = `${d.nota * 10}%`;
+          return el("td", { className: "num" }, [el("span", { className: "nota", textContent: fmt(d.nota, 2) }), barra]);
+        };
+
+        const linhaPrincipal = (d) => {
+          const aberto = estado.abertos.has(d.id);
+          const link = el("a", { href: d.url, textContent: d.nome, target: "_blank", rel: "noopener" });
+          const botao = el("button", { type: "button", className: "abrir", textContent: aberto ? "Fechar" : "Detalhes" });
+          botao.dataset.id = d.id;
+          botao.setAttribute("aria-expanded", String(aberto));
+          botao.setAttribute("aria-controls", `det-${d.id}`);
+          botao.setAttribute("aria-label", `${aberto ? "Fechar" : "Abrir"} análise de ${d.nome}`);
+          const tr = el("tr", {}, [
+            el("td", { className: "num pos", textContent: d.posicao }),
+            el("td", { className: "nome" }, [link, el("span", { className: "sub", textContent: d.area })]),
+            el("td", { className: "col-media" }, [el("span", { className: "etiqueta", textContent: ROTULOS_ESTILO[d.arquetipo] || d.arquetipo })]),
+            el("td", { className: "num col-opcional", textContent: fmt(d.design) }),
+            el("td", { className: "num col-opcional", textContent: fmt(d.publicacoes) }),
+            el("td", { className: "num col-opcional", textContent: d.bytes ? `${fmt(d.bytes / 1024, 0)} KB` : "n/d" }),
+            celulaNota(d),
+            el("td", {}, [botao]),
+          ]);
+          if (d.posicao <= 40) tr.className = "top40";
+          return tr;
+        };
+
+        const linhaDetalhe = (d) => {
+          const dl = el("dl", { className: "criterios" });
+          CRITERIOS.forEach(([chave, rotulo]) => dl.append(el("div", {}, [el("dt", { textContent: rotulo }), el("dd", { textContent: fmt(d[chave]) })])));
+          const medidas = `HTML ${d.bytes ? fmt(d.bytes / 1024, 1) + " KB" : "n/d"}, ${d.scripts} scripts, viewport: ${d.viewport}, lang: ${d.lang || "ausente"}`;
+          const extra = { ...d, estilo: ROTULOS_ESTILO[d.arquetipo] || d.arquetipo };
+          const blocos = [
+            el("div", {}, [el("h3", { textContent: "Instituição e cargo" }), el("p", { textContent: d.instituicao })]),
+            el("div", {}, [el("h3", { textContent: "Medições" }), el("p", { textContent: medidas })]),
+          ];
+          TEXTOS.forEach(([chave, rotulo]) => {
+            if (extra[chave]) blocos.push(el("div", {}, [el("h3", { textContent: rotulo }), el("p", { textContent: extra[chave] })]));
+          });
+          const td = el("td", { colSpan: 8 }, [dl, el("hr", { hidden: false }), el("div", { className: "detalhe-grade" }, blocos)]);
+          td.querySelector("hr").style.cssText = "border:0;border-top:1px solid var(--filete);margin:1rem 0";
+          return el("tr", { className: "detalhe", id: `det-${d.id}` }, [td]);
+        };
+
+        const desenhar = () => {
+          const lista = filtrar().sort(comparar);
+          const frag = document.createDocumentFragment();
+          lista.forEach((d) => {
+            frag.append(linhaPrincipal(d));
+            if (estado.abertos.has(d.id)) frag.append(linhaDetalhe(d));
+          });
+          tbody.replaceChildren(frag);
+          document.getElementById("contagem").textContent = `${lista.length} de ${DADOS.length} sites`;
+        };
+
+        document.querySelectorAll("th[data-chave] button").forEach((b) => {
+          b.addEventListener("click", () => {
+            const th = b.parentElement;
+            const chave = th.dataset.chave;
+            estado.asc = estado.chave === chave ? !estado.asc : chave === "posicao" || chave === "nome" || chave === "arquetipo" || chave === "bytes";
+            estado.chave = chave;
+            document.querySelectorAll("th[data-chave]").forEach((t) => t.removeAttribute("aria-sort"));
+            th.setAttribute("aria-sort", estado.asc ? "ascending" : "descending");
+            desenhar();
+          });
+        });
+
+        tbody.addEventListener("click", (ev) => {
+          const botao = ev.target.closest("button.abrir");
+          if (!botao) return;
+          const id = botao.dataset.id;
+          if (estado.abertos.has(id)) estado.abertos.delete(id);
+          else estado.abertos.add(id);
+          desenhar();
+          tbody.querySelector(`button[data-id="${id}"]`).focus();
+        });
+
+        Object.values(campos).forEach((c) => c.addEventListener("input", desenhar));
+        desenhar();
+      })();
+    </script>
+  </body>
+</html>

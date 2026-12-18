@@ -1,0 +1,114 @@
+id	nome	area	grupo	instituicao_presumida	url
+c01	Nick McKeown	Redes	redes-seg	Stanford	http://yuba.stanford.edu/~nickm/
+c02	Scott Shenker	Redes	redes-seg	UC Berkeley / ICSI	https://people.eecs.berkeley.edu/~shenker/
+c03	Jennifer Rexford	Redes	redes-seg	Princeton	https://www.cs.princeton.edu/~jrex/
+c04	Ion Stoica	Sistemas distribuídos	sistemas	UC Berkeley	https://people.eecs.berkeley.edu/~istoica/
+c05	Dan Boneh	Segurança e criptografia	redes-seg	Stanford	https://crypto.stanford.edu/~dabo/
+c06	Matthew Green	Segurança e criptografia	redes-seg	Johns Hopkins	https://isi.jhu.edu/~mgreen/
+c07	Ross Anderson	Segurança	redes-seg	Cambridge / Edinburgh	https://www.cl.cam.ac.uk/~rja14/
+c08	Mor Harchol-Balter	Desempenho de sistemas	sistemas	CMU	https://www.cs.cmu.edu/~harchol/
+c09	Bruce Schneier	Segurança	redes-seg	Harvard Kennedy School	https://www.schneier.com/
+c10	Hari Balakrishnan	Redes	redes-seg	MIT	https://people.csail.mit.edu/hari/
+c11	Nick Feamster	Redes e segurança	redes-seg	U. Chicago	https://feamster.com/
+c12	Vern Paxson	Redes e segurança	redes-seg	UC Berkeley	https://www.icir.org/vern/
+c13	Stefan Savage	Segurança e redes	redes-seg	UC San Diego	https://cseweb.ucsd.edu/~savage/
+c14	Matt Blaze	Segurança	redes-seg	Georgetown	https://www.mattblaze.org/
+c15	Ronald Rivest	Criptografia	redes-seg	MIT	https://people.csail.mit.edu/rivest/
+c16	Nicholas Carlini	Segurança de ML	redes-seg	Anthropic (ex-Google DeepMind)	https://nicholas.carlini.com/
+c17	Arvind Narayanan	Privacidade e IA	redes-seg	Princeton	https://www.cs.princeton.edu/~arvindn/
+c18	Keith Winstein	Redes	redes-seg	Stanford	https://cs.stanford.edu/~keithw/
+c19	Daniel J. Bernstein	Criptografia	redes-seg	UIC / TU Eindhoven	https://cr.yp.to/
+c20	Steven Bellovin	Segurança e redes	redes-seg	Columbia	https://www.cs.columbia.edu/~smb/
+c21	Bryan Ford	Sistemas e segurança	redes-seg	EPFL	https://bford.info/
+c22	Tadayoshi Kohno	Segurança	redes-seg	U. Washington	https://homes.cs.washington.edu/~yoshi/
+c23	Franziska Roesner	Segurança e privacidade	redes-seg	U. Washington	https://www.franziroesner.com/
+c24	Adrian Perrig	Segurança de redes	redes-seg	ETH Zürich	https://netsec.ethz.ch/people/aperrig/
+c25	Jim Kurose	Redes	redes-seg	UMass Amherst	https://people.cs.umass.edu/~kurose/
+c26	Mark Handley	Redes	redes-seg	UCL	http://www0.cs.ucl.ac.uk/staff/M.Handley/
+c27	James Mickens	Sistemas e segurança	sistemas	Harvard	https://mickens.seas.harvard.edu/
+c28	Leslie Lamport	Sistemas distribuídos	sistemas	Microsoft Research	https://lamport.azurewebsites.net/
+c29	Butler Lampson	Sistemas	sistemas	Microsoft / MIT	https://www.bwlampson.site/
+c30	Eddie Kohler	Sistemas	sistemas	Harvard	https://www.read.seas.harvard.edu/~kohler/
+c31	Remzi Arpaci-Dusseau	Sistemas operacionais	sistemas	Wisconsin	https://pages.cs.wisc.edu/~remzi/
+c32	Andy Pavlo	Bancos de dados	sistemas	CMU	https://www.cs.cmu.edu/~pavlo/
+c33	John Ousterhout	Sistemas	sistemas	Stanford	https://web.stanford.edu/~ouster/
+c34	Martin Kleppmann	Sistemas distribuídos	sistemas	Cambridge	https://martin.kleppmann.com/
+c35	Jon Barron	Visão computacional	ia	Google DeepMind	https://jonbarron.info/
+c36	Andrej Karpathy	IA	ia	Independente (ex-Stanford, OpenAI, Tesla)	https://karpathy.ai/
+c37	Lilian Weng	IA	ia	Independente (ex-OpenAI)	https://lilianweng.github.io/
+c38	Chris Olah	Interpretabilidade de IA	ia	Anthropic	https://colah.github.io/
+c39	Yann LeCun	IA	ia	NYU	http://yann.lecun.com/
+c40	Geoffrey Hinton	IA	ia	U. Toronto	https://www.cs.toronto.edu/~hinton/
+c41	Yoshua Bengio	IA	ia	Mila / U. Montréal	https://yoshuabengio.org/
+c42	Michael I. Jordan	ML e estatística	ia	UC Berkeley	https://people.eecs.berkeley.edu/~jordan/
+c43	Percy Liang	IA e NLP	ia	Stanford	https://cs.stanford.edu/~pliang/
+c44	Chelsea Finn	Robótica e ML	ia	Stanford	https://ai.stanford.edu/~cbfinn/
+c45	Sasha Rush	NLP	ia	Cornell	https://rush-nlp.com/
+c46	Christopher Manning	NLP	ia	Stanford	https://nlp.stanford.edu/~manning/
+c47	Stuart Russell	IA	ia	UC Berkeley	https://people.eecs.berkeley.edu/~russell/
+c48	Kaiming He	Visão computacional	ia	MIT	https://people.csail.mit.edu/kaiming/
+c49	Alexei Efros	Visão computacional	ia	UC Berkeley	https://people.eecs.berkeley.edu/~efros/
+c50	Phillip Isola	Visão e ML	ia	MIT	https://web.mit.edu/phillipi/
+c51	Sergey Levine	Robótica e RL	ia	UC Berkeley	https://people.eecs.berkeley.edu/~svlevine/
+c52	Fei-Fei Li	Visão computacional	ia	Stanford	https://profiles.stanford.edu/fei-fei-li
+c53	Zico Kolter	ML robusto	ia	CMU	https://zicokolter.com/
+c54	Bernhard Schölkopf	ML	ia	Max Planck (MPI-IS)	https://is.mpg.de/~bs
+c55	Ben Recht	ML e otimização	ia	UC Berkeley	https://www.argmin.net/
+c56	Sebastian Raschka	ML	ia	Independente (ex-Wisconsin)	https://sebastianraschka.com/
+c57	Bret Victor	HCI	hci	Dynamicland	https://worrydream.com/
+c58	Philip Guo	HCI e educação	hci	UC San Diego	https://pg.ucsd.edu/
+c59	Jeff Huang	HCI	hci	Brown	https://jeffhuang.com/
+c60	Michael Bernstein	HCI	hci	Stanford	https://hci.stanford.edu/msb/
+c61	Ben Shneiderman	HCI	hci	U. Maryland	https://www.cs.umd.edu/users/ben/
+c62	Andy Matuschak	Ferramentas para pensamento	hci	Independente	https://andymatuschak.org/
+c63	Amy J. Ko	HCI e educação em computação	hci	U. Washington	https://faculty.washington.edu/ajko/
+c64	Mark Guzdial	Educação em computação	hci	U. Michigan	https://guzdial.engin.umich.edu/
+c65	Shriram Krishnamurthi	PL e educação	pl	Brown	https://cs.brown.edu/~sk/
+c66	Philip Wadler	PL	pl	Edinburgh	https://homepages.inf.ed.ac.uk/wadler/
+c67	Simon Peyton Jones	PL	pl	Epic Games	https://simon.peytonjones.org/
+c68	Adrian Sampson	PL e arquitetura	pl	Cornell	https://www.cs.cornell.edu/~asampson/
+c69	Benjamin Pierce	PL	pl	UPenn	https://www.cis.upenn.edu/~bcpierce/
+c70	Matt Might	PL e medicina de precisão	pl	UAB	https://matt.might.net/
+c71	Scott Aaronson	Teoria e computação quântica	teoria	UT Austin	https://www.scottaaronson.com/
+c72	Donald Knuth	Algoritmos	teoria	Stanford	https://www-cs-faculty.stanford.edu/~knuth/
+c73	Tim Roughgarden	Teoria e economia	teoria	Columbia	https://timroughgarden.org/
+c74	Avi Wigderson	Teoria	teoria	IAS Princeton	https://www.math.ias.edu/avi/
+c75	Boaz Barak	Teoria	teoria	Harvard	https://www.boazbarak.org/
+c76	Erik Demaine	Algoritmos	teoria	MIT	https://erikdemaine.org/
+c77	Jeff Erickson	Algoritmos	teoria	Illinois	https://jeffe.cs.illinois.edu/
+c78	Lance Fortnow	Teoria	teoria	Illinois Tech	https://lance.fortnow.com/
+c79	Terence Tao	Matemática	outra	UCLA	https://www.math.ucla.edu/~tao/
+c80	Edward Tufte	Visualização e design	outra	Yale (emérito)	https://www.edwardtufte.com/
+c81	Gwern Branwen	Ensaios (IA, estatística)	outra	Independente	https://gwern.net/
+c82	Michael Nielsen	Ciência aberta e física	outra	Astera Institute	https://michaelnielsen.org/
+c83	Bartosz Ciechanowski	Ensaios interativos	outra	Independente	https://ciechanow.ski/
+c84	Paul Graham	Ensaios	outra	Y Combinator	https://paulgraham.com/
+c85	Eugene Wei	Ensaios	outra	Independente	https://www.eugenewei.com/
+c86	Patrick Collison	Ensaios e ciência	outra	Stripe	https://patrickcollison.com/
+c87	John Baez	Matemática e física	outra	UC Riverside	https://math.ucr.edu/home/baez/
+c88	Sean Carroll	Física	outra	Johns Hopkins	https://www.preposterousuniverse.com/
+c89	Steven Strogatz	Matemática	outra	Cornell	https://stevenstrogatz.com/
+c90	Hadley Wickham	Estatística	outra	Posit / Rice	https://hadley.nz/
+c91	Andrew Gelman	Estatística	outra	Columbia	https://sites.stat.columbia.edu/gelman/
+c92	Kieran Healy	Sociologia	outra	Duke	https://kieranhealy.org/
+c93	Raj Chetty	Economia	outra	Harvard	https://www.rajchetty.com/
+c94	Amit Patel (Red Blob Games)	Explicações interativas	outra	Independente	https://www.redblobgames.com/
+c95	Nicky Case	Explicações interativas	outra	Independente	https://ncase.me/
+c96	Frank Chimero	Design	outra	Independente	https://frankchimero.com/
+c97	Dan Luu	Ensaios técnicos	outra	Independente	https://danluu.com/
+c98	Stephen Wolfram	Física e computação	outra	Wolfram Research	https://www.stephenwolfram.com/
+c99	Timothy Gowers	Matemática	outra	Collège de France / Cambridge	https://gowers.wordpress.com/
+c100	Jeffrey Heer	Visualização	hci	U. Washington	https://homes.cs.washington.edu/~jheer/
+c101	Nick Feamster (URL institucional)	Redes e segurança	redes-seg	U. Chicago	http://people.cs.uchicago.edu/~feamster/
+c102	Michael Nielsen (caderno)	Ciência aberta e física	outra	Astera Institute	https://michaelnotebook.com/
+c103	Tadayoshi Kohno (Google Sites)	Segurança	redes-seg	U. Washington	https://sites.google.com/view/yoshi-kohno
+c104	Mark Guzdial (blog)	Educação em computação	hci	U. Michigan	https://computinged.wordpress.com/
+c105	Laurent Vanbever	Redes	redes-seg	ETH Zürich	https://vanbever.eu/
+c106	Jon Crowcroft	Redes	redes-seg	Cambridge	https://www.cl.cam.ac.uk/~jac22/
+c107	Jun Zhu	ML	ia	Tsinghua	https://ml.cs.tsinghua.edu.cn/~jun/
+c108	Michael Wooldridge	IA multiagente	ia	Oxford	https://www.cs.ox.ac.uk/people/michael.wooldridge/
+c109	Anja Feldmann	Redes	redes-seg	Max Planck (MPI-INF)	https://www.mpi-inf.mpg.de/departments/inet/people/anja-feldmann
+c110	Katerina Argyraki	Redes	redes-seg	EPFL	https://people.epfl.ch/katerina.argyraki
+c111	Dawn Song	Segurança e IA	redes-seg	UC Berkeley	https://people.eecs.berkeley.edu/~dawnsong/
+c112	Mihir Bellare	Criptografia	redes-seg	UC San Diego	https://cseweb.ucsd.edu/~mihir/
+c113	Ari Juels	Segurança e criptografia	redes-seg	Cornell Tech	https://www.arijuels.com/

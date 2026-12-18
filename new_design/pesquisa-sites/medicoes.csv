@@ -1,0 +1,114 @@
+id,nome,url,url_final,http,bytes_html,tempo_s,viewport,lang,og_image,n_script,n_css_externo,gerador,data_medicao
+c01,Nick McKeown,http://yuba.stanford.edu/~nickm/,http://yuba.stanford.edu/~nickm/,200,5490,0.499599,sim,en,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c02,Scott Shenker,https://people.eecs.berkeley.edu/~shenker/,https://people.eecs.berkeley.edu/~shenker/,403,5485,0.764992,sim,en,nao,2,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c03,Jennifer Rexford,https://www.cs.princeton.edu/~jrex/,https://www.cs.princeton.edu/~jrex/,200,7205,0.551174,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c04,Ion Stoica,https://people.eecs.berkeley.edu/~istoica/,https://people.eecs.berkeley.edu/~istoica/,200,15193,0.794127,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c05,Dan Boneh,https://crypto.stanford.edu/~dabo/,https://crypto.stanford.edu/~dabo/,200,3170,0.623989,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c06,Matthew Green,https://isi.jhu.edu/~mgreen/,https://isi.jhu.edu/~mgreen/,403,2889,0.141350,sim,en-US,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c07,Ross Anderson,https://www.cl.cam.ac.uk/~rja14/,https://www.cl.cam.ac.uk/archive/rja14/,200,58662,0.992190,sim,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c08,Mor Harchol-Balter,https://www.cs.cmu.edu/~harchol/,https://www.cs.cmu.edu/~harchol/,200,6677,0.755590,nao,ausente,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c09,Bruce Schneier,https://www.schneier.com/,https://www.schneier.com/,200,20858,0.139315,sim,en-US,nao,28,3,WordPress,2026-12-18T19:13Z
+c10,Hari Balakrishnan,https://people.csail.mit.edu/hari/,https://people.csail.mit.edu/hari/,200,8425,0.995504,sim,ausente,nao,4,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c11,Nick Feamster,https://feamster.com/,https://feamster.com/,200,420,0.890917,nao,ausente,nao,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c12,Vern Paxson,https://www.icir.org/vern/,https://www.icir.org/vern/,200,3825,1.104958,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c13,Stefan Savage,https://cseweb.ucsd.edu/~savage/,https://cseweb.ucsd.edu/~savage/,200,7799,0.738775,nao,ausente,nao,1,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c14,Matt Blaze,https://www.mattblaze.org/,https://www.mattblaze.org/,200,659,0.554367,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c15,Ronald Rivest,https://people.csail.mit.edu/rivest/,https://people.csail.mit.edu/rivest/,200,1148,0.724114,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c16,Nicholas Carlini,https://nicholas.carlini.com/,https://nicholas.carlini.com/,200,9131,0.670385,sim,en,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c17,Arvind Narayanan,https://www.cs.princeton.edu/~arvindn/,https://www.cs.princeton.edu/~arvindn/,200,6876,0.519107,sim,en,nao,0,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c18,Keith Winstein,https://cs.stanford.edu/~keithw/,https://cs.stanford.edu/~keithw/,200,35885,1.124592,nao,ausente,nao,3,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c19,Daniel J. Bernstein,https://cr.yp.to/,https://cr.yp.to/,200,3674,0.712205,sim,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c20,Steven Bellovin,https://www.cs.columbia.edu/~smb/,https://www.cs.columbia.edu/~smb/,200,1241,1.013483,nao,ausente,nao,0,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c21,Bryan Ford,https://bford.info/,https://bford.info/,200,1813,0.278319,sim,ausente,nao,0,0,Hugo 0.110.0-DEV,2026-12-18T19:13Z
+c22,Tadayoshi Kohno,https://homes.cs.washington.edu/~yoshi/,https://sites.google.com/view/yoshi-kohno (via meta refresh),200,61482,1.297323,sim,en-US,sim,12,4,Google Sites,2026-12-18T19:13Z
+c23,Franziska Roesner,https://www.franziroesner.com/,https://www.franziroesner.com/,200,5838,0.654201,nao,en,nao,2,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c24,Adrian Perrig,https://netsec.ethz.ch/people/aperrig/,https://netsec.ethz.ch/people/aperrig/,200,386739,1.722500,sim,en,nao,9,7,sem indício (provável HTML manual),2026-12-18T19:13Z
+c25,Jim Kurose,https://people.cs.umass.edu/~kurose/,https://www-net.cs.umass.edu//personnel/kurose.html,200,4839,1.460440,sim,en,nao,2,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c26,Mark Handley,http://www0.cs.ucl.ac.uk/staff/M.Handley/,http://www0.cs.ucl.ac.uk/staff/M.Handley/,000,0,0,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c27,James Mickens,https://mickens.seas.harvard.edu/,https://mickens.seas.harvard.edu/,200,14836,0.636373,sim,en-US,nao,19,15,Harvard University Sites 7.0.9 - http://sites.harvard.edu/,2026-12-18T19:13Z
+c28,Leslie Lamport,https://lamport.azurewebsites.net/,https://lamport.azurewebsites.net/,200,2312,0.575710,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c29,Butler Lampson,https://www.bwlampson.site/,https://www.bwlampson.site/,200,3027,0.510410,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c30,Eddie Kohler,https://www.read.seas.harvard.edu/~kohler/,https://www.read.seas.harvard.edu/~kohler/,200,13096,0.795823,nao,ausente,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c31,Remzi Arpaci-Dusseau,https://pages.cs.wisc.edu/~remzi/,https://pages.cs.wisc.edu/~remzi/,200,1980,0.589435,sim,ausente,nao,4,3,sem indício (provável HTML manual),2026-12-18T19:13Z
+c32,Andy Pavlo,https://www.cs.cmu.edu/~pavlo/,https://www.cs.cmu.edu/~pavlo/,200,4777,0.741335,sim,en,nao,3,5,sem indício (provável HTML manual),2026-12-18T19:13Z
+c33,John Ousterhout,https://web.stanford.edu/~ouster/,https://web.stanford.edu/~ouster/,000,0,0,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c34,Martin Kleppmann,https://martin.kleppmann.com/,https://martin.kleppmann.com/,200,9770,0.182063,nao,en,nao,1,6,sem indício (provável HTML manual),2026-12-18T19:13Z
+c35,Jon Barron,https://jonbarron.info/,https://jonbarron.info/,200,32219,0.106679,sim,en,sim,1,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c36,Andrej Karpathy,https://karpathy.ai/,https://karpathy.ai/,200,8006,0.071821,sim,en,nao,1,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c37,Lilian Weng,https://lilianweng.github.io/,https://lilianweng.github.io/,200,8398,0.070862,sim,en-us,nao,9,0,Hugo 0.163.3,2026-12-18T19:13Z
+c38,Chris Olah,https://colah.github.io/,https://colah.github.io/,200,6209,0.069092,sim,en,nao,8,10,sem indício (provável HTML manual),2026-12-18T19:13Z
+c39,Yann LeCun,http://yann.lecun.com/,http://yann.lecun.com/,200,32561,0.483002,nao,ausente,nao,3,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c40,Geoffrey Hinton,https://www.cs.toronto.edu/~hinton/,https://www.cs.toronto.edu/~hinton/,200,6599,0.757727,sim,en,nao,1,3,sem indício (provável HTML manual),2026-12-18T19:13Z
+c41,Yoshua Bengio,https://yoshuabengio.org/,https://yoshuabengio.org/en,200,9320,0.839924,sim,en,sim,10,2,Drupal 11 (https://www.drupal.org),2026-12-18T19:13Z
+c42,Michael I. Jordan,https://people.eecs.berkeley.edu/~jordan/,https://people.eecs.berkeley.edu/~jordan/,200,7786,0.622526,nao,ausente,nao,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c43,Percy Liang,https://cs.stanford.edu/~pliang/,https://cs.stanford.edu/~pliang/,200,4395,0.944038,nao,ausente,nao,2,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c44,Chelsea Finn,https://ai.stanford.edu/~cbfinn/,https://ai.stanford.edu/~cbfinn/,200,15612,0.895301,sim,ausente,nao,2,1,HTML Tidy for Linux/x86 (vers 11 February 2007); see www.w3.org,2026-12-18T19:13Z
+c45,Sasha Rush,https://rush-nlp.com/,https://rush-nlp.com/,200,2879,0.521879,sim,en,nao,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c46,Christopher Manning,https://nlp.stanford.edu/~manning/,https://nlp.stanford.edu/~manning/,000,0,0,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c47,Stuart Russell,https://people.eecs.berkeley.edu/~russell/,https://people.eecs.berkeley.edu/~russell/,200,2284,0.617848,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c48,Kaiming He,https://people.csail.mit.edu/kaiming/,https://people.csail.mit.edu/kaiming/,200,7255,0.761281,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c49,Alexei Efros,https://people.eecs.berkeley.edu/~efros/,https://people.eecs.berkeley.edu/~efros/,200,29530,0.825223,nao,ausente,nao,2,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c50,Phillip Isola,https://web.mit.edu/phillipi/,https://web.mit.edu/phillipi/,200,10636,0.191275,sim,ausente,nao,2,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c51,Sergey Levine,https://people.eecs.berkeley.edu/~svlevine/,https://people.eecs.berkeley.edu/~svlevine/,200,4075,0.616321,nao,ausente,nao,4,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c52,Fei-Fei Li,https://profiles.stanford.edu/fei-fei-li,https://profiles.stanford.edu/fei-fei-li,200,84843,1.639126,sim,en,nao,5,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c53,Zico Kolter,https://zicokolter.com/,https://zicokolter.com/,200,2411,0.209912,sim,en,nao,8,7,sem indício (provável HTML manual),2026-12-18T19:13Z
+c54,Bernhard Schölkopf,https://is.mpg.de/~bs,https://is.mpg.de/~bs,403,548,1.053822,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c55,Ben Recht,https://www.argmin.net/,https://www.argmin.net/,200,17553,0.249550,sim,en,sim,213,28,sem indício (provável HTML manual),2026-12-18T19:13Z
+c56,Sebastian Raschka,https://sebastianraschka.com/,https://sebastianraschka.com/,200,12437,1.001641,sim,en,sim,10,2,Jekyll v4.2.1,2026-12-18T19:13Z
+c57,Bret Victor,https://worrydream.com/,https://worrydream.com/,200,8928,0.733950,sim,en-US,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c58,Philip Guo,https://pg.ucsd.edu/,https://pg.ucsd.edu/,200,10177,0.596666,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c59,Jeff Huang,https://jeffhuang.com/,https://jeffhuang.com/,200,9922,0.538171,sim,en,nao,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c60,Michael Bernstein,https://hci.stanford.edu/msb/,https://hci.stanford.edu/msb/,200,9322,0.617315,sim,en,sim,5,3,sem indício (provável HTML manual),2026-12-18T19:13Z
+c61,Ben Shneiderman,https://www.cs.umd.edu/users/ben/,https://www.cs.umd.edu/users/ben/,200,6052,0.507413,nao,en,nao,2,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c62,Andy Matuschak,https://andymatuschak.org/,https://andymatuschak.org/,200,8987,0.289477,sim,ausente,nao,6,1,Next.js,2026-12-18T19:13Z
+c63,Amy J. Ko,https://faculty.washington.edu/ajko/,https://faculty.washington.edu/ajko/,200,10522,1.049897,sim,en,sim,3,9,sem indício (provável HTML manual),2026-12-18T19:13Z
+c64,Mark Guzdial,https://guzdial.engin.umich.edu/,https://guzdial.engin.umich.edu/,403,2750,0.262423,sim,en-US,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c65,Shriram Krishnamurthi,https://cs.brown.edu/~sk/,https://cs.brown.edu/people/sk/,200,5231,2.231529,sim,en,nao,3,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c66,Philip Wadler,https://homepages.inf.ed.ac.uk/wadler/,https://homepages.inf.ed.ac.uk/wadler/,200,26504,1.123827,nao,ausente,nao,3,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c67,Simon Peyton Jones,https://simon.peytonjones.org/,https://simon.peytonjones.org/,200,4639,0.249508,sim,en,sim,3,3,Jekyll (academicpages/minimal-mistakes),2026-12-18T19:13Z
+c68,Adrian Sampson,https://www.cs.cornell.edu/~asampson/,https://www.cs.cornell.edu/~asampson/,504,3440,10.707816,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c69,Benjamin Pierce,https://www.cis.upenn.edu/~bcpierce/,https://www.cis.upenn.edu/~bcpierce/,200,15753,0.840693,sim,en,nao,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c70,Matt Might,https://matt.might.net/,https://matt.might.net/,200,9418,0.847297,sim,en,nao,6,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c71,Scott Aaronson,https://www.scottaaronson.com/,https://www.scottaaronson.com/,200,4452,0.782629,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c72,Donald Knuth,https://www-cs-faculty.stanford.edu/~knuth/,https://www-cs-faculty.stanford.edu/~knuth/,200,1170,0.932816,nao,ausente,nao,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c73,Tim Roughgarden,https://timroughgarden.org/,https://timroughgarden.org/,200,2572,0.904041,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c74,Avi Wigderson,https://www.math.ias.edu/avi/,https://www.math.ias.edu/avi/,403,2865,0.175337,sim,en-US,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c75,Boaz Barak,https://www.boazbarak.org/,https://www.boazbarak.org/,200,8964,0.945901,sim,en-us,nao,23,5,Hugo 0.60.1,2026-12-18T19:13Z
+c76,Erik Demaine,https://erikdemaine.org/,https://erikdemaine.org/,200,5222,0.726691,nao,ausente,nao,5,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c77,Jeff Erickson,https://jeffe.cs.illinois.edu/,https://jeffe.cs.illinois.edu/,200,9576,0.909566,sim,ausente,nao,0,3,sem indício (provável HTML manual),2026-12-18T19:13Z
+c78,Lance Fortnow,https://lance.fortnow.com/,https://lance.fortnow.com/,200,5519,0.503276,sim,en,nao,1,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c79,Terence Tao,https://www.math.ucla.edu/~tao/,https://www.math.ucla.edu/~tao/,200,5739,2.143787,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c80,Edward Tufte,https://www.edwardtufte.com/,https://www.edwardtufte.com/,200,23379,0.252184,sim,ausente,sim,33,7,WordPress,2026-12-18T19:13Z
+c81,Gwern Branwen,https://gwern.net/,https://gwern.net/,200,30521,1.145180,sim,en-us,sim,4,2,Hakyll,2026-12-18T19:13Z
+c82,Michael Nielsen,https://michaelnielsen.org/,https://michaelnielsen.org/,200,425,0.881663,nao,ausente,nao,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c83,Bartosz Ciechanowski,https://ciechanow.ski/,https://ciechanow.ski/,200,41059,1.174155,sim,en,nao,4,3,sem indício (provável HTML manual),2026-12-18T19:13Z
+c84,Paul Graham,https://paulgraham.com/,https://paulgraham.com/,200,2003,1.436015,nao,ausente,nao,2,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c85,Eugene Wei,https://www.eugenewei.com/,https://www.eugenewei.com/,200,138328,1.237998,sim,en-US,sim,42,8,Squarespace,2026-12-18T19:13Z
+c86,Patrick Collison,https://patrickcollison.com/,https://patrickcollison.com/,200,658,0.521824,nao,ausente,nao,1,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c87,John Baez,https://math.ucr.edu/home/baez/,https://math.ucr.edu/home/baez/,200,22129,0.623062,sim,ausente,nao,6,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c88,Sean Carroll,https://www.preposterousuniverse.com/,https://preposterousuniverse.com/,200,37716,1.658446,sim,en-US,nao,22,13,WordPress,2026-12-18T19:13Z
+c89,Steven Strogatz,https://stevenstrogatz.com/,https://www.stevenstrogatz.com/,200,31801,1.905177,sim,en-US,nao,54,11,Squarespace,2026-12-18T19:13Z
+c90,Hadley Wickham,https://hadley.nz/,https://hadley.nz/,200,6280,0.455358,sim,en,nao,12,4,quarto-1.9.38,2026-12-18T19:13Z
+c91,Andrew Gelman,https://sites.stat.columbia.edu/gelman/,https://sites.stat.columbia.edu/gelman/,200,3506,0.689509,nao,ausente,nao,0,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c92,Kieran Healy,https://kieranhealy.org/,https://kieranhealy.org/,200,4324,0.643422,sim,en,nao,9,6,Hugo 0.171.1 with theme even,2026-12-18T19:13Z
+c93,Raj Chetty,https://www.rajchetty.com/,https://rajchetty.com/,200,15527,1.446514,sim,en-US,nao,59,71,WordPress 7.2,2026-12-18T19:13Z
+c94,Amit Patel (Red Blob Games),https://www.redblobgames.com/,https://www.redblobgames.com/,200,13244,0.842077,sim,en,sim,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c95,Nicky Case,https://ncase.me/,https://ncase.me/,200,2450,0.224631,sim,ausente,sim,0,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c96,Frank Chimero,https://frankchimero.com/,https://frankchimero.com/,200,5338,0.558225,sim,en,nao,3,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c97,Dan Luu,https://danluu.com/,https://danluu.com/,200,6722,0.270792,sim,ausente,nao,1,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c98,Stephen Wolfram,https://www.stephenwolfram.com/,https://www.stephenwolfram.com/,200,16768,0.748790,sim,en,sim,14,4,sem indício (provável HTML manual),2026-12-18T19:13Z
+c99,Timothy Gowers,https://gowers.wordpress.com/,https://gowers.wordpress.com/,200,36393,0.282827,nao,en,nao,19,5,WordPress.com,2026-12-18T19:13Z
+c100,Jeffrey Heer,https://homes.cs.washington.edu/~jheer/,https://homes.cs.washington.edu/~jheer/,200,16837,0.863710,nao,ausente,nao,1,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c101,Nick Feamster (URL institucional),http://people.cs.uchicago.edu/~feamster/,http://people.cs.uchicago.edu/~feamster/,200,2306,0.340936,sim,en,nao,6,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c102,Michael Nielsen (caderno),https://michaelnotebook.com/,https://michaelnotebook.com/,200,5168,0.214597,sim,ausente,sim,3,1,pandoc,2026-12-18T19:13Z
+c103,Tadayoshi Kohno (Google Sites),https://sites.google.com/view/yoshi-kohno,https://sites.google.com/view/yoshi-kohno,200,61499,1.399645,sim,en-US,sim,12,4,Google Sites,2026-12-18T19:13Z
+c104,Mark Guzdial (blog),https://computinged.wordpress.com/,https://computinged.wordpress.com/,200,60925,0.136291,nao,en,sim,25,7,WordPress.com,2026-12-18T19:13Z
+c105,Laurent Vanbever,https://vanbever.eu/,https://vanbever.eu/,200,4230,0.500667,nao,ausente,nao,5,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c106,Jon Crowcroft,https://www.cl.cam.ac.uk/~jac22/,https://www.cl.cam.ac.uk/~jac22/,200,3322,0.506522,sim,en,nao,1,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c107,Jun Zhu,https://ml.cs.tsinghua.edu.cn/~jun/,https://ml.cs.tsinghua.edu.cn/~jun/index.shtml (via meta refresh),200,6762,2.942289,nao,ausente,nao,3,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c108,Michael Wooldridge,https://www.cs.ox.ac.uk/people/michael.wooldridge/,https://www.cs.ox.ac.uk/people/michael.wooldridge/,200,10605,1.236531,sim,en-gb,sim,10,8,sem indício (provável HTML manual),2026-12-18T19:13Z
+c109,Anja Feldmann,https://www.mpi-inf.mpg.de/departments/inet/people/anja-feldmann,https://www.mpi-inf.mpg.de/departments/inet/people/anja-feldmann,200,46256,2.777148,sim,en-US,nao,3,2,TYPO3 CMS,2026-12-18T19:13Z
+c110,Katerina Argyraki,https://people.epfl.ch/katerina.argyraki,https://people.epfl.ch/katerina.argyraki,200,9682,0.951175,sim,en,sim,8,2,sem indício (provável HTML manual),2026-12-18T19:13Z
+c111,Dawn Song,https://people.eecs.berkeley.edu/~dawnsong/,https://dawnsong.io/ (via meta refresh),200,5123,1.828986,nao,en,nao,2,0,sem indício (provável HTML manual),2026-12-18T19:13Z
+c112,Mihir Bellare,https://cseweb.ucsd.edu/~mihir/,https://cseweb.ucsd.edu/~mihir/,200,1625,1.406720,sim,ausente,nao,5,1,sem indício (provável HTML manual),2026-12-18T19:13Z
+c113,Ari Juels,https://www.arijuels.com/,https://www.arijuels.com/,200,13694,0.922502,sim,en-US,sim,12,6,WordPress 7.2,2026-12-18T19:13Z
