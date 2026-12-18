@@ -252,10 +252,10 @@ a:hover {
   max-width: var(--wrap);
 }
 
-@media (width >= 62rem) {
+@media (width >= 72rem) {
   .hero__inner {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
   }
 }
 
@@ -310,6 +310,14 @@ a:hover {
   line-height: 1.05;
   letter-spacing: -0.02em;
   background: linear-gradient(transparent 58%, var(--band) 58%, var(--band) 92%, transparent 92%);
+}
+
+/* With two hero columns the field must fit its column in every language
+   ("Cibersegurança" is the longest), so it follows the viewport. */
+@media (width >= 72rem) {
+  .hero__field {
+    font-size: clamp(2.3rem, 4.1vw, 3.7rem);
+  }
 }
 
 .hero__links {
@@ -367,7 +375,7 @@ a:hover {
   text-decoration-color: currentcolor;
 }
 
-/* About in the hero panel: same frame as "Now", tighter rhythm */
+/* About in the hero panel: same frame as "Now", text and LinkedIn note */
 .hero__about .about__text,
 .hero__about .about__note {
   margin: 0;
@@ -375,19 +383,36 @@ a:hover {
   line-height: 1.55;
 }
 
-.hero__about .stats {
+.hero__about .about__note {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* Numbers at a glance: one strip under both hero columns. The double
+   class outranks the generic .stats grid declared further down. */
+.stats.hero__stats {
+  grid-column: 1 / -1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem 1.5rem;
-  margin: 1.25rem 0;
-  padding-block: 1.1rem;
-  border-block: 1px solid var(--rule);
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
 }
 
-.hero__about .stat__num {
-  font-size: 1.6rem;
+@media (width >= 40rem) {
+  .stats.hero__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.hero__about .stat__label {
+@media (width >= 72rem) {
+  .stats.hero__stats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.hero__stats .stat__label {
   font-size: 0.9rem;
 }
 
