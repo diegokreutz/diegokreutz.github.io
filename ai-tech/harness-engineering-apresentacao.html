@@ -458,6 +458,22 @@ button:focus-visible {
   border-color: var(--ink);
 }
 
+/* Quadro pequeno (a apresentação embutida na página do guia): controles compactos. */
+@media (max-height: 560px) {
+  .controles {
+    bottom: 6px;
+    left: 6px;
+    gap: 4px;
+  }
+
+  .controles button {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+}
+
 .controles button:disabled {
   opacity: 0.35;
   cursor: default;
@@ -589,7 +605,7 @@ button:focus-visible {
 </style>
 </head>
 <body>
-<canvas class="cena3d" id="cena3d" aria-hidden="true"></canvas>
+<canvas class="cena3d apagada" id="cena3d" aria-hidden="true"></canvas>
 <div class="veu" id="veu"></div>
 <div class="progresso" id="progresso"></div>
 
@@ -845,9 +861,9 @@ button:focus-visible {
 </aside>
 
 <div class="cortina" id="cortina"></div>
-<div class="carregando" id="carregando" role="status">CARREGANDO CENAS 3D</div>
+<div class="carregando" id="carregando" role="status">CARREGANDO</div>
 
-<script type="module" src="harness-engineering-apresentacao-cenas.js"></script>
-<script type="module" src="harness-engineering-apresentacao-palco.js"></script>
+<script type="module" src="harness-engineering-apresentacao-cenas.mjs"></script>
+<script type="module" src="harness-engineering-apresentacao-palco.mjs"></script>
 </body>
 </html>

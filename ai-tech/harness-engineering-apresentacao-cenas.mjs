@@ -2,7 +2,7 @@
    Um único mundo com uma maquete por slide; a câmera voa de uma para outra.
    Cada cena calcula o próprio estado a partir do tempo desde que foi ativada:
    voltar a um slide reinicia a animação, e o modo de movimento reduzido mostra o quadro final. */
-import * as T from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import * as T from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
 
 const canvas = document.getElementById("cena3d");
 const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -63,7 +63,7 @@ function aleatorio(semente) {
 const tmpObj = new T.Object3D();
 const tmpCor = new T.Color();
 
-function colocar(inst, i, x, y, z, s = 1, rotY = 0) {
+function colocar(inst, i, [x, y, z], s = 1, rotY = 0) {
   tmpObj.position.set(x, y, z);
   tmpObj.rotation.set(0, rotY, 0);
   tmpObj.scale.setScalar(Math.max(s, 1e-4));
@@ -162,7 +162,7 @@ function halo(cor, tamanho, opacidade = 0.55) {
   return s;
 }
 
-function pontos(n, rnd, rMin, rMax, cor, tamanho) {
+function pontos(n, rnd, { rMin, rMax, cor, tamanho }) {
   const pos = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     const r = lerp(rMin, rMax, rnd());
@@ -187,9 +187,11 @@ function desenharPilula(x, w, h, borda) {
   x.stroke();
 }
 
+const ROTULO_PADRAO = { cor: HEX.ink, tam: 64, fonte: DISP, peso: 700, altura: 0.7, pilula: false };
+
 /* Rótulo de texto que sempre olha para a câmera. */
 function rotulo(texto, opcoes = {}) {
-  const { cor = HEX.ink, tam = 64, fonte = DISP, peso = 700, altura = 0.7, pilula = false, borda = cor } = opcoes;
+  const { cor, tam, fonte, peso, altura, pilula, borda } = { ...ROTULO_PADRAO, borda: opcoes.cor || HEX.ink, ...opcoes };
   const c = document.createElement("canvas");
   const x = c.getContext("2d");
   const f = `${peso} ${tam}px ${fonte}`;
@@ -243,7 +245,7 @@ function cenaNucleo() {
   const anelFerr = malha(new T.TorusGeometry(2.4, 0.17, 24, 120), MAT.plastico);
   const matSeu = vidro(COR.laranja, { emissive: COR.laranja, emissiveIntensity: 0.12 });
   const anelSeu = malha(new T.TorusGeometry(3.5, 0.24, 24, 140), matSeu);
-  const poeira = pontos(260, aleatorio(7), 4.4, 7, COR.azul, 0.16);
+  const poeira = pontos(260, aleatorio(7), { rMin: 4.4, rMax: 7, cor: COR.azul, tamanho: 0.16 });
   const travas = new T.Group();
   const matTrava = luz(COR.verde, 0.35);
   for (let i = 0; i < 16; i++) {
@@ -643,11 +645,11 @@ function atualizarGuiar(e, t) {
     const base = t - 0.4 - i * 0.6;
     const idade = ciclo(base, N_ACOES * 0.6);
     if (base < 0 || idade > DUR_ACAO) {
-      colocar(e.acoes, i, 0, -5, 0, 0);
+      colocar(e.acoes, i, [0, -5, 0], 0);
       return;
     }
     const p = posicaoAcao(d, idade);
-    colocar(e.acoes, i, p.x, p.y, p.z, p.s);
+    colocar(e.acoes, i, [p.x, p.y, p.z], p.s);
     e.acoes.setColorAt(i, p.cor);
     if (d.ruim && p.cor === C.vermelho) pancada = Math.max(pancada, 1 - (p.z / 3.4) * 1.5);
   });
@@ -780,7 +782,7 @@ function posPoltrona(i) {
 function atualizarCinema(e, t) {
   e.vendas.forEach((tv, i) => {
     const p = posPoltrona(i);
-    colocar(e.poltronas, i, p.x, p.y, p.z);
+    colocar(e.poltronas, i, [p.x, p.y, p.z]);
     const vendida = t > tv;
     let cor = vendida ? tmpCor.set(0x7d8494) : tmpCor.set(0xe9ecf2);
     if (i === e.alvo && t > 3.6) cor = tmpCor.copy(C.verde);
@@ -873,7 +875,7 @@ function atualizarMmo(e, t) {
   for (let i = 0; i < 24; i++) {
     const k = saida(fase(t, 3.4 + i * 0.07, 0.5));
     const col = Math.floor(i / 8);
-    colocar(e.moedas, i, -1.2 + col * 0.8 + 2.4, lerp(4, 1.05 + (i % 8) * 0.11, k), 2.6, k > 0 ? 1 : 0);
+    colocar(e.moedas, i, [-1.2 + col * 0.8 + 2.4, lerp(4, 1.05 + (i % 8) * 0.11, k), 2.6], k > 0 ? 1 : 0);
   }
   e.moedas.instanceMatrix.needsUpdate = true;
   mostrar(e.tick, fase(t, 1.5, 0.4) * (1 - fase(t, 3.2, 0.5)));
@@ -913,7 +915,7 @@ function atualizarGrade(e, t) {
     const cx = (i % LADO_GRADE) - meio;
     const cz = Math.floor(i / LADO_GRADE) - meio;
     const k = fase(t, 0.5 + Math.hypot(cx, cz) * 0.06, 0.5);
-    colocar(e.grade, i, cx * 0.125, 0.05 + Math.sin(Math.PI * k) * 0.45, cz * 0.125);
+    colocar(e.grade, i, [cx * 0.125, 0.05 + Math.sin(Math.PI * k) * 0.45, cz * 0.125]);
     e.grade.setColorAt(i, tmpCor.copy(C.cinza).lerp(C.verde, k));
   }
   e.grade.instanceMatrix.needsUpdate = true;
@@ -929,7 +931,7 @@ function atualizarMandato(e, t) {
     if (k > 0.45 && k < 0.65) toque = 1;
     const x = ((i % 4) - 1.5) * 1.25;
     const z = (Math.floor(i / 4) - 1.5) * 1.25;
-    colocar(e.barradas, i, x, y + Math.sin(t * 2 + i) * 0.05 * (k >= 1 ? 1 : 0), z, k > 0 ? 1 : 0, t * 0.5 + i);
+    colocar(e.barradas, i, [x, y + Math.sin(t * 2 + i) * 0.05 * (k >= 1 ? 1 : 0), z], k > 0 ? 1 : 0, t * 0.5 + i);
   }
   e.barradas.instanceMatrix.needsUpdate = true;
   e.placa.material.opacity = 0.28 + toque * 0.2;
@@ -983,7 +985,7 @@ function atualizarSecureCore(e, t) {
     const x = ((i % COLS_ARQ) - (COLS_ARQ - 1) / 2) * 0.3;
     const z = (Math.floor(i / COLS_ARQ) - (linhas - 1) / 2) * 0.32;
     const brilho = ativo ? clamp(1 - Math.abs(z - zFeixe) / 0.7) : 0;
-    colocar(e.arquivos, i, x, 0.05 + brilho * 0.3, z);
+    colocar(e.arquivos, i, [x, 0.05 + brilho * 0.3, z]);
     e.arquivos.setColorAt(i, tmpCor.set(0xeef1f6).lerp(C.azul, brilho * 0.8));
   }
   e.arquivos.instanceMatrix.needsUpdate = true;
@@ -1031,7 +1033,7 @@ function cenaFases() {
     grupo: g,
     cameras: {
       fases: { pos: [0, 13, 20], alvo: [0, 1.3, 0], lado: 0.28 },
-      numeros: { pos: [9, 11, 17], alvo: [0, 1.8, 0], lado: 0.31 },
+      numeros: { pos: [-7, 12, 18], alvo: [0, 1.6, 0], lado: 0.28 },
     },
     atualizar: (t) => atualizarFases(e, t),
   };
@@ -1115,9 +1117,7 @@ function atualizarProtecoes(e, t) {
     const u = ciclo(local, 3.2);
     const vis = local >= 0 && u < 2;
     s.m.visible = vis;
-    let r = 9.5;
-    if (u < 1.1) r = lerp(9.5, 4.45, (u / 1.1) ** 2);
-    else r = lerp(4.45, 8.5, saida(clamp((u - 1.1) / 0.9)));
+    const r = u < 1.1 ? lerp(9.5, 4.45, (u / 1.1) ** 2) : lerp(4.45, 8.5, saida(clamp((u - 1.1) / 0.9)));
     s.m.position.set(...posSonda(s, r));
     s.m.material.color.copy(u < 1.1 ? C.laranja : C.vermelho);
     pulsar(s.impacto, vis ? clamp((u - 1.1) / 0.6) : 0, 2.6);
@@ -1128,23 +1128,38 @@ function atualizarProtecoes(e, t) {
 
 /* ================= orquestração ================= */
 
-const fabricas = [
-  cenaNucleo, cenaFerramentas, cenaCamadas, cenaEstrada, cenaLoop, cenaContexto, cenaGuiar,
-  cenaTrava, cenaCinema, cenaMmo, cenaMandato, cenaSecureCore, cenaFases, cenaProtecoes,
+/* Cada fábrica e os nomes de câmera que ela atende. As maquetes são montadas sob demanda:
+   a do slide atual na hora, e as demais aos poucos, quando o navegador fica ocioso. */
+const FABRICAS = [
+  [cenaNucleo, ["capa", "fim"]], [cenaFerramentas, ["ferramentas"]], [cenaCamadas, ["camadas"]],
+  [cenaEstrada, ["estrada"]], [cenaLoop, ["loop"]], [cenaContexto, ["contexto"]], [cenaGuiar, ["guiar"]],
+  [cenaTrava, ["trava"]], [cenaCinema, ["cinema"]], [cenaMmo, ["mmo"]], [cenaMandato, ["mandato"]],
+  [cenaSecureCore, ["securecore"]], [cenaFases, ["fases", "numeros"]], [cenaProtecoes, ["protecoes"]],
 ];
-const porNome = new Map();
+const indicePorNome = new Map(FABRICAS.flatMap(([, nomes], i) => nomes.map((n) => [n, i])));
 const cenas = [];
 
-function montar() {
-  fabricas.forEach((f, i) => {
-    const c = f();
+function cenaDe(nome) {
+  const i = indicePorNome.get(nome);
+  if (i === undefined) return null;
+  if (!cenas[i]) {
+    const c = FABRICAS[i][0]();
     c.origem = new T.Vector3(i * ESPACO, 0, 0);
     c.grupo.position.add(c.origem);
     c.grupo.visible = false;
     mundo.add(c.grupo);
-    Object.keys(c.cameras).forEach((nome) => porNome.set(nome, c));
-    cenas.push(c);
-  });
+    cenas[i] = c;
+  }
+  return cenas[i];
+}
+
+const ocioso = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+
+function montarAosPoucos() {
+  const falta = FABRICAS.findIndex((_, i) => !cenas[i]);
+  if (falta < 0) return;
+  cenaDe(FABRICAS[falta][1][0]);
+  ocioso(montarAosPoucos);
 }
 
 const estado = {
@@ -1173,7 +1188,7 @@ function moverSol(cena) {
 }
 
 function ativar(nome) {
-  const cena = porNome.get(nome);
+  const cena = cenaDe(nome);
   canvas.classList.toggle("apagada", !cena);
   if (!cena) return;
   const destino = pose(cena, nome);
@@ -1187,6 +1202,7 @@ function ativar(nome) {
   estado.atual = cena;
   estado.nome = nome;
   cenas.forEach((c) => {
+    if (!c) return;
     c.grupo.visible = c === cena || c === estado.anterior;
   });
   const origem = { pos: camPos.clone(), alvo: camAlvo.clone(), lado: estado.lado };
@@ -1268,12 +1284,14 @@ async function preparar() {
     document.fonts.load(`700 64px ${DISP}`),
     document.fonts.load(`700 52px ${MONO}`),
   ]).catch(() => {});
-  montar();
   document.addEventListener("harness:slide", (ev) => ativar(ev.detail.cena));
   document.addEventListener("harness:tamanho", (ev) => redimensionar(ev.detail.largura, ev.detail.altura));
   redimensionar(canvas.clientWidth, canvas.clientHeight);
-  renderer.compile(mundo, camera);
+  /* O palco pode ter mostrado um slide antes de a cena ficar pronta. */
+  const ativo = document.querySelector(".slide.ativo");
+  if (ativo) ativar(ativo.dataset.cena);
   requestAnimationFrame(quadro);
+  setTimeout(() => ocioso(montarAosPoucos), 2500);
   return true;
 }
 

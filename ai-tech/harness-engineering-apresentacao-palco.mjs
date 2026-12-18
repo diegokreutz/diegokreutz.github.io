@@ -170,9 +170,14 @@ const ATALHOS = {
   "?": () => ajuda.classList.toggle("aberta"),
 };
 
+/* Espaço e Enter num botão focado acionam o botão, não a navegação. */
+function ehAtivacaoDeBotao(ev) {
+  const ativa = ev.key === " " || ev.key === "Enter";
+  return ativa && !digitado && Boolean(ev.target.closest?.("button"));
+}
+
 function tecla(ev) {
-  if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-  if (ev.target.closest && ev.target.closest("button") && (ev.key === " " || ev.key === "Enter") && !digitado) return;
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || ehAtivacaoDeBotao(ev)) return;
   if (/^\d$/.test(ev.key)) {
     digitado += ev.key;
     return;
@@ -245,12 +250,8 @@ async function iniciar() {
   });
   ajustar();
   ligarEventos();
-  try {
-    await document.fonts.ready;
-    if (window.HarnessCenas) await window.HarnessCenas.pronto;
-  } catch (erro) {
-    console.error("Falha ao preparar a cena 3D:", erro);
-  }
+  /* O texto não espera a cena 3D: ela entra em fade quando estiver pronta. */
+  await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 1500))]);
   ajustar();
   const pedido = Number(location.hash.slice(1)) - 1;
   irPara(Number.isInteger(pedido) && pedido >= 0 ? pedido : 0);

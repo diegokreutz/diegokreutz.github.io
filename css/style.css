@@ -381,6 +381,13 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
   color: var(--text);
   font-size: .98rem;
 }
+.award__link {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.award__link:hover,
+.award__link:focus-visible { text-decoration-color: var(--accent); }
 
 /* ----- Journals (peer review) ----- */
 .journals {

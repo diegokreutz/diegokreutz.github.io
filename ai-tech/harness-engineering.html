@@ -246,6 +246,24 @@
 
   /* Vídeo */
   .credito { font-size: 1rem; color: var(--tinta-2); }
+  /* Destaque: apresentação animada em 3D */
+  .apres { padding-top: 2rem; display: grid; gap: 1.5rem; align-items: center; }
+  @media (min-width: 60rem) { .apres { grid-template-columns: 0.8fr 1.4fr; gap: 2.5rem; } }
+  .apres__titulo { font-family: var(--mao); font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 0.6rem 0 0.75rem; }
+  .apres__quadro { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--borda); border-radius: var(--raio); box-shadow: 4px 4px 0 var(--borda); overflow: hidden; background: #fff; }
+  .apres__quadro iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .apres__capa { all: unset; position: absolute; inset: 0; cursor: pointer; display: block; }
+  .apres__capa img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .apres__capa:hover img { transform: scale(1.02); }
+  .apres__capa:focus-visible { outline: 3px solid var(--azul); outline-offset: -6px; }
+  .apres__play {
+    position: absolute; right: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--tinta); color: #fff; border-radius: 999px; padding: 0.55rem 1.1rem 0.55rem 0.9rem;
+    font-family: var(--mao); font-weight: 700; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(29, 29, 31, 0.25);
+  }
+  .apres__play::before { content: ""; width: 0; height: 0; border-left: 0.75rem solid var(--laranja-vivo); border-top: 0.45rem solid transparent; border-bottom: 0.45rem solid transparent; }
+  .apres__dica { font-size: 0.95rem; color: var(--tinta-2); }
+  @media (prefers-reduced-motion: reduce) { .apres__capa img { transition: none; } }
   .video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--borda); border-radius: var(--raio); }
   .capitulos { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .capitulos .botao { font-size: 0.95rem; }
@@ -303,6 +321,7 @@
     <a class="topo__marca" href="#inicio">harness engineering</a>
     <nav aria-label="Seções">
       <ul class="topo__lista">
+        <li><a href="#apresentacao">Apresentação 3D</a></li>
         <li><a href="#video">Vídeo</a></li>
         <li><a href="#conceito">Conceito</a></li>
         <li><a href="#loop">Loop</a></li>
@@ -322,6 +341,26 @@
 </header>
 
 <main id="conteudo">
+  <!-- Destaque: apresentação animada em 3D -->
+  <section class="faixa apres" id="apresentacao" aria-label="Apresentação animada em 3D">
+    <div>
+      <span class="etiqueta">novo · apresentação animada em 3D</span>
+      <p class="apres__titulo">Todo o guia em 16 telas, com cenas 3D</p>
+      <p>Do conceito aos casos reais, com dois exemplos: a venda de ingressos de um cinema, que qualquer pessoa entende, e o servidor de um MMO, para quem é da computação.</p>
+      <div class="botoes">
+        <button type="button" class="botao botao--forte" id="apres-assistir">Assistir aqui</button>
+        <a class="botao" href="harness-engineering-apresentacao.html" target="_blank" rel="noopener">Abrir em tela cheia</a>
+      </div>
+      <p class="apres__dica">Clique ou use as setas para avançar. Na tela cheia, F alterna o modo e N mostra as notas.</p>
+    </div>
+    <div class="apres__quadro" id="apres-quadro">
+      <button type="button" class="apres__capa" id="apres-capa" aria-label="Iniciar a apresentação animada em 3D aqui na página">
+        <img src="harness-engineering-apresentacao-capa.webp" width="1280" height="720" alt="Capa da apresentação: O modelo propõe. O ambiente verifica e decide. Ao lado, um núcleo azul envolto por dois anéis.">
+        <span class="apres__play" aria-hidden="true">Assistir</span>
+      </button>
+    </div>
+  </section>
+
   <!-- Herói -->
   <section class="faixa heroi" id="inicio" aria-labelledby="titulo">
     <div>
@@ -1832,6 +1871,25 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
     });
   }
 
+  /* ---------- Apresentação 3D: o iframe só carrega quando alguém pede ---------- */
+  function iniciarApresentacao() {
+    const quadro = $("#apres-quadro");
+    const abrir = () => {
+      if (quadro.querySelector("iframe")) return;
+      const f = document.createElement("iframe");
+      f.src = "harness-engineering-apresentacao.html";
+      f.title = "Apresentação animada em 3D sobre harness engineering";
+      f.allow = "fullscreen";
+      quadro.replaceChildren(f);
+      f.addEventListener("load", () => f.focus(), { once: true });
+    };
+    $("#apres-capa").addEventListener("click", abrir);
+    $("#apres-assistir").addEventListener("click", () => {
+      abrir();
+      quadro.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
   /* ---------- Vídeo ---------- */
   function iniciarVideo() {
     const player = $("#player");
@@ -1987,6 +2045,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   }
 
   iniciarRolagem();
+  iniciarApresentacao();
   iniciarVideo();
   iniciarDinheiro();
   iniciarFuso();
