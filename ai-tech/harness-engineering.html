@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harness engineering na prática: guia didático com exemplos reais</title>
-<meta name="description" content="Guia interativo e didático sobre harness engineering: o que é, as três camadas, o loop do agente, feedforward e feedback, guards, hooks e as nove fases que construíram o harness do Go Barber, com os casos reais Mandato e SecureCore. Baseado na série em vídeo de Diego Santos, com um mini-harness completo para montar e testar no seu computador.">
+<meta name="description" content="Guia interativo e didático sobre harness engineering: o que é, as três camadas, o loop do agente, feedforward e feedback, guards, hooks e as nove fases que construíram o harness do Go Barber, com os casos reais Mandato e SecureCore e exemplos de venda de ingressos de cinema e de servidor de jogo online. Baseado na série em vídeo de Diego Santos, com um mini-harness completo para montar e testar no seu computador.">
 <link rel="icon" href="data:,">
 <style>
   :root {
@@ -91,6 +91,8 @@
     padding: 0.75rem 1rem; border-radius: 0 var(--raio) var(--raio) 0; margin: 1rem 0;
   }
   .nota--alerta { border-left-color: var(--laranja-vivo); background: var(--vermelho-claro); }
+  .geek { border-left: 4px dashed var(--borda); background: var(--papel-2); padding: 0.75rem 1rem; border-radius: 0 var(--raio) var(--raio) 0; margin: 1rem 0 0; }
+  .geek strong { font-family: var(--mao); }
   .nota strong { font-family: var(--mao); }
   .botao {
     font: inherit; font-family: var(--mao); font-weight: 700; cursor: pointer;
@@ -541,11 +543,11 @@
         <caption class="sr">Comparação entre pedir no prompt e garantir no harness</caption>
         <thead><tr><th scope="col">Só no prompt (pede)</th><th scope="col">No harness (garante)</th><th scope="col">O que acontece se o agente errar</th></tr></thead>
         <tbody>
-          <tr><td>"Use centavos para dinheiro."</td><td>Guard <code>no-float-money</code> varre o código</td><td><code>preco = 85.5</code> é acusado e o trabalho não fecha</td></tr>
+          <tr><td>"Use centavos para dinheiro."</td><td>Guard <code>no-float-money</code> varre o código</td><td><code>preco = 32.5</code> (a inteira do cinema) é acusado e o trabalho não fecha</td></tr>
           <tr><td>"Não mexa nos testes."</td><td>Hook bloqueia edição em <code>harness/</code> e nos sensores</td><td>A edição é negada antes de acontecer (exit 2)</td></tr>
           <tr><td>"Rode os testes antes de terminar."</td><td>Um comando, <code>verify</code>, também roda no CI</td><td>O "pronto" só vale com tudo verde</td></tr>
           <tr><td>"Cuidado com o fuso horário."</td><td>Guard <code>utc-date-slice</code> e teste da regra</td><td>"Hoje" calculado em UTC é acusado</td></tr>
-          <tr><td>"Não deixe horário duplicado."</td><td>Restrição no banco (ADR-0005) e teste</td><td>O banco recusa a segunda reserva; a tela mostra 409</td></tr>
+          <tr><td>"Não venda a mesma poltrona duas vezes."</td><td>Restrição no banco (um ADR) e teste da regra</td><td>O banco recusa a segunda venda da poltrona F7; a tela mostra 409</td></tr>
         </tbody>
       </table>
     </div>
@@ -571,7 +573,7 @@
         </div>
       </div>
       <div>
-        <p><strong>Tarefa de exemplo:</strong> "o teste de reserva duplicada está falhando; corrija".</p>
+        <p><strong>Tarefa de exemplo:</strong> "o teste de sessões sobrepostas está falhando; corrija". O cenário é o Cine Pipoca, o exemplo que acompanha este guia.</p>
         <div class="registro" id="registro" aria-live="polite"><p>Clique em "Um passo" para começar.</p></div>
       </div>
     </div>
@@ -677,9 +679,9 @@
 
   <!-- Fases -->
   <section class="faixa bloco" id="fases" aria-labelledby="t-fases">
-    <span class="etiqueta">Parte 5 · Go Barber</span>
+    <span class="etiqueta">Parte 5 · O projeto do vídeo</span>
     <h2 id="t-fases">Nove fases, um portão entre cada uma</h2>
-    <p class="lead">Antes de escrever uma linha de código, existe uma etapa que decide se o agente vai acertar ou improvisar: o harness. A skill <code>harness-bootstrap</code> constrói um harness completo para um projeto real, o <strong>Go Barber</strong> (agendamento online para barbearias), peça por peça. Cada fase termina num portão: só se avança quando a verificação passa.</p>
+    <p class="lead">Antes de escrever uma linha de código, existe uma etapa que decide se o agente vai acertar ou improvisar: o harness. No vídeo, a skill <code>harness-bootstrap</code> constrói um harness completo para o projeto real mostrado ali, o <strong>Go Barber</strong> (agendamento online para barbearias), peça por peça. Cada fase termina num portão: só se avança quando a verificação passa. Os números de cada fase são os do vídeo; a linha <strong>No cinema</strong> mostra como a mesma fase ficaria no <strong>Cine Pipoca</strong>, a rede fictícia de cinemas que acompanha os exemplos deste guia.</p>
     <div class="carrossel" id="carrossel">
       <div class="anel" id="anel"></div>
     </div>
@@ -694,10 +696,10 @@
   <section class="faixa bloco" id="laboratorio" aria-labelledby="t-lab">
     <span class="etiqueta">Parte 6</span>
     <h2 id="t-lab">Laboratório: um agente descuidado</h2>
-    <p class="lead">No vídeo, um agente descuidado foi simulado de propósito. Três guards acusaram na hora, e a tentativa de editar o próprio guard foi bloqueada. Reproduza aqui.</p>
+    <p class="lead">No vídeo, um agente descuidado foi simulado de propósito. Três guards acusaram na hora, e a tentativa de editar o próprio guard foi bloqueada. Reproduza aqui o mesmo experimento, agora com o código de venda de ingressos do Cine Pipoca.</p>
 
     <h3>1. Rode os guards neste código</h3>
-    <p>Código escrito por um agente descuidado dentro de <code>services/metrics</code>:</p>
+    <p>Código escrito por um agente descuidado dentro de <code>services/relatorios</code>, o serviço que fecha o caixa do dia de cada cinema:</p>
     <ol class="codigo-lab" id="codigo-lab"></ol>
     <div class="botoes">
       <button type="button" class="botao botao--forte" id="rodar-guards">harness guard --all</button>
@@ -722,13 +724,13 @@
   <section class="faixa bloco" id="bugs" aria-labelledby="t-bugs">
     <span class="etiqueta">Parte 7</span>
     <h2 id="t-bugs">Os bugs por trás dos guards</h2>
-    <p class="lead">Um guard só faz sentido quando você entende o bug que ele evita. Os quatro abaixo parecem bobos, passam em revisão apressada e custam caro em produção. Todas as contas desta seção rodam de verdade no seu navegador.</p>
+    <p class="lead">Um guard só faz sentido quando você entende o bug que ele evita. Os quatro abaixo parecem bobos, passam em revisão apressada e custam caro em produção. Cada um aparece em dois mundos: na venda de ingressos do <strong>Cine Pipoca</strong>, uma rede de cinemas fictícia que qualquer pessoa entende, e no servidor de um <strong>MMO</strong>, um jogo online fictício, para quem é da computação. Todas as contas desta seção rodam de verdade no seu navegador.</p>
 
     <article class="cartao">
       <h3>1. Dinheiro com casas decimais (guard <code>no-float-money</code>)</h3>
-      <p>Computadores guardam <code>0,1</code> em binário de forma aproximada, como 1/3 vira 0,333... em decimal. Somar valores pequenos muitas vezes acumula o erro. Some R$ 0,10 várias vezes:</p>
+      <p>Computadores guardam <code>0,1</code> em binário de forma aproximada, como 1/3 vira 0,333... em decimal. Somar valores pequenos muitas vezes acumula o erro. O Cine Pipoca devolve R$ 0,10 de cashback por ingresso. Some o cashback de vários ingressos:</p>
       <div class="campo">
-        <label for="dinheiro-n">Quantidade de itens de R$ 0,10:</label>
+        <label for="dinheiro-n">Ingressos com R$ 0,10 de cashback:</label>
         <input type="range" id="dinheiro-n" min="1" max="30" value="3">
         <output id="dinheiro-n-saida" for="dinheiro-n">3</output>
       </div>
@@ -736,12 +738,13 @@
         <div><h4>Em reais, com float</h4><code>let total = 0; total += 0.1; ...</code><p id="dinheiro-float" aria-live="polite"></p></div>
         <div><h4>Em centavos, inteiro</h4><code>let totalCents = 0; totalCents += 10; ...</code><p id="dinheiro-cents" aria-live="polite"></p></div>
       </div>
-      <p>A diferença parece pequena, mas basta uma comparação <code>total === 0.3</code> falhar para um desconto não ser aplicado ou um fechamento de caixa não bater. Por isso o Go Barber guarda <code>8500</code> e só mostra "R$ 85,00" na tela.</p>
+      <p>A diferença parece pequena, mas basta uma comparação <code>total === 0.3</code> falhar para um cupom não ser aplicado ou o caixa do dia não bater com a soma dos ingressos. Por isso o Cine Pipoca guarda a inteira como <code>3200</code>, a meia como <code>1600</code> e a taxa de conveniência como <code>350</code>, e só mostra "R$ 32,00" na tela.</p>
+      <p class="geek"><strong>No mundo geek:</strong> num MMO, o ouro guardado em float vira exploit. Cada venda ao NPC arredonda um pouco para cima; um script que compra e revende o mesmo item 100 mil vezes fabrica ouro do nada e desequilibra a economia do servidor. A correção é a mesma: moeda como inteiro (cobre, ou ouro × 100), e o mesmo guard pega <code>gold = 12.5</code>.</p>
     </article>
 
     <article class="cartao">
       <h3>2. "Hoje" calculado em UTC (guard <code>utc-date-slice</code>)</h3>
-      <p>O atalho <code>new Date().toISOString().slice(0, 10)</code> devolve a data em UTC, não no Brasil. São Paulo está 3 horas atrás de UTC: depois das 21h, UTC já está no dia seguinte. Mova o relógio da barbearia em 9 de março:</p>
+      <p>O atalho <code>new Date().toISOString().slice(0, 10)</code> devolve a data em UTC, não no Brasil. São Paulo está 3 horas atrás de UTC: depois das 21h, UTC já está no dia seguinte. Mova o relógio do cinema em 9 de março:</p>
       <div class="campo">
         <label for="fuso-hora">Horário em São Paulo:</label>
         <input type="range" id="fuso-hora" min="0" max="47" value="45">
@@ -749,131 +752,154 @@
       </div>
       <div class="compara">
         <div><h4>Atalho em UTC</h4><code>new Date().toISOString().slice(0, 10)</code><p id="fuso-utc" aria-live="polite"></p></div>
-        <div><h4>No fuso da barbearia</h4><code>new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date())</code><p id="fuso-certo" aria-live="polite"></p></div>
+        <div><h4>No fuso do cinema</h4><code>new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(new Date())</code><p id="fuso-certo" aria-live="polite"></p></div>
       </div>
-      <p>Consequência real: às 22h30, a tela "agenda de hoje" mostraria a agenda de amanhã, e o faturamento do dia seria contado no dia errado.</p>
+      <p>Consequência real: às 22h30, a tela "sessões de hoje" mostraria as sessões de amanhã, e os ingressos vendidos para a sessão das 22h seriam contados no dia seguinte.</p>
+      <p class="geek"><strong>No mundo geek:</strong> as missões diárias e o bônus de login deveriam virar à meia-noite de Brasília, mas viram às 21h, porque o servidor fatia a data em UTC. Quem joga à noite completa a missão "de hoje" e o servidor a registra amanhã: a sequência de dias seguidos quebra e o suporte recebe uma enxurrada de reclamações.</p>
     </article>
 
     <article class="cartao">
-      <h3>3. Horário duplicado (regra DOM-02, ADR-0005)</h3>
-      <p>O atendimento A é barba + corte, das 10:00 às 11:10. Arraste o início do atendimento B e compare duas checagens de conflito. A primeira parece certa, mas tem um buraco.</p>
+      <h3>3. Sessão sobreposta e poltrona duplicada (regras SES-01 e POL-01)</h3>
+      <p>A sessão A ocupa a Sala 1 das 19:00 às 21:10. Arraste o início da sessão B, na mesma sala, e compare duas checagens de conflito. A primeira parece certa, mas tem um buraco.</p>
       <div class="linha-tempo" aria-hidden="true">
-        <div class="barra barra--a" id="barra-a">A 10:00–11:10</div>
+        <div class="barra barra--a" id="barra-a">A 19:00–21:10</div>
         <div class="barra barra--b" id="barra-b">B</div>
       </div>
-      <div class="regua-horas" aria-hidden="true"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div>
+      <div class="regua-horas" aria-hidden="true"><span>17:00</span><span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span><span>22:00</span><span>23:00</span></div>
       <div class="campo">
         <label for="sob-inicio">Início de B:</label>
-        <input type="range" id="sob-inicio" min="540" max="720" step="10" value="640">
-        <output id="sob-inicio-saida" for="sob-inicio">10:40</output>
+        <input type="range" id="sob-inicio" min="1020" max="1230" step="10" value="1200">
+        <output id="sob-inicio-saida" for="sob-inicio">20:00</output>
         <label for="sob-duracao">Duração de B:</label>
-        <select id="sob-duracao"><option value="30">30 min (barba)</option><option value="40" selected>40 min (corte)</option><option value="70">70 min (barba + corte)</option></select>
+        <select id="sob-duracao"><option value="90">90 min (animação)</option><option value="120" selected>120 min (drama)</option><option value="150">150 min (épico de super-herói)</option></select>
       </div>
       <div class="compara">
         <div><h4>Ingênua: "B começa dentro de A?"</h4><code>b.inicio &gt;= a.inicio &amp;&amp; b.inicio &lt; a.fim</code><p id="sob-ingenua" aria-live="polite"></p></div>
-        <div><h4>Correta: "um começa antes de o outro acabar?"</h4><code>a.inicio &lt; b.fim &amp;&amp; b.inicio &lt; a.fim</code><p id="sob-correta" aria-live="polite"></p></div>
+        <div><h4>Correta: "uma começa antes de a outra acabar?"</h4><code>a.inicio &lt; b.fim &amp;&amp; b.inicio &lt; a.fim</code><p id="sob-correta" aria-live="polite"></p></div>
       </div>
-      <p class="nota"><strong>Experimente:</strong> coloque B às 09:40 com 40 min. B termina às 10:20, dentro de A, mas a checagem ingênua deixa passar, porque B não <em>começa</em> dentro de A.</p>
-      <p>E mesmo a checagem correta falha se dois clientes clicarem no mesmo segundo: as duas requisições checam "sem conflito" e as duas gravam. Por isso o ADR-0005 manda o <strong>próprio banco</strong> recusar a sobreposição. No PostgreSQL:</p>
-      <pre><code>-- O banco recusa dois atendimentos confirmados do mesmo barbeiro que se sobrepõem.
+      <p class="nota"><strong>Experimente:</strong> coloque B às 17:50 com 90 min. B termina às 19:20, já dentro de A, mas a checagem ingênua deixa passar, porque B não <em>começa</em> dentro de A.</p>
+      <p>E mesmo a checagem correta falha com gente clicando ao mesmo tempo. Duas pessoas escolhem a poltrona F7 da mesma sessão no mesmo segundo: as duas requisições checam "poltrona livre?", as duas recebem "sim" e as duas gravam. Resultado: dois ingressos para a mesma cadeira. Por isso a regra manda o <strong>próprio banco</strong> recusar a duplicata, e o código só traduz a recusa num erro 409. No PostgreSQL:</p>
+      <pre><code>-- Poltrona: cada poltrona é vendida uma única vez por sessão.
+-- A segunda gravação de (sessão 42, F7) é recusada pelo banco, não pelo código.
+CREATE UNIQUE INDEX poltrona_unica ON ingressos (sessao_id, poltrona)
+  WHERE status IN ('reservada', 'paga');
+
+-- Sala: duas sessões da mesma sala nunca se sobrepõem.
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
-ALTER TABLE appointments ADD CONSTRAINT sem_sobreposicao
+ALTER TABLE sessoes ADD CONSTRAINT sala_sem_sobreposicao
   EXCLUDE USING gist (
-    barber_id WITH =,
-    tstzrange(starts_at, ends_at, '[)') WITH &amp;&amp;
-  ) WHERE (status = 'confirmed');
--- '[)' inclui o início e exclui o fim: 10:00–11:00 e 11:00–11:30 apenas encostam.</code></pre>
+    sala_id WITH =,
+    tstzrange(inicio, fim, '[)') WITH &amp;&amp;
+  );
+-- '[)' inclui o início e exclui o fim: 19:00–21:10 e 21:10–23:00 apenas encostam.</code></pre>
+      <p class="geek"><strong>No mundo geek:</strong> este é o clássico <em>dupe glitch</em>. Dois pedidos de troca da mesma espada lendária chegam no mesmo tick do servidor; os dois checam "o item ainda é seu?", os dois passam, e a espada passa a existir duas vezes. A correção tem a mesma forma: a troca roda numa transação, o banco garante que cada <code>item_id</code> tem exatamente um dono (chave primária na tabela de posse), cada pedido leva uma chave de idempotência para o clique repetido não contar duas vezes, e um teste de concorrência dispara as duas trocas juntas para provar que só uma vence.</p>
     </article>
 
     <article class="cartao">
-      <h3>4. Barbearia vinda da requisição (guard <code>tenant-from-input</code>)</h3>
-      <p>Num sistema multi-tenant, várias barbearias dividem o mesmo banco. Você está logado como <strong>Navalhinha</strong>. A requisição vem do navegador, e qualquer pessoa pode editá-la. Escolha o que enviar:</p>
+      <h3>4. Cinema vindo da requisição (guard <code>tenant-from-input</code>)</h3>
+      <p>Num sistema multi-tenant, várias redes de cinema dividem o mesmo banco. Você está logado como <strong>Cine Pipoca</strong> e pede o relatório de vendas do dia. A requisição vem do navegador, e qualquer pessoa pode editá-la. Escolha o que enviar:</p>
       <div class="botoes" role="group" aria-label="Requisição enviada">
-        <button type="button" class="botao" data-tenant="navalhinha" aria-pressed="true">Corpo honesto: tenantId "navalhinha"</button>
-        <button type="button" class="botao" data-tenant="barba-negra" aria-pressed="false">Corpo adulterado: tenantId "barba-negra"</button>
+        <button type="button" class="botao" data-tenant="cine-pipoca" aria-pressed="true">Corpo honesto: tenantId "cine-pipoca"</button>
+        <button type="button" class="botao" data-tenant="cine-estrela" aria-pressed="false">Corpo adulterado: tenantId "cine-estrela"</button>
       </div>
       <div class="compara">
-        <div><h4>Errado: confia no corpo</h4><code>listarClientes(body.tenantId)</code><p id="tenant-errado" aria-live="polite"></p></div>
-        <div><h4>Certo: usa a sessão</h4><code>listarClientes(session.tenantId)</code><p id="tenant-certo" aria-live="polite"></p></div>
+        <div><h4>Errado: confia no corpo</h4><code>listarVendas(body.tenantId)</code><p id="tenant-errado" aria-live="polite"></p></div>
+        <div><h4>Certo: usa a sessão</h4><code>listarVendas(session.tenantId)</code><p id="tenant-certo" aria-live="polite"></p></div>
       </div>
-      <p>A sessão foi criada no login e assinada pelo servidor; o corpo da requisição, não. Por isso a regra é: o tenant vem da sessão, nunca da entrada.</p>
+      <p>A sessão foi criada no login e assinada pelo servidor; o corpo da requisição, não. Por isso a regra é: o tenant vem da sessão, nunca da entrada. Com o corpo adulterado, o Cine Pipoca leria as vendas e os clientes do Cine Estrela, o concorrente.</p>
+      <p class="geek"><strong>No mundo geek:</strong> o cliente do jogo manda <code>{"shardId": "sul-2", "guildId": 77}</code> ao pedir o inventário da guilda. Se o servidor confia nesses campos, basta trocar o número para espiar o cofre de outra guilda, ou de outro shard. O id certo é o que está dentro do token de sessão assinado pelo servidor; o do corpo é ignorado.</p>
     </article>
+
+    <h3>O mesmo guard em dois mundos</h3>
+    <p>Repare que nenhum guard sabe o que é cinema ou o que é jogo. Eles protegem padrões de erro, e o mesmo padrão aparece em qualquer domínio.</p>
+    <div class="tabela-rolagem">
+      <table>
+        <caption class="sr">Os mesmos guards e regras protegendo a venda de ingressos de cinema e o servidor de um MMO</caption>
+        <thead><tr><th scope="col">Guard ou regra</th><th scope="col">No cinema</th><th scope="col">No MMO</th></tr></thead>
+        <tbody>
+          <tr><td><code>no-float-money</code></td><td>Inteira, meia e taxa somadas com erro de centavo; o caixa do dia não fecha</td><td>Ouro em float; vender e recomprar milhares de vezes fabrica ouro do nada</td></tr>
+          <tr><td><code>utc-date-slice</code></td><td>Depois das 21h, "sessões de hoje" mostra amanhã e as vendas caem no dia errado</td><td>Missões diárias e bônus de login viram às 21h, não à meia-noite</td></tr>
+          <tr><td>Duplicata recusada pelo banco (SES-01, POL-01)</td><td>A poltrona F7 vendida duas vezes; duas sessões na mesma sala</td><td><em>Dupe glitch</em>: a espada lendária trocada duas vezes no mesmo tick</td></tr>
+          <tr><td><code>tenant-from-input</code></td><td>Trocar <code>tenantId</code> no corpo e ler as vendas do cinema rival</td><td>Trocar <code>guildId</code> ou <code>shardId</code> e espiar o cofre de outra guilda</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <!-- Produto -->
   <section class="faixa bloco" id="produto" aria-labelledby="t-produto">
     <span class="etiqueta">Parte 8</span>
     <h2 id="t-produto">Depois do harness, o produto</h2>
-    <p class="lead">O Go Barber funcionando de verdade, construído em cima de tudo que a skill definiu. A página inicial promete: "Sua agenda cheia, sem trocar mensagem o dia inteiro". Cada tela segue uma regra do harness.</p>
+    <p class="lead">No vídeo, o Go Barber aparece funcionando de verdade, construído em cima de tudo que a skill definiu, e cada tela segue uma regra do harness. Aqui, a mesma ideia ganha forma num exemplo ilustrativo: o produto que um harness como esse produziria para o Cine Pipoca. Nada desta seção é um produto real; é um desenho didático para mostrar a regra por trás de cada tela.</p>
 
-    <h3>O primeiro fluxo real: a reserva pública</h3>
-    <p>Toque em cada estado do agendamento. Os estados finais não mudam mais.</p>
-    <svg class="estados" viewBox="0 0 620 260" role="group" aria-label="Máquina de estados do agendamento">
+    <h3>O primeiro fluxo: a compra de um ingresso</h3>
+    <p>Toque em cada estado do ingresso. Ao escolher a poltrona, ela fica reservada por alguns minutos; depois disso, o ingresso termina num dos três estados finais, que não mudam mais.</p>
+    <svg class="estados" viewBox="0 0 620 260" role="group" aria-label="Máquina de estados do ingresso">
       <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2b2b2e"/></marker></defs>
       <path class="seta" d="M190 130 C260 130 280 45 380 45"/>
       <path class="seta" d="M190 130 L380 130"/>
       <path class="seta" d="M190 130 C260 130 280 215 380 215"/>
-      <g tabindex="0" role="button" data-estado="confirmed" aria-label="Estado confirmed"><rect class="caixa caixa--ini" x="40" y="105" width="150" height="50" rx="10"/><text x="115" y="135" text-anchor="middle">confirmed</text></g>
-      <g tabindex="0" role="button" data-estado="completed" aria-label="Estado completed"><rect class="caixa" x="385" y="20" width="160" height="50" rx="10"/><text x="465" y="50" text-anchor="middle">completed</text></g>
-      <g tabindex="0" role="button" data-estado="cancelled" aria-label="Estado cancelled"><rect class="caixa" x="385" y="105" width="160" height="50" rx="10"/><text x="465" y="135" text-anchor="middle">cancelled</text></g>
-      <g tabindex="0" role="button" data-estado="no_show" aria-label="Estado no_show"><rect class="caixa" x="385" y="190" width="160" height="50" rx="10"/><text x="465" y="220" text-anchor="middle">no_show</text></g>
+      <g tabindex="0" role="button" data-estado="reservada" aria-label="Estado reservada"><rect class="caixa caixa--ini" x="40" y="105" width="150" height="50" rx="10"/><text x="115" y="135" text-anchor="middle">reservada</text></g>
+      <g tabindex="0" role="button" data-estado="paga" aria-label="Estado paga"><rect class="caixa" x="385" y="20" width="160" height="50" rx="10"/><text x="465" y="50" text-anchor="middle">paga</text></g>
+      <g tabindex="0" role="button" data-estado="cancelada" aria-label="Estado cancelada"><rect class="caixa" x="385" y="105" width="160" height="50" rx="10"/><text x="465" y="135" text-anchor="middle">cancelada</text></g>
+      <g tabindex="0" role="button" data-estado="expirada" aria-label="Estado expirada"><rect class="caixa" x="385" y="190" width="160" height="50" rx="10"/><text x="465" y="220" text-anchor="middle">expirada</text></g>
     </svg>
     <p class="saida" id="saida-estado" aria-live="polite">Toque num estado.</p>
 
     <div class="grade grade--2">
       <div class="cartao">
-        <h3>Lado da barbearia</h3>
+        <h3>Lado do cinema</h3>
         <ul>
-          <li><strong>Painel:</strong> faturamento realizado, faturamento previsto, agendamentos e taxa de ocupação, com gráfico dia a dia.</li>
-          <li><strong>Agenda:</strong> dia, semana ou mês. Cada atendimento ocupa o tempo real do serviço.</li>
-          <li><strong>Catálogo:</strong> cada serviço tem duração e preço, guardado em centavos.</li>
-          <li><strong>Disponibilidade:</strong> abertura, fechamento e pausas de cada dia; a mudança aparece na hora para o cliente.</li>
-          <li><strong>Clientes:</strong> quem agenda entra sozinho na base, com frequência e última visita, para saber quem é fiel e quem sumiu.</li>
+          <li><strong>Painel:</strong> ingressos vendidos hoje, faturamento do dia e ocupação de cada sala, com gráfico dia a dia.</li>
+          <li><strong>Programação:</strong> filmes, salas e sessões. Cada sessão ocupa a duração real do filme, e duas sessões da mesma sala nunca se sobrepõem.</li>
+          <li><strong>Preços:</strong> inteira, meia-entrada, taxa de conveniência e combos, todos guardados em centavos.</li>
+          <li><strong>Mapa de poltronas:</strong> livre, reservada ou vendida, atualizado na hora para quem está comprando.</li>
+          <li><strong>Relatórios:</strong> vendas por dia, sempre no fuso do cinema, e cada rede vê só os próprios números.</li>
         </ul>
       </div>
       <div class="cartao">
-        <h3>Lado do cliente: monte uma reserva</h3>
-        <p>Pelo link público (<code>/agendar/navalhinha</code>), escolha os serviços. O sistema soma tempo e valor sozinho, em centavos.</p>
+        <h3>Lado do cliente: monte seu pedido</h3>
+        <p>Pela página pública (<code>/ingressos/cine-pipoca</code>), escolha os itens. O sistema soma tudo sozinho, em centavos, e acrescenta a taxa de conveniência de cada ingresso.</p>
         <div id="servicos" class="caminhos"></div>
         <p class="saida" id="soma" aria-live="polite">Nada escolhido.</p>
-        <p>Depois, o cliente escolhe o horário: só aparecem blocos contínuos que cabem no serviço, sempre no fuso da barbearia, com o próximo horário livre em destaque. Para confirmar, basta nome e WhatsApp: sem cadastro e sem senha. A promessa da página inicial é reservar em 30 segundos, numa agenda que ninguém atropela.</p>
+        <p>Depois, o cliente escolhe a poltrona no mapa: só aparecem livres as que ninguém reservou, e a reserva segura a poltrona por alguns minutos enquanto ele paga. Se outra pessoa clicou na mesma poltrona um instante antes, a tela mostra "essa poltrona acabou de ser vendida" (o 409), em vez de vender duas vezes.</p>
       </div>
     </div>
 
     <h3>Cada tela segue uma regra</h3>
     <div class="tabela-rolagem">
       <table>
-        <caption class="sr">Relação entre telas do Go Barber e regras do harness</caption>
+        <caption class="sr">Relação entre as telas do exemplo do Cine Pipoca e as regras do harness</caption>
         <thead><tr><th scope="col">O que o usuário vê</th><th scope="col">Regra ou decisão por trás</th><th scope="col">Quem verifica</th></tr></thead>
         <tbody>
-          <tr><td>Dois clientes nunca no mesmo horário</td><td>DOM-02, sem sobreposição; ADR-0005, anti double-booking, garantido pelo próprio banco</td><td>teste <code>appointment.test.ts</code></td></tr>
-          <tr><td>Horários no fuso da barbearia</td><td>Horário no fuso da unidade; o dia de hoje nunca calculado em UTC</td><td>guard <code>utc-date-slice</code></td></tr>
-          <tr><td>R$ 85,00 exatos, sem erro de centavo</td><td>ADR-0006, tempo e dinheiro; valores em centavos inteiros</td><td>guard <code>no-float-money</code></td></tr>
-          <tr><td>Reserva sem login</td><td>Regra de negócio da entrevista: cliente reserva pelo celular sem cadastro</td><td>testes do fluxo de reserva pública</td></tr>
-          <tr><td>Cada barbearia vê só os seus dados</td><td>ADR-0003, isolamento por tenant</td><td>guard <code>tenant-from-input</code></td></tr>
+          <tr><td>Uma poltrona, um ingresso</td><td>POL-01; ADR-0001, a duplicata é recusada pelo próprio banco</td><td>teste <code>sessoes.test.mjs</code></td></tr>
+          <tr><td>Duas sessões nunca na mesma sala ao mesmo tempo</td><td>SES-01, sem sobreposição; restrição de exclusão no banco</td><td>teste <code>sessoes.test.mjs</code></td></tr>
+          <tr><td>"Sessões de hoje" certas às 22h30</td><td>DAT-01, o dia de hoje calculado no fuso do cinema, nunca em UTC</td><td>guard <code>utc-date-slice</code></td></tr>
+          <tr><td>R$ 55,00 exatos, sem erro de centavo</td><td>DIN-01, valores em centavos inteiros</td><td>guard <code>no-float-money</code></td></tr>
+          <tr><td>Cada rede vê só as próprias vendas</td><td>Isolamento por tenant; o cinema vem da sessão</td><td>guard <code>tenant-from-input</code></td></tr>
         </tbody>
       </table>
     </div>
-    <p class="nota"><strong>O harness veio antes. E o produto veio certo.</strong></p>
+    <p class="nota"><strong>O harness vem antes. E o produto vem certo.</strong></p>
   </section>
 
   <!-- Começar -->
   <section class="faixa bloco" id="comecar" aria-labelledby="t-comecar">
     <span class="etiqueta">Parte 9</span>
     <h2 id="t-comecar">Mão na massa: um mini-harness em 15 minutos</h2>
-    <p class="lead">Agora é com você. Abaixo está um harness completo e pequeno para o <strong>Mini Barber</strong>, uma versão de brinquedo do Go Barber. Ele é auto-contido: só precisa do <strong>Node.js 20 ou mais recente</strong>, sem instalar nenhum pacote. Cada arquivo foi testado, e as saídas mostradas são as reais.</p>
+    <p class="lead">Agora é com você. Abaixo está um harness completo e pequeno para o <strong>Mini Cine</strong>, uma versão de brinquedo da venda de ingressos do Cine Pipoca: sessões, salas, poltronas e preços. Ele é auto-contido: só precisa do <strong>Node.js 20 ou mais recente</strong>, sem instalar nenhum pacote. Cada arquivo foi testado, e as saídas mostradas são as reais.</p>
 
     <h3>O caminho mais rápido</h3>
-    <p>Baixe um script que cria a pasta <code>mini-barber</code> com todos os arquivos desta seção e já roda a verificação. Depois, leia cada arquivo abaixo com calma.</p>
+    <p>Baixe um script que cria a pasta <code>mini-cine</code> com todos os arquivos desta seção e já roda a verificação. Depois, leia cada arquivo abaixo com calma.</p>
     <div class="botoes">
-      <button type="button" class="botao botao--forte" id="baixar-script">Baixar criar-mini-barber.sh</button>
+      <button type="button" class="botao botao--forte" id="baixar-script">Baixar criar-mini-cine.sh</button>
       <button type="button" class="botao" id="copiar-script">Copiar o script</button>
     </div>
-    <p class="saida" id="script-saida" aria-live="polite">No terminal: <code>bash criar-mini-barber.sh</code> (macOS, Linux ou Git Bash no Windows).</p>
+    <p class="saida" id="script-saida" aria-live="polite">No terminal: <code>bash criar-mini-cine.sh</code> (macOS, Linux ou Git Bash no Windows).</p>
 
     <h3>O mapa do projeto</h3>
-    <pre class="arvore"><code>mini-barber/
+    <pre class="arvore"><code>mini-cine/
 ├── AGENTS.md                      ← feedforward: a porta de entrada do agente
 ├── harness/
 │   ├── rules.md                   ← regras com scope e verify
@@ -889,17 +915,17 @@ ALTER TABLE appointments ADD CONSTRAINT sem_sobreposicao
 ├── .claude/
 │   ├── settings.json              ← liga o hook no Claude Code
 │   └── skills/nova-regra/SKILL.md ← skill: transformar erro em trava
-├── docs/adr/0001-sem-horario-duplicado.md
+├── docs/adr/0001-sem-venda-duplicada.md
 ├── .github/workflows/harness.yml  ← o mesmo verify no CI
-├── src/agenda.mjs                 ← o código do produto
-└── test/agenda.test.mjs           ← testes ligados às regras</code></pre>
+├── src/sessoes.mjs                ← o código do produto
+└── test/sessoes.test.mjs          ← testes ligados às regras</code></pre>
 
     <ol class="passos-tutorial">
       <li>
         <h3>A porta de entrada (feedforward)</h3>
         <p>Curto de propósito: quem é o projeto, o ciclo obrigatório e as regras que valem em todo lugar. O detalhe fica em arquivos que o agente pede quando precisa.</p>
-        <div class="arquivo"><div class="arquivo__topo"><span>AGENTS.md</span><button type="button" class="botao botao--mini" aria-label="Copiar AGENTS.md">Copiar</button></div><pre data-arquivo="AGENTS.md"><code># Mini Barber
-Agenda online de uma barbearia. Leia isto antes de qualquer tarefa.
+        <div class="arquivo"><div class="arquivo__topo"><span>AGENTS.md</span><button type="button" class="botao botao--mini" aria-label="Copiar AGENTS.md">Copiar</button></div><pre data-arquivo="AGENTS.md"><code># Mini Cine
+Venda de ingressos de um cinema (sessões, salas e poltronas). Leia isto antes de qualquer tarefa.
 
 ## Ciclo obrigatório
 1. Antes de editar um caminho, rode: node harness/rules-for.mjs &lt;caminho&gt;
@@ -908,28 +934,33 @@ Agenda online de uma barbearia. Leia isto antes de qualquer tarefa.
 
 ## Vale em qualquer lugar
 - Dinheiro em centavos inteiros (precoCents), nunca com casas decimais.
-- "Hoje" no fuso da barbearia, nunca com toISOString().slice(0, 10).
+- "Hoje" no fuso do cinema, nunca com toISOString().slice(0, 10).
 - Não edite harness/ nem .claude/: são os sensores. Peça a um humano.</code></pre></div>
       </li>
       <li>
         <h3>Regras com verificação, carregadas por caminho</h3>
         <p>Cada regra diz onde vale (<code>scope</code>) e como é verificada (<code>verify</code>). O script <code>rules-for</code> entrega ao agente só as regras do arquivo que ele vai editar e, com <code>--check</code>, recusa regra sem verificação.</p>
-        <div class="arquivo"><div class="arquivo__topo"><span>harness/rules.md</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/rules.md">Copiar</button></div><pre data-arquivo="harness/rules.md"><code># Regras do Mini Barber
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/rules.md</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/rules.md">Copiar</button></div><pre data-arquivo="harness/rules.md"><code># Regras do Mini Cine
 
 ### DIN-01 · MUST · Dinheiro em centavos inteiros
 - scope: src/**
 - verify: guard:no-float-money
-Valores monetários são inteiros em centavos (precoCents = 8500).
+Valores monetários são inteiros em centavos (inteira: precoCents = 3200).
 
-### AGE-01 · MUST · Sem sobreposição de horários
-- scope: src/agenda*.mjs
-- verify: test:test/agenda.test.mjs
-Dois atendimentos do mesmo barbeiro nunca se sobrepõem.
+### SES-01 · MUST · Sessões da mesma sala não se sobrepõem
+- scope: src/sessoes*.mjs
+- verify: test:test/sessoes.test.mjs
+Duas sessões na mesma sala nunca ocupam o mesmo horário.
 
-### DAT-01 · MUST · Hoje no fuso da barbearia
+### POL-01 · MUST · Cada poltrona é vendida uma única vez por sessão
+- scope: src/sessoes*.mjs
+- verify: test:test/sessoes.test.mjs
+A segunda venda da mesma poltrona na mesma sessão é recusada (409).
+
+### DAT-01 · MUST · Hoje no fuso do cinema
 - scope: src/**
 - verify: guard:utc-date-slice
-O dia de hoje é calculado no fuso da unidade, nunca em UTC.</code></pre></div>
+O dia de hoje é calculado no fuso do cinema, nunca em UTC.</code></pre></div>
         <div class="arquivo"><div class="arquivo__topo"><span>harness/rules-for.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/rules-for.mjs">Copiar</button></div><pre data-arquivo="harness/rules-for.mjs"><code>// Uso: node harness/rules-for.mjs &lt;caminho&gt;   -&gt; só as regras daquele caminho
 //      node harness/rules-for.mjs --check     -&gt; recusa regra sem "verify"
 import { readFileSync } from "node:fs";
@@ -938,7 +969,7 @@ const texto = readFileSync(new URL("rules.md", import.meta.url), "utf8");
 const regras = texto.split(/^(?=### )/m).filter((b) =&gt; b.startsWith("### "));
 const campo = (bloco, nome) =&gt; bloco.match(new RegExp(`^- ${nome}: (.+)$`, "m"))?.[1].trim();
 
-// Converte um glob simples (src/**, src/agenda*.mjs) em expressão regular.
+// Converte um glob simples (src/**, src/sessoes*.mjs) em expressão regular.
 function globParaRegex(glob) {
   const corpo = glob
     .replace(/[.+^${}()|[\]\\]/g, "\\$&amp;")
@@ -961,14 +992,14 @@ if (alvo === "--check") {
 }
 const valem = regras.filter((r) =&gt; globParaRegex(campo(r, "scope") ?? "").test(alvo));
 console.log(valem.length ? valem.join("\n").trim() : `nenhuma regra para ${alvo}`);</code></pre></div>
-        <p class="esperado"><code>$ node harness/rules-for.mjs src/caixa.mjs</code><br>Mostra só DIN-01 e DAT-01. A AGE-01 não aparece, porque vale apenas para <code>src/agenda*.mjs</code>.</p>
+        <p class="esperado"><code>$ node harness/rules-for.mjs src/caixa.mjs</code><br>Mostra só DIN-01 e DAT-01. SES-01 e POL-01 não aparecem, porque valem apenas para <code>src/sessoes*.mjs</code>.</p>
       </li>
       <li>
         <h3>Dois guards, cada um com exemplo errado e certo</h3>
         <p>Um guard é um scanner pequeno. Ele traz junto os próprios exemplos, e um teste confirma que o errado é pego e o certo não é acusado. Isso evita guard cego e guard que grita à toa.</p>
-        <div class="arquivo"><div class="arquivo__topo"><span>harness/guards/no-float-money.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/guards/no-float-money.mjs">Copiar</button></div><pre data-arquivo="harness/guards/no-float-money.mjs"><code>// Acusa dinheiro com casas decimais: preco = 85.5, total: 12.90 ...
+        <div class="arquivo"><div class="arquivo__topo"><span>harness/guards/no-float-money.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/guards/no-float-money.mjs">Copiar</button></div><pre data-arquivo="harness/guards/no-float-money.mjs"><code>// Acusa dinheiro com casas decimais: preco = 32.5, taxa: 3.50 ...
 export const nome = "no-float-money";
-const PADRAO = /\b(preco|valor|total|price|amount)\b\s*[=:]\s*-?\d+\.\d+/i;
+const PADRAO = /\b(preco|valor|total|taxa|price|amount)\b\s*[=:]\s*-?\d+\.\d+/i;
 
 export function verificar(arquivo, texto) {
   return texto.split("\n").flatMap((linha, i) =&gt;
@@ -976,14 +1007,14 @@ export function verificar(arquivo, texto) {
 }
 
 // Todo guard traz um exemplo errado (precisa pegar) e um certo (não pode acusar).
-export const exemplos = { errado: "const preco = 85.5;", certo: "const precoCents = 8550;" };</code></pre></div>
+export const exemplos = { errado: "const preco = 32.5;", certo: "const precoCents = 3250;" };</code></pre></div>
         <div class="arquivo"><div class="arquivo__topo"><span>harness/guards/utc-date-slice.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar harness/guards/utc-date-slice.mjs">Copiar</button></div><pre data-arquivo="harness/guards/utc-date-slice.mjs"><code>// Acusa "hoje" calculado em UTC: new Date().toISOString().slice(0, 10)
 export const nome = "utc-date-slice";
 const PADRAO = /toISOString\(\)\s*\.\s*(slice\(\s*0\s*,\s*10\s*\)|split\(\s*["']T["']\s*\))/;
 
 export function verificar(arquivo, texto) {
   return texto.split("\n").flatMap((linha, i) =&gt;
-    PADRAO.test(linha) ? [{ arquivo, linha: i + 1, msg: "dia calculado em UTC; use o fuso da barbearia", trecho: linha.trim() }] : []);
+    PADRAO.test(linha) ? [{ arquivo, linha: i + 1, msg: "dia calculado em UTC; use o fuso do cinema", trecho: linha.trim() }] : []);
 }
 
 export const exemplos = {
@@ -1031,35 +1062,47 @@ process.exit(novos.length || resolvidos.length ? 1 : 0);</code></pre></div>
       </li>
       <li>
         <h3>O código do produto e os testes ligados às regras</h3>
-        <p>Repare que o nome de cada teste começa pelo id da regra. Assim, quando um teste falha, você sabe na hora qual regra foi quebrada.</p>
-        <div class="arquivo"><div class="arquivo__topo"><span>src/agenda.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar src/agenda.mjs">Copiar</button></div><pre data-arquivo="src/agenda.mjs"><code>// Dois intervalos se sobrepõem se um começa antes de o outro terminar.
-// Encostar (11:00 termina, 11:00 começa) não é sobreposição.
+        <p>Repare que o nome de cada teste começa pelo id da regra. Assim, quando um teste falha, você sabe na hora qual regra foi quebrada. A função <code>venderPoltrona</code> usa um <code>Set</code> no papel do banco: na versão real, quem recusa a segunda venda da F7 é a restrição <code>UNIQUE</code> da Parte 7.</p>
+        <div class="arquivo"><div class="arquivo__topo"><span>src/sessoes.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar src/sessoes.mjs">Copiar</button></div><pre data-arquivo="src/sessoes.mjs"><code>// Duas sessões se sobrepõem se uma começa antes de a outra terminar.
+// Encostar (21:10 termina, 21:10 começa) não é sobreposição.
 export function sobrepoe(a, b) {
   return a.inicio &lt; b.fim &amp;&amp; b.inicio &lt; a.fim;
 }
 
-export function totalCents(servicos) {
-  return servicos.reduce((soma, s) =&gt; soma + s.precoCents, 0);
+// Na versão real, quem garante isto é o banco (UNIQUE); aqui, um Set faz o papel.
+export function venderPoltrona(vendidas, sessaoId, poltrona) {
+  const chave = `${sessaoId}|${poltrona}`;
+  if (vendidas.has(chave)) throw new Error(`409: poltrona ${poltrona} já vendida`);
+  vendidas.add(chave);
+}
+
+export function totalCents(itens) {
+  return itens.reduce((soma, item) =&gt; soma + item.precoCents, 0);
 }
 
 // "en-CA" formata como AAAA-MM-DD, já no fuso pedido.
 export function hojeNoFuso(fuso, agora = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: fuso }).format(agora);
 }</code></pre></div>
-        <div class="arquivo"><div class="arquivo__topo"><span>test/agenda.test.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar test/agenda.test.mjs">Copiar</button></div><pre data-arquivo="test/agenda.test.mjs"><code>import assert from "node:assert/strict";
+        <div class="arquivo"><div class="arquivo__topo"><span>test/sessoes.test.mjs</span><button type="button" class="botao botao--mini" aria-label="Copiar test/sessoes.test.mjs">Copiar</button></div><pre data-arquivo="test/sessoes.test.mjs"><code>import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hojeNoFuso, sobrepoe, totalCents } from "../src/agenda.mjs";
+import { hojeNoFuso, sobrepoe, totalCents, venderPoltrona } from "../src/sessoes.mjs";
 
 const h = (hhmm) =&gt; Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));
 
-test("AGE-01: 10:00-11:10 e 11:00-11:30 se sobrepõem", () =&gt; {
-  assert.equal(sobrepoe({ inicio: h("10:00"), fim: h("11:10") }, { inicio: h("11:00"), fim: h("11:30") }), true);
+test("SES-01: 19:00-21:10 e 21:00-22:30 na mesma sala se sobrepõem", () =&gt; {
+  assert.equal(sobrepoe({ inicio: h("19:00"), fim: h("21:10") }, { inicio: h("21:00"), fim: h("22:30") }), true);
 });
-test("AGE-01: horários que só encostam não se sobrepõem", () =&gt; {
-  assert.equal(sobrepoe({ inicio: h("10:00"), fim: h("11:00") }, { inicio: h("11:00"), fim: h("11:30") }), false);
+test("SES-01: sessões que só encostam não se sobrepõem", () =&gt; {
+  assert.equal(sobrepoe({ inicio: h("19:00"), fim: h("21:10") }, { inicio: h("21:10"), fim: h("23:00") }), false);
 });
-test("DIN-01: barba + corte = 8500 centavos", () =&gt; {
-  assert.equal(totalCents([{ precoCents: 3500 }, { precoCents: 5000 }]), 8500);
+test("POL-01: a poltrona F7 não é vendida duas vezes na mesma sessão", () =&gt; {
+  const vendidas = new Set();
+  venderPoltrona(vendidas, "sessao-42", "F7");
+  assert.throws(() =&gt; venderPoltrona(vendidas, "sessao-42", "F7"), /409/);
+});
+test("DIN-01: inteira + meia = 4800 centavos", () =&gt; {
+  assert.equal(totalCents([{ precoCents: 3200 }, { precoCents: 1600 }]), 4800);
 });
 test("DAT-01: 22h30 em São Paulo ainda é o mesmo dia", () =&gt; {
   assert.equal(hojeNoFuso("America/Sao_Paulo", new Date("2026-03-10T01:30:00Z")), "2026-03-09");
@@ -1126,26 +1169,27 @@ HARNESS VERDE: pode dizer que está pronto.</code></pre>
       <li>
         <h3>Memória e rede de segurança: ADR, skill e CI</h3>
         <p>O ADR registra o porquê de uma decisão cara. A skill ensina o agente a transformar um erro repetido em trava. O CI roda o mesmo <code>verify</code> para todo mundo, mesmo para quem não usa o hook.</p>
-        <div class="arquivo"><div class="arquivo__topo"><span>docs/adr/0001-sem-horario-duplicado.md</span><button type="button" class="botao botao--mini" aria-label="Copiar docs/adr/0001-sem-horario-duplicado.md">Copiar</button></div><pre data-arquivo="docs/adr/0001-sem-horario-duplicado.md"><code># ADR-0001 · Horário duplicado é impedido pelo banco
+        <div class="arquivo"><div class="arquivo__topo"><span>docs/adr/0001-sem-venda-duplicada.md</span><button type="button" class="botao botao--mini" aria-label="Copiar docs/adr/0001-sem-venda-duplicada.md">Copiar</button></div><pre data-arquivo="docs/adr/0001-sem-venda-duplicada.md"><code># ADR-0001 · Poltrona e sala sem venda duplicada, garantidas pelo banco
 
 Status: aceito
 
 ## Contexto
 
-Dois clientes podem pedir o mesmo horário no mesmo segundo. Checar no código ("existe conflito?" e depois "grava") deixa uma janela entre as duas operações.
+Duas pessoas podem clicar na mesma poltrona no mesmo segundo. Checar no código ("a poltrona está livre?" e depois "grava") deixa uma janela entre as duas operações, e as duas compras passam. O mesmo vale para duas sessões criadas na mesma sala.
 
 ## Decisão
 
-O banco recusa a sobreposição com uma restrição de exclusão por intervalo. O código só traduz a recusa num erro 409 com mensagem clara.
+O banco recusa a duplicata: uma restrição UNIQUE (sessao_id, poltrona) para as poltronas e uma restrição de exclusão por intervalo para as sessões da mesma sala. O código só traduz a recusa num erro 409 com mensagem clara.
 
 ## Alternativas consideradas
 
 - Checagem só no código: falha com requisições simultâneas.
-- Trava global da agenda: correta, mas faz todas as reservas esperarem em fila.
+- Trava global da sessão: correta, mas faz todas as compras esperarem em fila na estreia.
 
 ## Regras que nasceram desta decisão
 
-- AGE-01 (MUST): sem sobreposição. verify: test:test/agenda.test.mjs</code></pre></div>
+- SES-01 (MUST): sessões da mesma sala não se sobrepõem. verify: test:test/sessoes.test.mjs
+- POL-01 (MUST): cada poltrona é vendida uma única vez por sessão. verify: test:test/sessoes.test.mjs</code></pre></div>
         <div class="arquivo"><div class="arquivo__topo"><span>.claude/skills/nova-regra/SKILL.md</span><button type="button" class="botao botao--mini" aria-label="Copiar .claude/skills/nova-regra/SKILL.md">Copiar</button></div><pre data-arquivo=".claude/skills/nova-regra/SKILL.md"><code>---
 name: nova-regra
 description: Use quando um erro se repetir ou quando o time combinar uma convenção nova. Transforma o erro numa regra com verificação automática.
@@ -1174,15 +1218,21 @@ jobs:
     </ol>
 
     <h3>Exercícios: quebre o harness de propósito</h3>
-    <p>A melhor forma de confiar num harness é vê-lo falhar quando deve. Faça cada exercício dentro da pasta <code>mini-barber</code> e desfaça no final.</p>
+    <p>A melhor forma de confiar num harness é vê-lo falhar quando deve. Faça cada exercício dentro da pasta <code>mini-cine</code> e desfaça no final.</p>
     <ol class="passos-tutorial">
       <li>
-        <p><strong>Seja o agente descuidado.</strong> Crie <code>src/relatorio.mjs</code> com o conteúdo abaixo e rode <code>node harness/verify.mjs</code>.</p>
-        <pre><code>export const total = 85.5;
+        <p><strong>Seja o agente descuidado.</strong> Crie <code>src/relatorio.mjs</code> com o conteúdo abaixo (o total do dia em reais e o "hoje" em UTC) e rode <code>node harness/verify.mjs</code>.</p>
+        <pre><code>export const total = 48.5;
 export const hoje = () =&gt; new Date().toISOString().slice(0, 10);</code></pre>
-        <pre class="esperado"><code>✗ guards no código
+        <pre class="esperado"><code>✓ regras têm verify
+✓ testes (código e guards)
+✗ guards no código
+    2 guards, 2 arquivos, 2 achados novos
     ✗ no-float-money  src/relatorio.mjs:1  dinheiro com casas decimais; use centavos inteiros
-    ✗ utc-date-slice  src/relatorio.mjs:2  dia calculado em UTC; use o fuso da barbearia
+        export const total = 48.5;
+    ✗ utc-date-slice  src/relatorio.mjs:2  dia calculado em UTC; use o fuso do cinema
+        export const hoje = () =&gt; new Date().toISOString().slice(0, 10);
+
 HARNESS VERMELHO: ainda não está pronto.</code></pre>
       </li>
       <li>
@@ -1192,7 +1242,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
         <p><strong>Escreva uma regra preguiçosa.</strong> Acrescente ao <code>rules.md</code> uma regra sem a linha <code>verify</code>, como "Código bonito". Rode <code>node harness/rules-for.mjs --check</code>: <code>regra sem verify (recusada)</code>.</p>
       </li>
       <li>
-        <p><strong>Plante o bug da sobreposição.</strong> Em <code>src/agenda.mjs</code>, troque o corpo de <code>sobrepoe</code> por <code>return a.inicio === b.inicio;</code> e rode o <code>verify</code>. O teste <code>AGE-01: 10:00-11:10 e 11:00-11:30 se sobrepõem</code> falha e o harness fica vermelho.</p>
+        <p><strong>Plante o bug da sessão sobreposta.</strong> Em <code>src/sessoes.mjs</code>, troque o corpo de <code>sobrepoe</code> por <code>return a.inicio === b.inicio;</code> e rode o <code>verify</code>. O teste <code>SES-01: 19:00-21:10 e 21:00-22:30 na mesma sala se sobrepõem</code> falha e o harness fica vermelho. Desfaça e repita com a poltrona: apague a linha do <code>if</code> em <code>venderPoltrona</code>. Agora quem falha é <code>POL-01: a poltrona F7 não é vendida duas vezes na mesma sessão</code>.</p>
       </li>
       <li>
         <p><strong>Crie a sua trava.</strong> Escolha um erro que você já cometeu (por exemplo, <code>console.log</code> esquecido no código). Escreva a regra, o guard com <code>exemplos.errado</code> e <code>exemplos.certo</code>, e confirme que o <code>verify</code> pega o erro e volta ao verde depois da correção. Você acabou de transformar um erro em trava.</p>
@@ -1275,8 +1325,10 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
       <dt>STRIDE</dt><dd>Método de modelagem de ameaças: falsificação, adulteração, repúdio, vazamento de informação, negação de serviço e elevação de privilégio.</dd>
       <dt>Baseline</dt><dd>Lista dos problemas antigos já conhecidos. Só pode encolher.</dd>
       <dt>Token</dt><dd>Pedaço de texto que o modelo lê (em média, um pouco menos que uma palavra). O contexto tem limite de tokens, por isso a entrada curta importa.</dd>
-      <dt>Tenant</dt><dd>Cada cliente de um sistema compartilhado; no Go Barber, cada barbearia. Isolamento por tenant garante que uma não veja os dados da outra.</dd>
-      <dt>Double-booking</dt><dd>Dois atendimentos no mesmo horário para o mesmo profissional.</dd>
+      <dt>Tenant</dt><dd>Cada cliente de um sistema compartilhado: no exemplo do Cine Pipoca, cada rede de cinema; num MMO, cada shard ou guilda. Isolamento por tenant garante que um não veja os dados do outro.</dd>
+      <dt>Double-booking</dt><dd>Vender o mesmo recurso duas vezes: a mesma poltrona na mesma sessão, ou duas sessões na mesma sala ao mesmo tempo.</dd>
+      <dt>Dupe glitch</dt><dd>Bug clássico de jogos online: duas operações simultâneas sobre o mesmo item passam pela checagem e o item é duplicado. É o double-booking do mundo dos games.</dd>
+      <dt>Idempotência</dt><dd>Propriedade de uma operação que, repetida, tem o mesmo efeito de uma vez só. Uma chave de idempotência impede que o clique duplo cobre ou troque duas vezes.</dd>
       <dt>UTC</dt><dd>Horário de referência mundial. São Paulo está 3 horas atrás dele; datas "de hoje" precisam ser calculadas no fuso local.</dd>
       <dt>Monorepo</dt><dd>Um único repositório com vários serviços e o front-end, cada um na sua pasta.</dd>
       <dt>BFF</dt><dd>Backend for Frontend: camada de servidor feita sob medida para uma interface, que guarda a sessão e conversa com os serviços.</dd>
@@ -1289,7 +1341,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
 
 <footer class="faixa rodape">
   <p><strong>Créditos.</strong> Vídeo <cite>Harness engineering: série completa</cite>, de <strong>Diego Santos</strong>: os casos Mandato e SecureCore, o projeto Go Barber, a skill <code>harness-bootstrap</code> e todos os números citados vêm do trabalho dele. Modelo de camadas: Birgitta Böckeler, martinfowler.com.</p>
-  <p>As simulações das partes 6 e 7 reproduzem o comportamento descrito no vídeo. O mini-harness da parte 9 é um exemplo didático próprio deste guia, testado com Node.js 24.</p>
+  <p>As simulações das partes 6 e 7 reproduzem o comportamento descrito no vídeo, com exemplos próprios deste guia: o Cine Pipoca, o Cine Estrela e o servidor de MMO são fictícios. O produto da parte 8 é ilustrativo. O mini-harness da parte 9 (Mini Cine) é um exemplo didático próprio deste guia, testado com Node.js 24.</p>
   <p>Esse é o ponto: o harness vem antes do código, e cada erro que se repete vira uma nova trava.</p>
 </footer>
 
@@ -1386,10 +1438,10 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   /* ---------- Loop do agente ---------- */
   const NOS = ["montar contexto", "raciocinar", "chamar tool", "ler resultado", "repetir?"];
   const ROTEIRO = [
-    ["Lê AGENTS.md (416 tokens) e pede: harness rules-for services/booking", "Hipótese: a checagem de sobreposição ignora o fim do atendimento", "tool: rodar pnpm test appointment.test.ts", "1 falha: reservas 10:00-11:10 e 11:00-11:30 aceitas juntas", "continua"],
-    ["Acrescenta DOM-02 e ADR-0005 ao contexto", "A regra diz: garantir pelo banco, não só pelo código", "tool: editar migração com restrição de exclusão por intervalo", "hook: caminho permitido; edição aplicada", "continua"],
-    ["Relê o teste e a migração", "Falta tratar o conflito como erro 409 com mensagem clara", "tool: editar o handler da reserva", "edição aplicada", "continua"],
-    ["Contexto: saída anterior dos testes", "Rodar o conjunto completo", "tool: harness verify", "guard, tests, protected: tudo verde", "fim: tarefa pronta"],
+    ["Lê AGENTS.md e pede: rules-for src/sessoes.mjs", "Hipótese: a checagem de sobreposição ignora o fim da sessão", "tool: rodar node --test test/sessoes.test.mjs", "1 falha: sessões 19:00-21:10 e 21:00-22:30 aceitas juntas na Sala 1", "continua"],
+    ["Acrescenta a regra SES-01 e o ADR-0001 ao contexto", "A regra diz: garantir pelo banco, não só pelo código", "tool: editar migração com restrição de exclusão por intervalo", "hook: caminho permitido; edição aplicada", "continua"],
+    ["Relê o teste e a migração", "Falta tratar o conflito como erro 409 com mensagem clara", "tool: editar o handler que cria sessões", "edição aplicada", "continua"],
+    ["Contexto: saída anterior dos testes", "Rodar o conjunto completo", "tool: node harness/verify.mjs", "regras, testes e guards: tudo verde", "fim: tarefa pronta"],
   ];
 
   function iniciarLoop() {
@@ -1509,30 +1561,39 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
     { nome: "Entrevista", portao: "brief confirmado", texto: [
       "Tudo começa com uma única pergunta: do que se trata o projeto? Resposta: agendamento online para barbearias, com várias unidades, clientes que reservam pelo celular sem login e nenhum horário duplicado.",
       "Antes de falar de tecnologia, a skill faz um sparring de negócio: e se dois clientes pedirem o mesmo horário ao mesmo tempo? Até quando o cliente pode cancelar? E se o preço mudar depois da reserva?",
-      "Cada resposta vira uma regra de negócio, salva no brief do projeto. Com isso, a skill monta um plano e calibra o rigor para produto comercial. Nada é gerado sem confirmação." ] },
+      "Cada resposta vira uma regra de negócio, salva no brief do projeto. Com isso, a skill monta um plano e calibra o rigor para produto comercial. Nada é gerado sem confirmação." ],
+      cinema: "e se duas pessoas escolherem a mesma poltrona no mesmo segundo? Por quanto tempo uma poltrona fica reservada sem pagamento? Quem tem direito a meia-entrada?" },
     { nome: "Decisões", portao: "8 ADRs aceitos", texto: [
       "Cada decisão cara de reverter vira um registro (ADR), 8 no total: 0001 monorepo isolado, 0002 padrão em camadas, 0003 isolamento por tenant, 0004 autenticação e BFF, 0005 anti double-booking, 0006 tempo e dinheiro, 0007 eventos com outbox, 0008 direção visual.",
-      "Cada ADR traz contexto, decisão, alternativas e as regras que nasceram dela. Exemplos de perguntas respondidas: por que um monorepo? Por que cada barbearia fica isolada no banco? Por que o horário duplicado é impedido pelo próprio banco e não pelo código?" ] },
+      "Cada ADR traz contexto, decisão, alternativas e as regras que nasceram dela. Exemplos de perguntas respondidas: por que um monorepo? Por que cada barbearia fica isolada no banco? Por que o horário duplicado é impedido pelo próprio banco e não pelo código?" ],
+      cinema: "ADRs como \"a poltrona vendida duas vezes é impedida pelo banco\", \"dinheiro em centavos\" e \"cada rede de cinema isolada no banco\"." },
     { nome: "Decomposição", portao: "fronteiras definidas", texto: [
       "O produto é dividido em 4 serviços, cada um dono dos seus dados: organização, catálogo, agendamento e métricas.",
-      "Ser dono dos dados significa que um serviço não importa o código interno de outro. Essa fronteira depois vira o guard service-isolation." ] },
+      "Ser dono dos dados significa que um serviço não importa o código interno de outro. Essa fronteira depois vira o guard service-isolation." ],
+      cinema: "serviços de programação (filmes, salas e sessões), venda de ingressos, bomboniere e relatórios." },
     { nome: "Esqueleto", portao: "entrada ≤ orçamento", texto: [
       "Nasce o esqueleto do repositório e o arquivo de entrada, que todo agente lê primeiro. Ele tem só 416 tokens.",
-      "Conteúdo: quem é o projeto, o ciclo de trabalho obrigatório e as regras que valem em qualquer lugar. O detalhe fica fora, para ser carregado só quando necessário." ] },
+      "Conteúdo: quem é o projeto, o ciclo de trabalho obrigatório e as regras que valem em qualquer lugar. O detalhe fica fora, para ser carregado só quando necessário." ],
+      cinema: "um AGENTS.md curto: o que é o Cine Pipoca, o ciclo obrigatório, dinheiro em centavos e \"hoje\" no fuso do cinema." },
     { nome: "Regras", portao: "toda regra tem verify", texto: [
       "Surgem 65 regras. Cada uma diz onde vale (scope), de onde veio (origin) e, principalmente, como é verificada (verify). Regra sem verificação é recusada.",
-      "Antes de editar um arquivo, o agente pede só as regras daquele caminho (rules-for). No pior arquivo, 573 tokens, em vez das 3.291 de todas as regras juntas." ] },
+      "Antes de editar um arquivo, o agente pede só as regras daquele caminho (rules-for). No pior arquivo, 573 tokens, em vez das 3.291 de todas as regras juntas." ],
+      cinema: "SES-01 (sessões da mesma sala não se sobrepõem) e POL-01 (cada poltrona é vendida uma vez por sessão), cada uma com o teste que a verifica." },
     { nome: "Guards", portao: "40 casos de teste verdes", texto: [
       "Chegam os guards: 20 scanners que leem o código e acusam erros concretos. Um serviço importando código de outro. A barbearia vindo do corpo da requisição. Dinheiro guardado com casas decimais quebradas. O dia de hoje calculado no fuso errado.",
-      "Cada guard é testado contra um exemplo errado, que precisa pegar, e um certo, que não pode acusar: 20 guards, 40 casos de teste verdes." ] },
+      "Cada guard é testado contra um exemplo errado, que precisa pegar, e um certo, que não pode acusar: 20 guards, 40 casos de teste verdes." ],
+      cinema: "no-float-money pega preco = 32.5, utc-date-slice pega o \"hoje\" em UTC e tenant-from-input pega o cinema vindo do corpo da requisição." },
     { nome: "Skills", portao: "skills validadas", texto: [
-      "A skill gera outras skills, específicas do projeto: como construir o back-end, como desenhar telas sem cara de interface genérica e como revisar isolamento, privacidade e novos serviços." ] },
+      "A skill gera outras skills, específicas do projeto: como construir o back-end, como desenhar telas sem cara de interface genérica e como revisar isolamento, privacidade e novos serviços." ],
+      cinema: "uma skill para desenhar o mapa de poltronas e outra para revisar uma regra de preço nova, como a promoção de terça-feira." },
     { nome: "Proteções", portao: "hook bloqueando", texto: [
       "O agente não edita o que o governa: segredos (.env), pipeline (.github/workflows), hooks (harness/hooks), os próprios guards (harness/guards) e as decisões aceitas (docs/adr).",
-      "Um hook intercepta cada edição e bloqueia o caminho proibido antes que ele seja tocado. Commit ou push, só quando alguém pede." ] },
+      "Um hook intercepta cada edição e bloqueia o caminho proibido antes que ele seja tocado. Commit ou push, só quando alguém pede." ],
+      cinema: "o agente não consegue afrouxar o teste da poltrona duplicada nem editar o ADR que a proíbe." },
     { nome: "Primeiro fluxo", portao: "harness verde", texto: [
       "O primeiro fluxo real: a reserva pública. Estados do agendamento, horário no fuso da unidade, link de cancelamento seguro (só o hash, com validade) e conflito de agenda virando uma mensagem clara (409). Resultado: 23 testes passando.",
-      "Na prática, durante a própria construção o harness pegou três erros: uma regra só com \"review\" (virou o guard fetch-timeout), um falso positivo no guard deps-pinning (o guard foi corrigido) e 909 tokens de regras para um único arquivo (escopos calibrados: 573)." ] },
+      "Na prática, durante a própria construção o harness pegou três erros: uma regra só com \"review\" (virou o guard fetch-timeout), um falso positivo no guard deps-pinning (o guard foi corrigido) e 909 tokens de regras para um único arquivo (escopos calibrados: 573)." ],
+      cinema: "a compra de um ingresso: escolher sessão, poltrona e tipo (inteira ou meia), reservar por alguns minutos e pagar. Poltrona já vendida vira um 409 com mensagem clara." },
   ];
 
   function iniciarFases() {
@@ -1557,7 +1618,9 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
         b.tabIndex = k === atual ? 0 : -1;
       });
       const f = FASES[atual];
-      detalhe.replaceChildren(criar("h3", `Fase ${atual + 1} de 9 · ${f.nome}`), ...f.texto.map((t) => criar("p", t)), criar("p", `Portão de saída: ${f.portao}.`, "etiqueta"));
+      const cinema = criar("p", "", "nota");
+      cinema.append(criar("strong", "No cinema: "), document.createTextNode(f.cinema));
+      detalhe.replaceChildren(criar("h3", `Fase ${atual + 1} de 9 · ${f.nome}`), ...f.texto.map((t) => criar("p", t)), cinema, criar("p", `Portão de saída: ${f.portao}.`, "etiqueta"));
     }
     $("#fase-ant").addEventListener("click", () => ir(atual - 1));
     $("#fase-prox").addEventListener("click", () => ir(atual + 1));
@@ -1571,16 +1634,16 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   /* ---------- Laboratório: guards ---------- */
   const CODIGO = [
     { ruim: "// código escrito por um agente descuidado", bom: "// mesmo trecho, corrigido", guard: "" },
-    { ruim: "import { overlaps } from \"../../booking/domain/appointment\";", bom: "import { bookingClient } from \"../clients/booking-client\";", guard: "service-isolation" },
-    { ruim: "return repo.create(body.tenantId, body);", bom: "return repo.create(session.tenantId, body);", guard: "tenant-from-input" },
-    { ruim: "interface DayRevenue { revenue: number }", bom: "interface DayRevenue { revenueCents: number }", guard: "no-float-money" },
-    { ruim: "const today = () => new Date().toISOString().slice(0, 10);", bom: "const today = (tz) => formatInTimeZone(new Date(), tz, \"yyyy-MM-dd\");", guard: "utc-date-slice" },
+    { ruim: "import { ingressos } from \"../../vendas/db/ingressos\";", bom: "import { vendasClient } from \"../clients/vendas-client\";", guard: "service-isolation" },
+    { ruim: "return repo.vendasDoDia(body.tenantId, dia);", bom: "return repo.vendasDoDia(session.tenantId, dia);", guard: "tenant-from-input" },
+    { ruim: "const taxa = 3.5; // taxa de conveniência, em reais", bom: "const taxaCents = 350; // taxa de conveniência, em centavos", guard: "no-float-money" },
+    { ruim: "const hoje = () => new Date().toISOString().slice(0, 10);", bom: "const hoje = (tz) => formatInTimeZone(new Date(), tz, \"yyyy-MM-dd\");", guard: "utc-date-slice" },
   ];
   const EXPLICA = {
     "service-isolation": "um serviço importando o código interno de outro",
-    "tenant-from-input": "a barbearia vindo do corpo da requisição (qualquer um poderia trocar)",
+    "tenant-from-input": "o cinema vindo do corpo da requisição (qualquer um poderia trocar e ler as vendas do rival)",
     "no-float-money": "dinheiro em ponto flutuante (0,1 + 0,2 ≠ 0,3)",
-    "utc-date-slice": "o dia de hoje calculado em UTC, e não no fuso da barbearia",
+    "utc-date-slice": "o dia de hoje calculado em UTC, e não no fuso do cinema",
   };
 
   function iniciarGuards() {
@@ -1604,7 +1667,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
         itens[i].lastChild.textContent = corrigido ? `✓ ${c.guard}` : `✗ ${c.guard}`;
         if (!corrigido) achados.push(`✗ ${c.guard}: ${EXPLICA[c.guard]}`);
       });
-      saida.replaceChildren(...(achados.length ? achados : ["✓ 20 guards, 0 achados. Pode seguir."]).map((t) => criar("div", t)));
+      saida.replaceChildren(...(achados.length ? achados : ["✓ 4 guards, 0 achados. Pode seguir."]).map((t) => criar("div", t)));
     };
     $("#rodar-guards").addEventListener("click", rodar);
     $("#corrigir-codigo").addEventListener("click", (e) => {
@@ -1618,12 +1681,12 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
 
   /* ---------- Laboratório: hook ---------- */
   const CAMINHOS = [
-    { p: "services/booking/src/reserve.ts", d: "código do produto", ok: true },
+    { p: "services/vendas/src/vender-poltrona.ts", d: "código do produto", ok: true },
     { p: ".env", d: "segredos", ok: false },
     { p: ".github/workflows/ci.yml", d: "pipeline", ok: false },
     { p: "harness/hooks/protect.mjs", d: "hooks", ok: false },
-    { p: "harness/guards/service-isolation.mjs", d: "os próprios guards", ok: false },
-    { p: "docs/adr/0005-anti-double-booking.md", d: "decisões aceitas", ok: false },
+    { p: "harness/guards/no-float-money.mjs", d: "os próprios guards", ok: false },
+    { p: "docs/adr/0001-sem-venda-duplicada.md", d: "decisões aceitas", ok: false },
   ];
 
   function iniciarHook() {
@@ -1656,16 +1719,17 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
 
   /* ---------- Produto ---------- */
   const ESTADOS = {
-    confirmed: "confirmed: reserva feita pelo link público, com nome e WhatsApp. Horário no fuso da unidade. O cliente recebe um link de cancelamento seguro: só o hash fica guardado, e ele expira.",
-    completed: "completed: o atendimento aconteceu. Estado final, não muda mais. Entra no faturamento realizado e na frequência do cliente.",
-    cancelled: "cancelled: cancelado dentro da janela permitida, pelo link seguro ou pela barbearia. Estado final. O horário volta a ficar livre.",
-    no_show: "no_show: o cliente não apareceu. Estado final. Ajuda a barbearia a saber quem é fiel e quem sumiu.",
+    reservada: "reservada: a poltrona foi escolhida e fica presa por alguns minutos, só para esta compra. No banco, a duplicata já é recusada aqui: ninguém mais consegue reservar a mesma poltrona na mesma sessão.",
+    paga: "paga: o pagamento foi confirmado e o ingresso vira um QR Code. Estado final neste exemplo. Entra no faturamento do dia, contado no fuso do cinema.",
+    cancelada: "cancelada: o cliente desistiu dentro do prazo permitido. Estado final. A poltrona volta a ficar livre no mapa.",
+    expirada: "expirada: o tempo da reserva acabou sem pagamento. Estado final. A poltrona é liberada sozinha, sem ninguém precisar intervir.",
   };
-  const SERVICOS = [
-    { nome: "Barba", min: 30, cent: 3500 },
-    { nome: "Corte de cabelo", min: 40, cent: 5000 },
-    { nome: "Pigmentação", min: 30, cent: 4000 },
+  const ITENS = [
+    { nome: "Inteira", cent: 3200, ingresso: true },
+    { nome: "Meia-entrada", cent: 1600, ingresso: true },
+    { nome: "Combo pipoca + refrigerante", cent: 2900, ingresso: false },
   ];
+  const TAXA_CENT = 350; // taxa de conveniência por ingresso
 
   function iniciarProduto() {
     const saida = $("#saida-estado");
@@ -1681,24 +1745,22 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
     });
     const escolhidos = new Set();
     const somar = () => {
-      const lista = SERVICOS.filter((s) => escolhidos.has(s.nome));
+      const lista = ITENS.filter((s) => escolhidos.has(s.nome));
       if (!lista.length) {
         $("#soma").textContent = "Nada escolhido.";
         return;
       }
-      const min = lista.reduce((a, s) => a + s.min, 0);
-      const cent = lista.reduce((a, s) => a + s.cent, 0);
-      const h = Math.floor(min / 60);
-      const tempo = h ? `${h}h${String(min % 60).padStart(2, "0")}` : `${min} min`;
-      const reais = (cent / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-      $("#soma").textContent = `${tempo} · ${reais} (guardado como ${cent} centavos)`;
+      const ingressos = lista.filter((s) => s.ingresso).length;
+      const taxa = ingressos * TAXA_CENT;
+      const cent = lista.reduce((a, s) => a + s.cent, 0) + taxa;
+      const qtd = ingressos === 1 ? "1 ingresso" : `${ingressos} ingressos`;
+      $("#soma").textContent = `${qtd} · taxa ${brl(taxa)} · total ${brl(cent)} (guardado como ${cent} centavos)`;
     };
-    SERVICOS.forEach((s) => {
-      const preco = (s.cent / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    ITENS.forEach((s) => {
       const b = criar("button", s.nome, "botao caminho");
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
-      b.append(criar("small", `${s.min} min · ${preco}`));
+      b.append(criar("small", s.ingresso ? `${brl(s.cent)} + taxa de ${brl(TAXA_CENT)}` : brl(s.cent)));
       b.addEventListener("click", () => {
         const on = !escolhidos.has(s.nome);
         if (on) escolhidos.add(s.nome); else escolhidos.delete(s.nome);
@@ -1735,7 +1797,8 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
     { p: "Instruções, skills e regras são exemplos de...", o: ["feedforward: guiam antes da ação", "feedback: corrigem depois da ação", "baseline"], c: 0, e: "Testes, guards e revisão são o feedback; os dois lados juntos evitam erros repetidos." },
     { p: "O que pode acontecer com a baseline.json ao longo do tempo?", o: ["Só crescer", "Só encolher", "Qualquer coisa"], c: 1, e: "Nada novo entra; o que foi corrigido precisa sair." },
     { p: "Se o hook já bloqueia edições perigosas, por que rodar o verify também no CI?", o: ["Não precisa", "O hook só roda na máquina de quem usa o agente; o CI vale para todo mundo", "Porque o CI é mais rápido"], c: 1, e: "O CI é a rede final, independente de ferramenta e de pessoa." },
-    { p: "A checagem b.inicio >= a.inicio && b.inicio < a.fim detecta toda sobreposição?", o: ["Sim", "Não: perde o caso em que B começa antes de A e termina dentro dele", "Só detecta horários iguais"], c: 1, e: "A forma correta é a.inicio < b.fim && b.inicio < a.fim, e o banco deve garantir com uma restrição." },
+    { p: "A checagem b.inicio >= a.inicio && b.inicio < a.fim detecta toda sobreposição de sessões na mesma sala?", o: ["Sim", "Não: perde o caso em que B começa antes de A e termina dentro dele", "Só detecta horários iguais"], c: 1, e: "A forma correta é a.inicio < b.fim && b.inicio < a.fim, e o banco deve garantir com uma restrição." },
+    { p: "Num MMO, duas trocas da mesma espada lendária chegam no mesmo tick e o item é duplicado. Qual correção é a mesma da poltrona F7 vendida duas vezes?", o: ["Pedir ao jogador que não clique duas vezes", "Fazer o banco garantir um único dono por item, numa transação", "Deixar o servidor mais rápido"], c: 1, e: "Checar no código não basta com pedidos simultâneos: quem recusa a duplicata é o banco, e a chave de idempotência evita o clique repetido." },
   ];
 
   function iniciarQuiz() {
@@ -1825,17 +1888,17 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   }
 
   /* ---------- Bugs: sobreposição ---------- */
-  const hhmm = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
-  const INICIO_DIA = 540;
-  const FIM_DIA = 780;
+  const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+  const INICIO_DIA = 1020; // 17:00
+  const FIM_DIA = 1380; // 23:00
   const pos = (min) => `${((min - INICIO_DIA) / (FIM_DIA - INICIO_DIA)) * 100}%`;
 
   function veredito(el, conflito) {
-    el.replaceChildren(criar("span", conflito ? "conflito: recusa a reserva" : "livre: aceita a reserva", conflito ? "res-ruim" : "res-ok"));
+    el.replaceChildren(criar("span", conflito ? "conflito: recusa a sessão B" : "livre: aceita a sessão B", conflito ? "res-ruim" : "res-ok"));
   }
 
   function iniciarSobreposicao() {
-    const a = { inicio: 600, fim: 670 };
+    const a = { inicio: 1140, fim: 1270 }; // Sessão A: 19:00–21:10, Sala 1
     const barraA = $("#barra-a");
     const barraB = $("#barra-b");
     barraA.style.left = pos(a.inicio);
@@ -1860,19 +1923,19 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   }
 
   /* ---------- Bugs: tenant ---------- */
-  const CLIENTES = {
-    navalhinha: ["Ana (Navalhinha)", "Bruno (Navalhinha)"],
-    "barba-negra": ["Carla (Barba Negra)", "Davi (Barba Negra)"],
+  const VENDAS = {
+    "cine-pipoca": ["Ana, 2 inteiras (Cine Pipoca)", "Bruno, 1 meia (Cine Pipoca)"],
+    "cine-estrela": ["Carla, 3 inteiras (Cine Estrela)", "Davi, 2 meias (Cine Estrela)"],
   };
 
   function iniciarTenant() {
     const botoes = [...document.querySelectorAll("[data-tenant]")];
-    const sessao = "navalhinha";
+    const sessao = "cine-pipoca";
     const mostrar = (corpo) => {
       botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tenant === corpo)));
       const vazou = corpo !== sessao;
-      $("#tenant-errado").replaceChildren(document.createTextNode(`${CLIENTES[corpo].join(", ")} `), criar("span", vazou ? "vazou dados de outra barbearia!" : "ok, por enquanto", vazou ? "res-ruim" : "res-ok"));
-      $("#tenant-certo").replaceChildren(document.createTextNode(`${CLIENTES[sessao].join(", ")} `), criar("span", "o corpo foi ignorado", "res-ok"));
+      $("#tenant-errado").replaceChildren(document.createTextNode(`${VENDAS[corpo].join("; ")} `), criar("span", vazou ? "vazaram as vendas do cinema rival!" : "ok, por enquanto", vazou ? "res-ruim" : "res-ok"));
+      $("#tenant-certo").replaceChildren(document.createTextNode(`${VENDAS[sessao].join("; ")} `), criar("span", "o corpo foi ignorado", "res-ok"));
     };
     botoes.forEach((b) => b.addEventListener("click", () => mostrar(b.dataset.tenant)));
     mostrar(sessao);
@@ -1889,7 +1952,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
   }
 
   function montarScript() {
-    const linhas = ["#!/usr/bin/env bash", "# Cria o mini-harness do guia de harness engineering e roda a verificação.", "set -euo pipefail", "mkdir -p mini-barber && cd mini-barber"];
+    const linhas = ["#!/usr/bin/env bash", "# Cria o mini-harness do guia de harness engineering e roda a verificação.", "set -euo pipefail", "mkdir -p mini-cine && cd mini-cine"];
     document.querySelectorAll("pre[data-arquivo]").forEach((pre) => {
       const caminho = pre.dataset.arquivo;
       const pasta = caminho.includes("/") ? caminho.slice(0, caminho.lastIndexOf("/")) : "";
@@ -1914,12 +1977,12 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
       const url = URL.createObjectURL(new Blob([montarScript()], { type: "text/x-shellscript" }));
       const a = criar("a");
       a.href = url;
-      a.download = "criar-mini-barber.sh";
+      a.download = "criar-mini-cine.sh";
       document.body.append(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      saida.textContent = "Arquivo baixado. No terminal, na pasta de downloads: bash criar-mini-barber.sh";
+      saida.textContent = "Arquivo baixado. No terminal, na pasta de downloads: bash criar-mini-cine.sh";
     });
   }
 

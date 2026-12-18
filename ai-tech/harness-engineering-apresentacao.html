@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness engineering: apresentação animada em 3D</title>
+<meta name="description" content="Apresentação animada em 3D sobre harness engineering: as três camadas, o loop do agente, guias e sensores, cada erro como trava permanente, os casos Mandato e SecureCore e as nove fases do Go Barber. Baseada na série em vídeo de Diego Santos.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+/* VOZ      uma ideia por tela, letra grande, fundo branco
+   IDEIA    cada conceito do harness vira uma maquete viva; a câmera voa de uma para outra
+   CENA     WebGL com luz de estúdio e sombras suaves à direita, texto à esquerda sob um véu branco
+   COR      tinta escura, laranja do guia como destaque, azul para o modelo, verde para "passou", vermelho para "erro"
+   TIPO     Space Grotesk nos títulos e números, Inter no apoio, JetBrains Mono nos rótulos
+   LEIAUTE  palco lógico de 1920 por 1080, escalado para caber na janela */
+
+:root {
+  --bg: #fff;
+  --ink: #14171f;
+  --mute: #545b69;
+  --rule: #d5d9e1;
+  --laranja: #c2410c;
+  --azul: #1f4fbf;
+  --verde: #17784a;
+  --vermelho: #c0281f;
+  --sans: "Inter", system-ui, sans-serif;
+  --disp: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 40px/1.3 var(--sans);
+}
+
+body.ocioso {
+  cursor: none;
+}
+
+a {
+  color: var(--azul);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- cena 3D e palco ---------- */
+
+.cena3d {
+  position: fixed;
+  display: block;
+  transition: opacity 0.9s ease;
+}
+
+.cena3d.apagada {
+  opacity: 0;
+}
+
+.veu {
+  position: fixed;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.94) 33%, rgb(255 255 255 / 0.55) 46%, rgb(255 255 255 / 0) 58%);
+}
+
+.palco {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 100px 120px 90px;
+  visibility: hidden;
+}
+
+.slide.ativo {
+  visibility: visible;
+}
+
+.slide > * {
+  position: relative;
+}
+
+/* ---------- entrada escalonada ---------- */
+
+.r {
+  opacity: 0;
+}
+
+.ativo .r {
+  animation: surgir 1.1s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 140ms + 200ms);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(36px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.linha {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.linha > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+.ativo .linha > span {
+  animation: subir 1.2s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 160ms + 150ms);
+}
+
+@keyframes subir {
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- tipografia ---------- */
+
+.rot {
+  margin: 0 0 24px;
+  color: var(--laranja);
+  font: 700 26px/1.2 var(--mono);
+  letter-spacing: 0.14em;
+}
+
+.manchete {
+  max-width: 940px;
+  margin: 0;
+  font: 700 100px/1.02 var(--disp);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.manchete--capa {
+  max-width: 1000px;
+  font-size: 108px;
+}
+
+.titulo {
+  max-width: 940px;
+  margin: 0;
+  font: 700 80px/1.05 var(--disp);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.texto {
+  max-width: 860px;
+  margin: 40px 0 0;
+  font-size: 40px;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.destaque {
+  color: var(--laranja);
+}
+
+.azul {
+  color: var(--azul);
+}
+
+.verde {
+  color: var(--verde);
+}
+
+.vermelho {
+  color: var(--vermelho);
+}
+
+.filete {
+  width: 820px;
+  height: 0;
+  margin: 48px 0;
+  border: 0;
+  border-top: 2px solid var(--rule);
+}
+
+.selo {
+  margin: 48px 0 0;
+  color: var(--ink);
+  font: 700 34px/1.3 var(--mono);
+}
+
+.credito {
+  position: absolute;
+  bottom: 90px;
+  left: 120px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 30px;
+}
+
+.fonte {
+  position: absolute;
+  bottom: 90px;
+  left: 120px;
+  max-width: 1000px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+/* ---------- listas ---------- */
+
+.lista {
+  max-width: 880px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  position: relative;
+  margin: 0 0 34px;
+  padding-left: 48px;
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+.lista li::before {
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--laranja);
+  border-radius: 50%;
+  content: "";
+}
+
+.lista b {
+  font-weight: 700;
+}
+
+.passos {
+  max-width: 900px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.passos li {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  margin: 0 0 26px;
+  font-size: 44px;
+  counter-increment: passo;
+}
+
+.passos li::before {
+  min-width: 64px;
+  color: var(--laranja);
+  font: 700 44px var(--mono);
+  content: counter(passo, decimal-leading-zero);
+}
+
+/* ---------- linha do tempo ---------- */
+
+.tempo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 920px;
+  margin: 72px 0 0;
+  padding: 0;
+  border-top: 3px solid var(--laranja);
+  list-style: none;
+}
+
+.tempo li {
+  position: relative;
+  padding-top: 40px;
+}
+
+.tempo li::before {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  background: var(--bg);
+  border: 4px solid var(--laranja);
+  border-radius: 50%;
+  content: "";
+}
+
+.tempo li:last-child::before {
+  background: var(--laranja);
+}
+
+.tempo b {
+  display: block;
+  font: 700 40px/1.1 var(--disp);
+}
+
+.tempo span {
+  display: block;
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+/* ---------- números ---------- */
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  max-width: 1000px;
+  margin: 64px 0 0;
+}
+
+.numeros dt {
+  color: var(--laranja);
+  font: 700 110px/1 var(--disp);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeros dd {
+  margin: 16px 0 0;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+/* ---------- fases ---------- */
+
+.fases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 36px;
+  max-width: 1000px;
+  margin: 60px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fase;
+}
+
+.fases li {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--rule);
+  font: 700 38px/1.15 var(--disp);
+  counter-increment: fase;
+}
+
+.fases li::before {
+  color: var(--laranja);
+  font: 700 30px var(--mono);
+  content: counter(fase);
+}
+
+/* ---------- interface do apresentador ---------- */
+
+.progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  height: 5px;
+  background: var(--laranja);
+  transition: width 0.6s var(--ease-out);
+}
+
+.numero {
+  position: fixed;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.controles {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  transition: opacity 0.4s ease;
+}
+
+.ocioso .controles {
+  opacity: 0;
+}
+
+.controles button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--ink);
+  font: 700 18px var(--sans);
+  cursor: pointer;
+}
+
+.controles button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.controles button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.controles button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.notas {
+  position: fixed;
+  right: 14px;
+  bottom: 70px;
+  left: 14px;
+  z-index: 7;
+  display: none;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: rgb(20 23 31 / 0.94);
+  color: #fff;
+  font: 400 20px/1.5 var(--sans);
+}
+
+.notas.aberta {
+  display: block;
+}
+
+.notas p {
+  margin: 0;
+}
+
+.notas .notas__meta {
+  margin-bottom: 8px;
+  color: #c9ced8;
+  font: 500 16px var(--mono);
+}
+
+.ajuda {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 8;
+  display: none;
+  min-width: 320px;
+  padding: 24px 28px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(20 23 31 / 0.18);
+  font: 400 18px/1.6 var(--sans);
+  transform: translate(-50%, -50%);
+}
+
+.ajuda.aberta {
+  display: block;
+}
+
+.ajuda h2 {
+  margin: 0 0 10px;
+  font: 700 22px var(--disp);
+}
+
+.ajuda dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+  margin: 0;
+}
+
+.ajuda dt {
+  font: 700 16px var(--mono);
+}
+
+.ajuda dd {
+  margin: 0;
+}
+
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: none;
+  background: #000;
+}
+
+.cortina.fechada {
+  display: block;
+}
+
+.carregando {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--mute);
+  font: 500 18px var(--mono);
+  letter-spacing: 0.1em;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.carregando.pronto {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r,
+  .linha > span {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ativo .r,
+  .ativo .linha > span {
+    animation: none;
+  }
+
+  .cena3d,
+  .progresso {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+<canvas class="cena3d" id="cena3d" aria-hidden="true"></canvas>
+<div class="veu" id="veu"></div>
+<div class="progresso" id="progresso"></div>
+
+<main class="palco" id="palco">
+
+  <!-- 1. CAPA -->
+  <section class="slide" data-cena="capa" aria-labelledby="t1">
+    <p class="rot r" style="--i:0">HARNESS ENGINEERING · APRESENTAÇÃO</p>
+    <h1 class="manchete manchete--capa" id="t1">
+      <span class="linha" style="--i:1"><span>O modelo propõe.</span></span>
+      <span class="linha" style="--i:2"><span>O ambiente</span></span>
+      <span class="linha" style="--i:3"><span><span class="destaque">verifica e decide.</span></span></span>
+    </h1>
+    <hr class="filete r" style="--i:5">
+    <p class="texto r" style="--i:6">Por que o mesmo modelo de IA entrega resultados tão diferentes, e o que construir em volta dele.</p>
+    <p class="credito r" style="--i:8">Baseado na série em vídeo de <strong>Diego Santos</strong></p>
+    <div class="oculto notas-texto">Abra com a frase do título e deixe a cena girar: o núcleo azul é o modelo; o anel branco é o harness da ferramenta; o anel laranja é o seu harness. Tudo o que vamos ver acontece nesses anéis.</div>
+  </section>
+
+  <!-- 2. A PERGUNTA -->
+  <section class="slide" data-cena="ferramentas" aria-labelledby="t2">
+    <p class="rot r" style="--i:0">A PERGUNTA</p>
+    <h2 class="manchete" id="t2">
+      <span class="linha" style="--i:1"><span>Mesmo modelo,</span></span>
+      <span class="linha" style="--i:2"><span>resultados</span></span>
+      <span class="linha" style="--i:3"><span class="destaque">diferentes.</span></span>
+    </h2>
+    <p class="texto r" style="--i:5">Cursor, Claude Code e Codex podem usar o mesmo modelo. O que muda o resultado é o <strong>harness</strong>: tudo o que fica em volta dele.</p>
+    <div class="oculto notas-texto">Três pedestais, o mesmo núcleo azul em cada um. Nos dois primeiros, as peças caem onde der, algumas erradas. No terceiro, os anéis do harness guiam cada peça e ela fica verde.</div>
+  </section>
+
+  <!-- 3. CAMADAS -->
+  <section class="slide" data-cena="camadas" aria-labelledby="t3">
+    <p class="rot r" style="--i:0">O QUE É HARNESS</p>
+    <h2 class="titulo r" id="t3" style="--i:1">Três camadas, uma dentro da outra</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b class="azul">O modelo</b> raciocina e propõe ações.</li>
+      <li class="r" style="--i:4"><b>O harness da ferramenta</b>: loop, tools e permissões.</li>
+      <li class="r" style="--i:5"><b class="destaque">O seu harness</b>: instruções, skills e hooks do projeto.</li>
+    </ul>
+    <p class="fonte r" style="--i:7">Modelo de camadas: Birgitta Böckeler, martinfowler.com.</p>
+    <div class="oculto notas-texto">Harness, em inglês, é o arreio que conduz a força do cavalo. Em IA, é tudo o que conduz a força do modelo. A camada laranja, o seu harness, é onde você tem controle total.</div>
+  </section>
+
+  <!-- 4. PEDIR NÃO É GARANTIR -->
+  <section class="slide" data-cena="estrada" aria-labelledby="t4">
+    <p class="rot r" style="--i:0">PEDIR NÃO É GARANTIR</p>
+    <h2 class="manchete" id="t4">
+      <span class="linha" style="--i:1"><span>O prompt pede.</span></span>
+      <span class="linha" style="--i:2"><span>O harness</span></span>
+      <span class="linha" style="--i:3"><span class="destaque">garante.</span></span>
+    </h2>
+    <p class="texto r" style="--i:5">Um aviso de 60 km/h ajuda. O guard-rail funciona mesmo quando ninguém lê o aviso.</p>
+    <div class="oculto notas-texto">A primeira bola passa pela placa e cai: o pedido no prompt foi ignorado. Depois sobe o guard-rail e a segunda bola para. "Use centavos para dinheiro" é a placa; o guard no-float-money é o guard-rail.</div>
+  </section>
+
+  <!-- 5. LOOP -->
+  <section class="slide" data-cena="loop" aria-labelledby="t5">
+    <p class="rot r" style="--i:0">POR DENTRO</p>
+    <h2 class="titulo r" id="t5" style="--i:1">Todo agente de código é um loop</h2>
+    <ol class="passos">
+      <li class="r" style="--i:3">Monta o contexto</li>
+      <li class="r" style="--i:4">Raciocina</li>
+      <li class="r" style="--i:5">Chama uma tool</li>
+      <li class="r" style="--i:6">Lê o resultado e repete</li>
+    </ol>
+    <p class="texto r" style="--i:8">Até terminar ou atingir um limite.</p>
+    <div class="oculto notas-texto">O pulso dá a volta no anel e acende cada etapa. Cada volta completa acende uma marca no centro. Permissões e aprovação humana são checadas antes de a tool rodar, não depois.</div>
+  </section>
+
+  <!-- 6. CONTEXTO -->
+  <section class="slide" data-cena="contexto" aria-labelledby="t6">
+    <p class="rot r" style="--i:0">DE ONDE VEM O CONTEXTO</p>
+    <h2 class="titulo r" id="t6" style="--i:1">Três memórias alimentam o agente</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b class="azul">Procedural</b>: como agir.</li>
+      <li class="r" style="--i:4"><b class="verde">Semântica</b>: o que é verdade.</li>
+      <li class="r" style="--i:5"><b class="destaque">Episódica</b>: o que aconteceu.</li>
+    </ul>
+    <p class="texto r" style="--i:7">Um bom harness entrega o essencial e deixa o agente buscar o resto.</p>
+    <div class="oculto notas-texto">Procedural: instruções e skills. Semântica: ADRs, regras de negócio, glossário. Episódica: memória de erros anteriores, como o bug P49. O agente ainda busca sob demanda: lê arquivos, usa grep, consulta a web.</div>
+  </section>
+
+  <!-- 7. GUIAR E CORRIGIR -->
+  <section class="slide" data-cena="guiar" aria-labelledby="t7">
+    <p class="rot r" style="--i:0">FEEDFORWARD E FEEDBACK</p>
+    <h2 class="manchete" id="t7">
+      <span class="linha" style="--i:1"><span>Guiar antes.</span></span>
+      <span class="linha" style="--i:2"><span class="destaque">Corrigir depois.</span></span>
+    </h2>
+    <p class="texto r" style="--i:4">Instruções e skills guiam antes de agir. Testes, linters e revisão pegam o erro depois.</p>
+    <p class="selo r" style="--i:6">Sem os dois, o agente repete erros.</p>
+    <div class="oculto notas-texto">Os arcos azuis alinham cada ação antes que ela aconteça. O anel laranja é o sensor: o que passa fica verde; o que está errado é desviado para fora.</div>
+  </section>
+
+  <!-- 8. TRAVA PERMANENTE -->
+  <section class="slide" data-cena="trava" aria-labelledby="t8">
+    <p class="rot r" style="--i:0">O HÁBITO QUE ENSINA</p>
+    <h2 class="titulo r" id="t8" style="--i:1">Cada erro vira trava permanente</h2>
+    <ol class="tempo">
+      <li class="r" style="--i:3"><b class="vermelho">bug</b><span>poltrona F7 vendida duas vezes</span></li>
+      <li class="r" style="--i:4"><b>correção</b><span>o código é consertado</span></li>
+      <li class="r" style="--i:5"><b>regra</b><span>uma poltrona, um ingresso</span></li>
+      <li class="r" style="--i:6"><b class="verde">verificação</b><span>o banco recusa o segundo</span></li>
+    </ol>
+    <p class="texto r" style="--i:8">Consertar resolve hoje. A regra com verificação impede que o erro volte.</p>
+    <div class="oculto notas-texto">Duas pessoas compraram a poltrona F7 da mesma sessão. Consertar o código resolve hoje; virar regra com verificação (uma restrição no banco e um teste) garante que nem outro agente, nem outra pessoa, nem daqui a um ano reabram o bug. No vídeo, o caso real é o bug P49 do Mandato, que virou a regra R13.</div>
+  </section>
+
+  <!-- 9. EXEMPLO PARA TODO MUNDO: CINEMA -->
+  <section class="slide" data-cena="cinema" aria-labelledby="t9a">
+    <p class="rot r" style="--i:0">EXEMPLO 1 · O CINEMA</p>
+    <h2 class="titulo r" id="t9a" style="--i:1">Quatro bugs que qualquer pessoa entende</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b class="vermelho">Mesma poltrona</b> vendida para duas pessoas.</li>
+      <li class="r" style="--i:4"><b class="vermelho">Meia-entrada</b> com um centavo sobrando.</li>
+      <li class="r" style="--i:5"><b class="vermelho">Sessão das 22h30</b> listada no dia seguinte.</li>
+      <li class="r" style="--i:6"><b class="vermelho">Um cinema</b> vendo as vendas do concorrente.</li>
+    </ul>
+    <p class="selo r" style="--i:8">Cada um vira um guard que roda sozinho.</p>
+    <div class="oculto notas-texto">Dois cliques na mesma poltrona no mesmo segundo: as duas checagens dizem "livre" e as duas gravam. Por isso quem recusa é o próprio banco. Dinheiro em centavos inteiros, data no fuso do cinema, e o cinema vem da sessão de login, nunca do que o navegador envia.</div>
+  </section>
+
+  <!-- 10. EXEMPLO GEEK: MMO -->
+  <section class="slide" data-cena="mmo" aria-labelledby="t9b">
+    <p class="rot r" style="--i:0">EXEMPLO 2 · O SERVIDOR DO MMO</p>
+    <h2 class="titulo r" id="t9b" style="--i:1">Os mesmos guards, agora no jogo</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b class="vermelho">Dupe glitch</b>: duas trocas da mesma espada no mesmo tick.</li>
+      <li class="r" style="--i:4"><b class="vermelho">Ouro em float</b>: arredondamento vira ouro infinito.</li>
+      <li class="r" style="--i:5"><b class="vermelho">Diária em UTC</b>: a missão reseta às 21h.</li>
+      <li class="r" style="--i:6"><b class="vermelho">shard_id do corpo</b>: o inventário de outro servidor.</li>
+    </ul>
+    <p class="selo r" style="--i:8">Mesmo guard, dois mundos.</p>
+    <div class="oculto notas-texto">Para quem é da computação: o dupe é a mesma condição de corrida da poltrona. A correção é a mesma ideia: transação, dono único por item e chave de idempotência, com um teste de concorrência que dispara as duas trocas ao mesmo tempo.</div>
+  </section>
+
+  <!-- 9. MANDATO -->
+  <section class="slide" data-cena="mandato" aria-labelledby="t9">
+    <p class="rot r" style="--i:0">CASO REAL 1 · MANDATO (100% SIMULADO)</p>
+    <h2 class="titulo r" id="t9" style="--i:1">O harness travou a própria IA</h2>
+    <dl class="numeros r" style="--i:3">
+      <div><dt class="vermelho" data-contar="16" data-atraso="0.9" data-dur="1.6">16</dt><dd>decisões do agente barradas</dd></div>
+      <div><dt><span data-contar="880" data-atraso="1.1" data-dur="2">880</span>+</dt><dd>testes</dd></div>
+      <div><dt class="verde" data-contar="10000" data-atraso="1.3" data-dur="2.6">10.000</dt><dd>cenários sem violação</dd></div>
+    </dl>
+    <p class="selo r" style="--i:6">R$ 0,00 de diferença: a contabilidade fecha no centavo.</p>
+    <div class="oculto notas-texto">Agentes de IA operam carteiras de ações sozinhos, num ambiente acadêmico e simulado. Os cubos vermelhos são as 16 decisões barradas pela placa de vidro, que representa as regras. Embaixo, os dez mil cenários ficam verdes.</div>
+  </section>
+
+  <!-- 10. SECURECORE -->
+  <section class="slide" data-cena="securecore" aria-labelledby="t10">
+    <p class="rot r" style="--i:0">CASO REAL 2 · SECURECORE</p>
+    <h2 class="titulo r" id="t10" style="--i:1">Memória que vira verificação</h2>
+    <dl class="numeros r" style="--i:3">
+      <div><dt data-contar="22" data-atraso="0.9" data-dur="1.6">22</dt><dd>guards varrendo o código</dd></div>
+      <div><dt data-contar="1935" data-atraso="1.1" data-dur="2.4">1.935</dt><dd>arquivos varridos</dd></div>
+      <div><dt class="verde">0</dt><dd>novos achados</dd></div>
+    </dl>
+    <p class="selo r" style="--i:6">1.590 testes, 0 falhas. A baseline só encolhe.</p>
+    <div class="oculto notas-texto">23 ADRs, 16 modelos de ameaça, 203 regras. A IA só carrega as regras do que vai editar. Se um erro se repete, ele vira guard. O arquivo baseline.json, com os problemas antigos conhecidos, só pode encolher.</div>
+  </section>
+
+  <!-- 11. NOVE FASES -->
+  <section class="slide" data-cena="fases" aria-labelledby="t11">
+    <p class="rot r" style="--i:0">NO VÍDEO · SKILL HARNESS-BOOTSTRAP</p>
+    <h2 class="titulo r" id="t11" style="--i:1">Nove fases, um portão entre cada uma</h2>
+    <ol class="fases r" style="--i:3">
+      <li>Entrevista</li>
+      <li>Decisões</li>
+      <li>Decomposição</li>
+      <li>Esqueleto</li>
+      <li>Regras</li>
+      <li>Guards</li>
+      <li>Skills</li>
+      <li>Proteções</li>
+      <li>Primeiro fluxo</li>
+    </ol>
+    <p class="texto r" style="--i:5">Só se avança quando a verificação passa.</p>
+    <div class="oculto notas-texto">No vídeo, a skill constrói o harness de um projeto real antes de uma linha de código. No cinema, a entrevista perguntaria: e se duas pessoas escolherem a mesma poltrona? Cada resposta vira regra. A esfera percorre a espiral e cada portão só fica verde quando a verificação daquela fase passa.</div>
+  </section>
+
+  <!-- 12. NÚMEROS DO GO BARBER -->
+  <section class="slide" data-cena="numeros" aria-labelledby="t12">
+    <p class="rot r" style="--i:0">NO VÍDEO · O QUE AS FASES PRODUZIRAM</p>
+    <h2 class="titulo r" id="t12" style="--i:1">Pouco contexto, muita verificação</h2>
+    <dl class="numeros r" style="--i:3">
+      <div><dt data-contar="416" data-atraso="0.9" data-dur="1.8">416</dt><dd>tokens no arquivo de entrada</dd></div>
+      <div><dt data-contar="65" data-atraso="1.1" data-dur="1.8">65</dt><dd>regras, todas com verificação</dd></div>
+      <div><dt data-contar="20" data-atraso="1.3" data-dur="1.8">20</dt><dd>guards, com 40 casos de teste</dd></div>
+    </dl>
+    <p class="selo r" style="--i:6">Regra sem verificação é recusada.</p>
+    <div class="oculto notas-texto">O arquivo que todo agente lê primeiro tem só 416 tokens. Antes de editar um arquivo, o agente pede só as regras daquele caminho: no pior caso, 573 tokens em vez de mais de 3 mil. Cada guard é testado contra um exemplo errado, que precisa pegar, e um certo, que não pode acusar.</div>
+  </section>
+
+  <!-- 13. PROTEÇÕES -->
+  <section class="slide" data-cena="protecoes" aria-labelledby="t13">
+    <p class="rot r" style="--i:0">PROTEÇÕES</p>
+    <h2 class="manchete" id="t13">
+      <span class="linha" style="--i:1"><span>O agente não edita</span></span>
+      <span class="linha" style="--i:2"><span class="destaque">o que o governa.</span></span>
+    </h2>
+    <p class="texto r" style="--i:4">Segredos, pipeline, hooks, guards e decisões aceitas. Um hook bloqueia a edição antes que ela aconteça.</p>
+    <p class="selo r" style="--i:6">Commit ou push: só quando alguém pede.</p>
+    <div class="oculto notas-texto">As esferas laranja são tentativas de edição. A cúpula é o hook: ele intercepta cada edição e nega o caminho proibido com exit 2, antes de o arquivo ser tocado.</div>
+  </section>
+
+  <!-- 14. FIM -->
+  <section class="slide" data-cena="fim" aria-labelledby="t14">
+    <p class="rot r" style="--i:0">PARA LEVAR</p>
+    <h2 class="manchete" id="t14">
+      <span class="linha" style="--i:1"><span>Harness não é</span></span>
+      <span class="linha" style="--i:2"><span>só prompt. É</span></span>
+      <span class="linha" style="--i:3"><span class="destaque">engenharia de</span></span>
+      <span class="linha" style="--i:4"><span class="destaque">verificação.</span></span>
+    </h2>
+    <p class="texto r" style="--i:6">Guia completo, laboratório e mini-harness: <a href="harness-engineering.html" target="_top">harness-engineering.html</a></p>
+    <p class="credito r" style="--i:8">Baseado na série em vídeo de <strong>Diego Santos</strong></p>
+    <div class="oculto notas-texto">Voltamos ao núcleo do começo, agora com o anel do seu harness verde e as travas em volta. Convide para o guia: lá tem o laboratório com o agente descuidado e o mini-harness de 15 minutos.</div>
+  </section>
+
+</main>
+
+<p class="numero" id="numero" aria-hidden="true">01</p>
+<p class="oculto" id="anuncio" aria-live="polite"></p>
+
+<nav class="controles" id="controles" aria-label="Navegação da apresentação">
+  <button type="button" data-acao="inicio" aria-label="Primeiro slide">⏮</button>
+  <button type="button" data-acao="anterior" aria-label="Slide anterior">←</button>
+  <button type="button" data-acao="proximo" aria-label="Próximo slide">→</button>
+  <button type="button" data-acao="fim" aria-label="Último slide">⏭</button>
+  <button type="button" data-acao="telaCheia" aria-label="Tela cheia" aria-pressed="false">⛶</button>
+  <button type="button" data-acao="ajuda" aria-label="Atalhos de teclado">?</button>
+</nav>
+
+<aside class="notas" id="notas" aria-label="Notas do apresentador">
+  <p class="notas__meta" id="notas-meta"></p>
+  <p id="notas-fala"></p>
+</aside>
+
+<aside class="ajuda" id="ajuda" aria-labelledby="ajuda-titulo">
+  <h2 id="ajuda-titulo">Atalhos</h2>
+  <dl>
+    <dt>→ espaço</dt><dd>avança</dd>
+    <dt>←</dt><dd>volta</dd>
+    <dt>Home End</dt><dd>primeiro e último</dd>
+    <dt>3 Enter</dt><dd>vai para o slide 3</dd>
+    <dt>F</dt><dd>tela cheia</dd>
+    <dt>N</dt><dd>notas do apresentador</dd>
+    <dt>B</dt><dd>tela preta</dd>
+    <dt>?</dt><dd>esta ajuda</dd>
+  </dl>
+</aside>
+
+<div class="cortina" id="cortina"></div>
+<div class="carregando" id="carregando" role="status">CARREGANDO CENAS 3D</div>
+
+<script type="module" src="harness-engineering-apresentacao-cenas.js"></script>
+<script type="module" src="harness-engineering-apresentacao-palco.js"></script>
+</body>
+</html>

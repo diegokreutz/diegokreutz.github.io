@@ -273,6 +273,12 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
   font-weight: 500;
   margin: 0 0 10px;
 }
+.card__banca {
+  font-size: .82rem;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  margin: -4px 0 10px;
+}
 .card__desc {
   font-size: .95rem;
   color: var(--text-soft);
@@ -340,6 +346,15 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
   color: var(--text-soft);
   font-style: italic;
 }
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 6px;
+  font-size: .82rem;
+  font-weight: 500;
+}
+.pub__links a::after { content: " ↗"; }
 
 /* ----- Awards ----- */
 .awards {
