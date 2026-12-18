@@ -53,6 +53,22 @@
   const PARTICULAS = new Set(["da", "de", "do", "das", "dos", "e", "di", "van", "von", "del"]);
   const SUFIXOS = new Set(["junior", "júnior", "jr", "jr.", "neto", "filho", "sobrinho"]);
   const PUBS_VISIVEIS = 6;
+  const REGIOES = [
+    ["sul", "Sul", ["RS", "SC", "PR"]],
+    ["sudeste", "Sudeste", ["SP", "RJ", "MG", "ES"]],
+    ["centro-oeste", "Centro-Oeste", ["DF", "GO", "MT", "MS"]],
+    ["nordeste", "Nordeste", ["BA", "SE", "AL", "PE", "PB", "RN", "CE", "PI", "MA"]],
+    ["norte", "Norte", ["AM", "PA", "AC", "RO", "RR", "AP", "TO"]],
+    ["exterior", "Exterior", []],
+  ];
+  const EUROPA = new Set(["Portugal", "Espanha", "França", "Itália", "Alemanha", "Reino Unido", "Irlanda", "Países Baixos", "Bélgica", "Suíça", "Áustria"]);
+  /* o que cada botão de enquadramento destaca; "mundo" não destaca nada */
+  const RECORTES = {
+    rs: (p) => p.pais === "Brasil" && p.uf === "RS",
+    br: (p) => p.pais === "Brasil" && Boolean(p.chave),
+    eu: (p) => EUROPA.has(p.pais),
+  };
+  const REGIAO_DA_UF = new Map(REGIOES.flatMap(([id, , ufs]) => ufs.map((uf) => [uf, id])));
 
   /* ------------------------------------------------------------------ utilidades */
   const $ = (sel) => document.querySelector(sel);
@@ -115,6 +131,17 @@
   const plural = (n, um, varios) => `${fmt(n)} ${n === 1 ? um : varios}`;
 
   /* ------------------------------------------------------------------ dados */
+  /* região só para quem tem localização: UF brasileira vira região; outro país, "exterior" */
+  function regiaoDe(p) {
+    if (p.lat === null || p.lat === undefined) {
+      return null;
+    }
+    if (p.pais === "Brasil") {
+      return REGIAO_DA_UF.get(p.uf) || null;
+    }
+    return p.pais ? "exterior" : null;
+  }
+
   const pessoas = DADOS.pessoas.map((p) => ({
     ...p,
     pubs: [...new Set(p.pubs || [])],
@@ -122,14 +149,26 @@
     ini: iniciais(p.nome),
     chave: p.lat === null || p.lat === undefined ? null : `${p.cidade}|${p.pais}`,
     busca: normal([p.nome, p.inst, p.sigla, p.cidade, p.uf, p.pais].join(" ")),
+    regiao: regiaoDe(p),
   }));
   const porId = new Map(pessoas.map((p) => [p.id, p]));
 
-  const estado = { busca: "", soConfirmados: false, cidadeAtiva: null, pessoaAtiva: null };
+  const estado = { busca: "", soConfirmados: false, regioes: new Set(), recorte: null, cidadeAtiva: null, pessoaAtiva: null };
 
-  function visiveis() {
+  /* busca e confirmação, sem o filtro de região (serve também para as contagens dos botões) */
+  function filtradas() {
     const q = normal(estado.busca).trim();
     return pessoas.filter((p) => (!estado.soConfirmados || p.ok) && (!q || p.busca.includes(q)));
+  }
+
+  /* destaque: regiões escolhidas ou o recorte do botão de enquadramento (RS, Brasil, Europa) */
+  const haDestaque = () => estado.regioes.size > 0 || Boolean(estado.recorte);
+
+  function emDestaque(p) {
+    if (estado.regioes.size) {
+      return estado.regioes.has(p.regiao);
+    }
+    return estado.recorte ? RECORTES[estado.recorte](p) : true;
   }
 
   function agruparCidades(lista) {
@@ -233,8 +272,8 @@
     const texto = um ? c.pessoas[0].ini : fmt(n);
     const fonte = um ? 10 : Math.min(15, 10 + Math.sqrt(n));
     const sub = ehCasa ? "casa · UNIPAMPA" : c.siglas.slice(0, 2).join(" · ");
-    const classes = ["cid", ehCasa && "cid--casa", esq && "cid--pref-esq"].filter(Boolean).join(" ");
-    const prio = ehCasa ? 1e6 : n * 1000 + c.pubs;
+    const classes = ["cid", ehCasa && "cid--casa", esq && "cid--pref-esq", c.apagada && "cid--apagada"].filter(Boolean).join(" ");
+    const prio = ehCasa ? 1e6 : n * 1000 + c.pubs - (c.apagada ? 1e5 : 0);
     return (
       `<div class="${classes}" data-c="${esc(c.chave)}" data-prio="${prio}" style="--r:${r}px">` +
       `<span class="cid__selo${um ? " cid__selo--um" : ""}" style="width:${r}px;height:${r}px;font-size:${fonte}px">${esc(texto)}</span>` +
@@ -244,6 +283,8 @@
 
   let cidadesAtuais = [];
   const fiosPorCidade = new Map();
+  const FIO_NORMAL = { color: "#0f5f5f", opacity: 0.7 };
+  const FIO_APAGADO = { color: "#0f5f5f", opacity: 0.12 };
 
   function desenharMapa(cidades) {
     camadaFios.clearLayers();
@@ -251,7 +292,7 @@
     fiosPorCidade.clear();
     cidades
       .filter((c) => c.chave !== CASA)
-      .sort((a, b) => a.pubs - b.pubs)
+      .sort((a, b) => b.apagada - a.apagada || a.pubs - b.pubs)
       .forEach((c) => desenharFio(c));
     cidades.forEach((c) => desenharCidade(c));
     if (!cidades.some((c) => c.chave === CASA)) {
@@ -264,8 +305,12 @@
   function desenharFio(c) {
     const pts = curva(casa, L.latLng(c.lat, c.lon));
     const w = larguraFio(c.pubs);
-    L.polyline(pts, { color: "#fff", weight: w + 2.5, opacity: 0.55, interactive: false, lineCap: "round" }).addTo(camadaFios);
-    const fio = L.polyline(pts, { color: "#0f5f5f", weight: w, opacity: 0.7, className: "fio", lineCap: "round" }).addTo(camadaFios);
+    if (!c.apagada) {
+      L.polyline(pts, { color: "#fff", weight: w + 2.5, opacity: 0.55, interactive: false, lineCap: "round" }).addTo(camadaFios);
+    }
+    const base = c.apagada ? FIO_APAGADO : FIO_NORMAL;
+    const fio = L.polyline(pts, { ...base, weight: w, className: "fio", lineCap: "round" }).addTo(camadaFios);
+    fio.apagado = Boolean(c.apagada);
     fio.on("click", () => abrirCidade(c.chave, true));
     fio.bindTooltip(`${localDe(c)}: ${plural(c.pubs, "autoria", "autorias")} em comum`, { className: "dica", sticky: true });
     fiosPorCidade.set(c.chave, fio);
@@ -288,7 +333,7 @@
     if (!fio || chave === estado.cidadeAtiva) {
       return;
     }
-    fio.setStyle(ligar ? { color: "#b45309", opacity: 0.95 } : { color: "#0f5f5f", opacity: 0.7 });
+    fio.setStyle(ligar ? { color: "#b45309", opacity: 0.95 } : fio.apagado ? FIO_APAGADO : FIO_NORMAL);
     if (ligar) {
       fio.bringToFront();
     }
@@ -393,9 +438,14 @@
 
   $(".vistas").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-vista]");
-    if (b) {
-      irPara(b.dataset.vista);
+    if (!b) {
+      return;
     }
+    const vista = b.dataset.vista;
+    estado.recorte = RECORTES[vista] ? vista : null;
+    estado.regioes.clear();
+    atualizar();
+    irPara(vista);
   });
 
   /* ------------------------------------------------------------------ painel */
@@ -471,7 +521,7 @@
       );
     }
     if (!blocos.length) {
-      blocos.push(h("p", { class: "vazio" }, "Ninguém corresponde à busca."));
+      blocos.push(h("p", { class: "vazio" }, "Ninguém corresponde à busca ou ao destaque escolhido."));
     }
     $("#lista").replaceChildren(...blocos);
   }
@@ -627,15 +677,73 @@
     }
   });
 
+  /* ------------------------------------------------------------------ regiões */
+  const botoesRegiao = REGIOES.map(([id, nome]) =>
+    h("button", { type: "button", class: "regiao", "data-r": id, "aria-pressed": "false" }, h("span", null, nome), h("span", { class: "regiao__n" }, "")),
+  );
+  $("#regioes").replaceChildren(...botoesRegiao);
+
+  function desenharRegioes() {
+    const conta = new Map();
+    filtradas().forEach((p) => conta.set(p.regiao, (conta.get(p.regiao) || 0) + 1));
+    botoesRegiao.forEach((b) => {
+      const n = conta.get(b.dataset.r) || 0;
+      const ligado = estado.regioes.has(b.dataset.r);
+      b.setAttribute("aria-pressed", String(ligado));
+      b.disabled = n === 0 && !ligado;
+      b.querySelector(".regiao__n").textContent = fmt(n);
+      b.title = plural(n, "coautor", "coautores");
+    });
+  }
+
+  /* enquadra Alegrete e as cidades das regiões escolhidas; sem região escolhida, volta ao Brasil */
+  function enquadrarRegioes() {
+    document.querySelectorAll(".vistas button").forEach((b) => b.classList.remove("ativo"));
+    if (!estado.regioes.size) {
+      irPara("br");
+      return;
+    }
+    const pontos = cidadesAtuais.filter((c) => !c.apagada).map((c) => L.latLng(c.lat, c.lon));
+    if (!pontos.length) {
+      return;
+    }
+    const caixa = L.latLngBounds([casa, ...pontos]);
+    /* em tela larga, deixa livre a faixa do encarte no canto superior direito */
+    const direita = window.matchMedia("(width >= 900px)").matches ? 300 : 30;
+    mapa.flyToBounds(caixa, { duration: 0.9, paddingTopLeft: paddingPainel().map((v) => v + 30), paddingBottomRight: [direita, 80], maxZoom: 7 });
+  }
+
+  $("#regioes").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-r]");
+    if (!b) {
+      return;
+    }
+    const id = b.dataset.r;
+    estado.recorte = null;
+    if (estado.regioes.has(id)) {
+      estado.regioes.delete(id);
+    } else {
+      estado.regioes.add(id);
+    }
+    atualizar();
+    enquadrarRegioes();
+  });
+
   /* ------------------------------------------------------------------ filtros */
   function atualizar() {
-    const lista = visiveis();
-    cidadesAtuais = agruparCidades(lista);
+    desenharRegioes();
+    const todas = filtradas();
+    cidadesAtuais = agruparCidades(todas);
+    cidadesAtuais.forEach((c) => {
+      c.apagada = haDestaque() && !c.pessoas.some(emDestaque);
+    });
     if (estado.cidadeAtiva && !cidadesAtuais.some((c) => c.chave === estado.cidadeAtiva)) {
       fecharCartao();
     }
-    desenharNumeros(lista, cidadesAtuais);
-    desenharLista(lista, cidadesAtuais);
+    const lista = todas.filter(emDestaque);
+    const cidadesDestaque = cidadesAtuais.filter((c) => !c.apagada);
+    desenharNumeros(lista, cidadesDestaque);
+    desenharLista(lista, cidadesDestaque);
     desenharMapa(cidadesAtuais);
     desenharEncarte(cidadesAtuais);
   }

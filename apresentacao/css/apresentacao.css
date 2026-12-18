@@ -81,7 +81,12 @@ button:focus-visible {
 .cena3d {
   position: fixed;
   display: block;
-  transition: opacity 0.9s ease;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.cena3d.pronta {
+  opacity: 1;
 }
 
 .veu {
@@ -210,6 +215,27 @@ button:focus-visible {
   font-size: 40px;
   line-height: 1.32;
   text-wrap: pretty;
+}
+
+.manchete--media {
+  font-size: 76px;
+}
+
+.gigante--medio {
+  margin-top: 28px;
+  font-size: 170px;
+}
+
+.texto--curto {
+  margin-top: 20px;
+}
+
+.numeros--compacto {
+  margin-top: 36px;
+}
+
+.numeros--compacto dt {
+  font-size: 96px;
 }
 
 .destaque {

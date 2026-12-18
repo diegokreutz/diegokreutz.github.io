@@ -232,9 +232,8 @@
     ligarEventos();
     try {
       await document.fonts.ready;
-      if (window.DKCenas) await window.DKCenas.pronto;
     } catch (erro) {
-      console.error("Falha ao preparar a cena 3D:", erro);
+      console.error("Falha ao carregar as fontes:", erro);
     }
     ajustar();
     const pedido = Number(location.hash.slice(1)) - 1;

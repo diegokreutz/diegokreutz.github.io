@@ -10,7 +10,6 @@
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/apresentacao.css">
-<script src="js/three.min.js" defer></script>
 <script src="js/cenas.js" defer></script>
 <script src="js/palco.js" defer></script>
 </head>
@@ -103,13 +102,12 @@
   <!-- 6. DADOS ABERTOS -->
   <section class="slide" data-cena="dados" aria-labelledby="t6">
     <p class="rot r" style="--i:0">DADOS ABERTOS</p>
-    <h2 class="manchete" id="t6">
-      <span class="linha-revela" style="--i:1"><span>Bases que a área</span></span>
-      <span class="linha-revela" style="--i:2"><span>inteira <span class="destaque">reutiliza.</span></span></span>
+    <h2 class="manchete manchete--media" id="t6">
+      <span class="linha-revela" style="--i:1"><span>Bases que a área <span class="destaque">reutiliza.</span></span></span>
     </h2>
-    <p class="gigante r" style="--i:4"><span data-contar="1.34" data-dec="2" data-atraso="0.9" data-dur="2.6">1,34</span> mi</p>
-    <p class="texto r" style="--i:5">aplicativos Android no MH-1M, publicado na Scientific Data (Nature), com mais de 400 GB abertos.</p>
-    <dl class="numeros r" style="--i:6">
+    <p class="gigante gigante--medio r" style="--i:4"><span data-contar="1.34" data-dec="2" data-atraso="0.9" data-dur="2.6">1,34</span> mi</p>
+    <p class="texto texto--curto r" style="--i:5">aplicativos Android no MH-1M, publicado na Scientific Data (Nature), com mais de 400 GB abertos.</p>
+    <dl class="numeros numeros--compacto r" style="--i:6">
       <div><dt><span data-contar="52895" data-atraso="1.4">52.895</span></dt><dd>imagens Docker no ChimangoScan</dd></div>
       <div><dt><span data-contar="60" data-atraso="1.5">60</span></dt><dd>ataques reprodutíveis no AttackZoo</dd></div>
     </dl>
@@ -121,7 +119,7 @@
     <p class="rot r" style="--i:0">FERRAMENTAS ABERTAS</p>
     <h2 class="manchete" id="t7">
       <span class="linha-revela" style="--i:1"><span>Do artigo ao software</span></span>
-      <span class="linha-revela" style="--i:2"><span>que <span class="destaque">qualquer um roda.</span></span></span>
+      <span class="linha-revela" style="--i:2"><span><span class="destaque">aberto a todos.</span></span></span>
     </h2>
     <dl class="numeros numeros--3 r" style="--i:4">
       <div><dt><span data-contar="20" data-atraso="0.8">20</span>+</dt><dd>ferramentas e artefatos</dd></div>
@@ -169,15 +167,12 @@
   <section class="slide" data-cena="projetos" aria-labelledby="t10">
     <p class="rot r" style="--i:0">PROJETOS FINANCIADOS</p>
     <h2 class="manchete" id="t10">
-      <span class="linha-revela" style="--i:1"><span>Pesquisa com recursos</span></span>
-      <span class="linha-revela" style="--i:2"><span>e <span class="destaque">parceiros.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span>Pesquisa com</span></span>
+      <span class="linha-revela" style="--i:2"><span><span class="destaque">parceiros.</span></span></span>
     </h2>
-    <p class="gigante r" style="--i:4">R$ <span data-contar="4.8" data-dec="1" data-atraso="0.9" data-dur="2.4">4,8</span> mi+</p>
+    <p class="gigante gigante--medio r" style="--i:4">R$ <span data-contar="4.8" data-dec="1" data-atraso="0.9" data-dur="2.4">4,8</span> mi+</p>
     <p class="texto r" style="--i:5">em oito projetos recentes, com Motorola, RNP, CNPq e FAPERGS.</p>
-    <ul class="lista">
-      <li class="r" style="--i:6"><b>Malware Hunter</b>, Motorola: R$ 3,5 milhões</li>
-      <li class="r" style="--i:7"><b>GT-IoTEdu</b>, RNP: R$ 600 mil</li>
-    </ul>
+    <p class="selo r" style="--i:6">Malware Hunter (Motorola): R$ 3,5 milhões</p>
     <div class="oculto notas-texto">Cada pilha de moedas é um projeto: Malware Hunter, GT-IoTEdu, GT-LFI, GT-Malware DataLab, CYBERGUARD, GT-Smart AgroRAF e duas bolsas da FAPERGS.</div>
   </section>
 
@@ -186,7 +181,7 @@
     <p class="rot r" style="--i:0">SERVIÇO À COMUNIDADE</p>
     <h2 class="manchete" id="t11">
       <span class="linha-revela" style="--i:1"><span>Liderança na</span></span>
-      <span class="linha-revela" style="--i:2"><span>comunidade de <span class="destaque">segurança.</span></span></span>
+      <span class="linha-revela" style="--i:2"><span>comunidade <span class="destaque">SBC.</span></span></span>
     </h2>
     <ul class="lista">
       <li class="r" style="--i:4">Coordenador da <b>CESeg/SBC</b>, 2026–2028</li>
@@ -259,7 +254,7 @@
 </aside>
 
 <div class="cortina" id="cortina"></div>
-<div class="carregando" id="carregando">PREPARANDO A CENA 3D</div>
+<div class="carregando" id="carregando">CARREGANDO</div>
 
 </body>
 </html>

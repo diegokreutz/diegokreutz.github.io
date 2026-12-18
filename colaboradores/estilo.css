@@ -234,6 +234,73 @@ a {
   border-radius: var(--raio);
 }
 
+.regioes {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.regioes legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.regioes__dica {
+  font-weight: 400;
+  color: var(--tinta-fraca);
+}
+
+.regioes__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.regiao {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: baseline;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--filete);
+  border-radius: 999px;
+}
+
+.regiao:hover {
+  color: var(--tinta);
+  border-color: var(--tinta-fraca);
+}
+
+.regiao:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.regiao[aria-pressed="true"] {
+  color: #fff;
+  background: var(--acento-esc);
+  border-color: var(--acento-esc);
+}
+
+.regiao:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.regiao__n {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
 .chave {
   display: flex;
   gap: 0.5rem;
@@ -466,6 +533,12 @@ a {
 
 .cid__rot[hidden] {
   display: none;
+}
+
+/* fora do destaque (região ou recorte escolhido) */
+.cid--apagada:not(.cid--ativa, .cid--casa) {
+  opacity: 0.3;
+  filter: grayscale(1);
 }
 
 .mapa--esmaecido .cid:not(.cid--ativa, .cid--casa) {
