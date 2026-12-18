@@ -1,0 +1,11 @@
+url,url_final,http,bytes_html,n_scripts_externos,n_scripts_inline,bytes_js,n_css_externo,bytes_css,bytes_html_js_css,n_img,img_sem_alt,canvas_no_html,lang,viewport,noscript,reduced_motion,bibliotecas,three_revision,recursos_com_falha,data_medicao,observacao
+https://enzotarta.github.io/research.html,https://enzotarta.github.io/research.html,200,23346,10,2,154453,6,39146,216945,6,0,0,en,sim,nao,nao,D3; jQuery; Bootstrap,,0,2026-12-18T20:17Z,
+https://jurgens.people.si.umich.edu/pubmap.html,https://jurgens.people.si.umich.edu/pubmap.html,200,3234,3,1,288172,2,25855,317261,0,0,0,en,sim,nao,sim,D3,,0,2026-12-18T20:17Z,
+https://suweis.github.io/publications/collab_network.html,https://suweis.github.io/publications/collab_network.html,200,2937,2,2,64397,2,18372,85706,1,0,0,en,sim,nao,nao,MathJax/KaTeX,,0,2026-12-18T20:17Z,
+https://suweis.github.io/collab_net/network.html,https://suweis.github.io/collab_net/network.html,200,85055,0,3,0,0,0,85055,0,0,0,ausente,nao,nao,nao,D3,,0,2026-12-18T20:17Z,
+https://www.cs.umd.edu/~bederson/papers/index.html,https://www.cs.umd.edu/~bederson/papers/index.html,200,3288,7,1,158350,2,15833,177471,0,0,0,ausente,nao,nao,nao,D3; jQuery,,0,2026-12-18T20:17Z,
+https://www.xoveexu.com/project/canv.html,https://www.xoveexu.com/project/canv.html,200,110538,1,7,10260,0,0,120798,0,0,0,ausente,sim,nao,nao,D3,,0,2026-12-18T20:17Z,
+https://theoryandpractice.org/2016/12/collaboration-map/,https://theoryandpractice.org/2016/12/collaboration-map/,200,5536,10,4,505750,6,33907,545193,2,0,0,en,sim,nao,nao,D3; jQuery; Bootstrap; MathJax/KaTeX,,1,2026-12-18T20:17Z,
+https://research.pasteur.fr/en/team/proteomics/,https://research.pasteur.fr/en/team/proteomics/,200,34889,7,9,236521,6,73602,345012,58,0,0,en-US,sim,sim,sim,jQuery; WordPress,,0,2026-12-18T20:17Z,
+https://research.pasteur.fr/en/ajax-graph/?id=1072,https://research.pasteur.fr/en/ajax-graph/?id=1072,200,30594,6,8,232782,6,73602,336978,0,0,0,en-US,sim,sim,sim,jQuery; WordPress,,0,2026-12-18T20:17Z,
+https://sungsik-kong.github.io/photograph/academictree.html,https://sungsik-kong.github.io/photograph/academictree.html,200,264,0,1,0,0,0,264,0,0,0,ausente,nao,nao,nao,Observable,,0,2026-12-18T20:18Z,

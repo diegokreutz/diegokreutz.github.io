@@ -1,8 +1,9 @@
 /* ===================================================================
-   Diego Kreutz, design proposal "Horizonte do Pampa".
-   The hero is a flat Pampa landscape whose horizon line is a chart of
-   the career: publications grow above it, awards root below it.
-   Everything after the hero stays quiet and typographic.
+   Diego Kreutz, design proposal 2.
+   The opening answers three questions in seconds: who (name, role,
+   links), what (cybersecurity first, then four research lines with
+   their key works) and what is new (a dated "Now" panel). Everything
+   after it stays quiet and typographic.
    =================================================================== */
 
 /* Self-hosted fonts (SIL Open Font License), Latin subset only, which
@@ -42,6 +43,7 @@
   --link: #1f47b8;
   --horizon: #3e5422;
   --focus: #e0a100;
+  --band: #cfe08a;
 
   --l-net: #2448c8;
   --l-dist: #4f7a1f;
@@ -68,6 +70,7 @@
     --rule: #2c3743;
     --link: #9db8ff;
     --horizon: #9cc46a;
+    --band: #3d5a1c;
 
     --l-net: #7fa0ff;
     --l-dist: #9cc46a;
@@ -235,98 +238,230 @@ a:hover {
 }
 
 /* ---------------------------------------------------------------
-   Hero: sky, horizon chart, land
+   Hero: identity on the left, what is new on the right
    --------------------------------------------------------------- */
-.hero__sky,
-.hero__land {
-  padding-inline: var(--gutter);
-}
-
-.hero__sky {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-top: clamp(2.5rem, 8vh, 6rem);
+.hero {
+  padding: clamp(2.5rem, 7vh, 5rem) var(--gutter) clamp(2.5rem, 6vh, 4rem);
   background: var(--sky);
-}
-
-@media (width >= 48rem) {
-  .hero__sky {
-    min-height: min(78vh, 52rem);
-  }
-}
-
-.hero__thesis {
-  max-width: 28ch;
-  margin: 0 0 auto;
-  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
-  font-style: italic;
-  line-height: 1.35;
-}
-
-.hero__name {
-  margin: clamp(3rem, 10vh, 4rem) 0 clamp(1.5rem, 4vh, 2.5rem);
-  font-family: var(--font-wide);
-  font-size: clamp(3.1rem, 16vw, 10.5rem);
-  font-stretch: 125%;
-  font-weight: 800;
-  line-height: 0.86;
-  letter-spacing: -0.025em;
-}
-
-.hero__land {
-  padding-bottom: clamp(2.5rem, 6vh, 4rem);
-  background: var(--land);
-}
-
-/* Both halves of the chart share one column grid, so a year's papers
-   and awards line up across the horizon. */
-.horizon {
-  display: grid;
-  grid-template-columns: repeat(var(--years, 12), minmax(0, 1fr));
-  gap: clamp(3px, 0.6vw, 10px);
-}
-
-.horizon--up {
-  align-items: end;
-  min-height: 4rem;
   border-bottom: 3px solid var(--horizon);
 }
 
-.horizon--down {
-  align-items: start;
-  min-height: 2rem;
+.hero__inner {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  max-width: var(--wrap);
 }
 
-.horizon__col {
+@media (width >= 62rem) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.hero__who {
   display: flex;
-  flex-direction: column-reverse;
-  gap: 3px;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.horizon--down .horizon__col {
+.hero__photo {
+  flex: none;
+  width: clamp(4.5rem, 9vw, 6.5rem);
+  height: clamp(4.5rem, 9vw, 6.5rem);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hero__name {
+  margin: 0;
+  font-family: var(--font-wide);
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.hero__role {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.hero__thesis {
+  max-width: 34rem;
+  margin: clamp(2rem, 5vh, 3rem) 0 1.75rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.4;
+}
+
+/* The field is the headline: it leads the sentence, set large and wide,
+   with a band of field green behind its lower half. */
+.hero__field {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding-inline: 0.05em;
+  font-family: var(--font-wide);
+  font-size: clamp(2.3rem, 5.6vw, 3.7rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(transparent 58%, var(--band) 58%, var(--band) 92%, transparent 92%);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+  font-family: var(--font-wide);
+  font-size: 0.95rem;
+}
+
+/* "Now" panel: dated news, the clearest sign that the page is alive */
+.now {
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+.now__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-wide);
+  font-size: 1.05rem;
+  font-stretch: 112%;
+}
+
+.now__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.now__item {
+  display: flex;
   flex-direction: column;
-  padding-top: 3px;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--rule);
+  line-height: 1.4;
 }
 
-.mark {
+.now__kind {
+  color: var(--muted);
+  font-family: var(--font-wide);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.now__item a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+}
+
+.now__item a:hover {
+  color: var(--link);
+  text-decoration-color: currentcolor;
+}
+
+/* Research lines: four doors into the work, each with its evidence */
+.research {
+  padding-block: clamp(3rem, 8vh, 5rem);
+}
+
+.research__title {
+  max-width: 24ch;
+  margin: 0 0 2.5rem;
+  font-family: var(--font-wide);
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-stretch: 115%;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.lines {
+  display: grid;
+  gap: 3rem clamp(2rem, 4vw, 4rem);
+}
+
+@media (width >= 52rem) {
+  .lines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.line {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  border-top: 5px solid var(--c);
+}
+
+/* The first line is the core of the work and gets the full row. */
+@media (width >= 52rem) {
+  .line:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .line:first-child .line__works {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+}
+
+.line__name {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-wide);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-stretch: 110%;
+  line-height: 1.2;
+}
+
+.line__text {
+  max-width: var(--measure);
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.line__works {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.line__works li {
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--rule);
+  line-height: 1.4;
+}
+
+.line__works a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.line__works a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.line__works span {
   display: block;
-  height: clamp(0.8rem, 1.6vw, 1.25rem);
-  border-radius: 1px;
-  background: var(--c, var(--ink));
-  cursor: pointer;
-  transform-origin: bottom;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-style: italic;
 }
 
-.horizon--down .mark {
-  height: clamp(0.35rem, 0.7vw, 0.55rem);
-  transform-origin: top;
-}
-
-.mark:hover,
-.mark.is-lit {
-  outline: 2px solid var(--ink);
-  outline-offset: 1px;
+.line__more {
+  margin-top: auto;
+  font-family: var(--font-wide);
+  font-size: 0.92rem;
 }
 
 [data-line="net"] {
@@ -345,180 +480,17 @@ a:hover {
   --c: var(--l-repro);
 }
 
-[data-line="award"] {
-  --c: var(--l-award);
-}
-
-.horizon__years {
-  display: grid;
-  grid-template-columns: repeat(var(--years, 12), minmax(0, 1fr));
-  gap: clamp(3px, 0.6vw, 10px);
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-family: var(--font-wide);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.horizon__years span:not(.is-key) {
-  visibility: hidden;
-}
-
-/* On narrow screens the last year sits flush with the right edge
-   instead of overflowing its column. */
-@media (width < 48rem) {
-  .horizon__years span:last-child {
-    justify-self: end;
-  }
-}
-
-@media (width >= 48rem) {
-  .horizon__years span:not(.is-key) {
-    visibility: visible;
-    opacity: 0.55;
-  }
-}
-
-/* The single orchestrated moment: the career grows out of the horizon,
-   year by year, once. */
-@media (prefers-reduced-motion: no-preference) {
-  .is-growing .mark {
-    animation: grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 70ms + 200ms);
-  }
-
-  @keyframes grow {
-    from {
-      transform: scaleY(0);
-    }
-  }
-}
-
-.horizon__caption {
-  max-width: var(--measure);
-  margin: 1.75rem 0 0.75rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-wide);
-  font-size: 0.85rem;
-}
-
-.legend__item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.legend__item::before {
-  content: "";
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 1px;
-  background: var(--c);
-}
-
-/* Identity and routes, on the land */
-.id {
-  display: grid;
-  gap: 1.5rem 2.5rem;
-  margin-top: clamp(2.5rem, 6vh, 4rem);
-  padding-top: 2rem;
-  border-top: 1px solid color-mix(in srgb, var(--horizon) 35%, transparent);
-}
-
-.id__photo {
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
-  object-fit: cover;
-  filter: grayscale(0.25);
-}
-
-.id__role {
-  max-width: var(--measure);
-  margin: 0 0 0.75rem;
-}
-
-.id__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin: 0;
-  font-family: var(--font-wide);
-  font-size: 0.95rem;
-}
-
-.routes__title {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-wide);
-  font-size: 1rem;
-  font-stretch: 112%;
-}
-
-.routes__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.routes__list a {
-  display: block;
-  text-decoration: none;
-}
-
-.routes__list strong {
-  display: block;
-  font-family: var(--font-wide);
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.routes__list a:hover strong {
-  text-decoration-thickness: 2px;
-}
-
-.routes__list span {
-  color: var(--ink);
-  font-size: 0.95rem;
-}
-
-.routes__list li + li {
-  margin-top: 0.7rem;
-}
-
-@media (width >= 60rem) {
-  .id {
-    grid-template-columns: auto minmax(0, 1fr) minmax(0, 22rem);
-    align-items: start;
-  }
-}
-
 /* ---------------------------------------------------------------
    Sections: sticky title column on the left, content on the right
    --------------------------------------------------------------- */
 main {
-  max-width: var(--wrap);
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
   padding-inline: var(--gutter);
 }
 
 .section {
   padding-block: clamp(3rem, 8vh, 5rem);
   border-top: 1px solid var(--rule);
-}
-
-.section:first-child {
-  border-top: 0;
 }
 
 .section > * {
@@ -570,6 +542,10 @@ main {
   font-stretch: 112%;
 }
 
+.section__sub--first {
+  margin-top: 0.5rem;
+}
+
 .about__text {
   max-width: var(--measure);
   margin-top: 0;
@@ -577,40 +553,6 @@ main {
 
 .about__note {
   max-width: var(--measure);
-}
-
-/* Research lines */
-.lines {
-  display: grid;
-  gap: 2rem 3rem;
-}
-
-@media (width >= 48rem) {
-  .lines {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.line {
-  padding-left: 1rem;
-  border-left: 4px solid var(--c);
-}
-
-.line__name {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-wide);
-  font-size: 1.15rem;
-  font-stretch: 110%;
-  line-height: 1.25;
-}
-
-.line__text {
-  margin: 0 0 0.6rem;
-}
-
-.line__more {
-  font-family: var(--font-wide);
-  font-size: 0.92rem;
 }
 
 /* Stats: number and label read as one line */
@@ -723,9 +665,6 @@ main {
   display: none;
 }
 
-.pub.is-lit {
-  background: color-mix(in srgb, var(--c) 10%, transparent);
-}
 
 .pub__title {
   color: var(--ink);
@@ -843,9 +782,6 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-.award.is-lit {
-  background: color-mix(in srgb, var(--l-award) 12%, transparent);
-}
 
 .service-list,
 .journals {
@@ -881,7 +817,7 @@ main {
 }
 
 /* ---------------------------------------------------------------
-   Footer and tooltip
+   Footer
    --------------------------------------------------------------- */
 .footer {
   padding: 2.5rem var(--gutter) 3rem;
@@ -905,26 +841,6 @@ main {
   color: var(--muted);
 }
 
-.tip {
-  position: fixed;
-  z-index: 30;
-  max-width: min(22rem, 90vw);
-  padding: 0.5rem 0.7rem;
-  border-radius: 3px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.88rem;
-  line-height: 1.4;
-  pointer-events: none;
-}
-
-.tip strong {
-  display: block;
-  font-family: var(--font-wide);
-  font-size: 0.78rem;
-  font-weight: 600;
-  opacity: 0.8;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {

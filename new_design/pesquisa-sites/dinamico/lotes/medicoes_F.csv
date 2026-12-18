@@ -1,0 +1,12 @@
+url,url_final,http,bytes_html,n_scripts_externos,n_scripts_inline,bytes_js,n_css_externo,bytes_css,bytes_html_js_css,n_img,img_sem_alt,canvas_no_html,lang,viewport,noscript,reduced_motion,bibliotecas,three_revision,recursos_com_falha,data_medicao,observacao
+https://bruno-simon.com/,https://bruno-simon.com/,200,8410,3,1,1127738,2,7179,1143327,44,41,1,en,sim,nao,nao,three.js; webgpu; GSAP; Vite,,0,2026-12-18T20:15Z,
+https://www.jesse-zhou.com/,https://www.jesse-zhou.com/,200,853,1,0,284478,1,1529,286860,0,0,1,en,sim,nao,nao,three.js; GSAP,,0,2026-12-18T20:15Z,
+https://henryheffernan.com/,https://henryheffernan.com/,200,1056,2,1,426663,1,1173,428892,0,0,0,en,sim,nao,sim,three.js; webgl (uso direto); React,,0,2026-12-18T20:15Z,
+https://robinpayot.com/,https://robinpayot.com/,200,2502,4,1,545476,2,7537,555515,2,0,1,en,sim,nao,nao,three.js; webgl (uso direto); pixi.js; GSAP; Vue,,0,2026-12-18T20:15Z,
+https://messenger.abeto.co/,https://messenger.abeto.co/,200,799,3,0,512414,1,384,513597,0,0,0,en,nao,nao,nao,three.js; webgl (uso direto); webgpu; Svelte,r180,0,2026-12-18T20:15Z,
+https://lusion.co/,https://lusion.co/,200,8202,2,1,508849,1,14671,531722,0,0,3,en,sim,nao,nao,three.js; webgl (uso direto); Astro,r158,0,2026-12-18T20:15Z,
+https://stars.chromeexperiments.com/,https://stars.chromeexperiments.com/,200,3322,37,3,275640,3,7215,286177,1,0,0,en,sim,nao,nao,three.js; webgl (uso direto); jQuery,,0,2026-12-18T20:15Z,
+https://www.endurosat.com/space-service/,https://www.endurosat.com/space-service/,200,29371,18,16,906008,6,113549,1048928,44,0,1,en-US,sim,sim,sim,three.js; webgl (uso direto); GSAP; lenis; Vite; jQuery; WordPress,,0,2026-12-18T20:15Z,
+https://eyes.nasa.gov/apps/solar-system/,https://eyes.nasa.gov/apps/solar-system/,200,1158,6,0,1037477,3,45945,1084580,0,0,0,en,sim,nao,nao,three.js; WordPress,,0,2026-12-18T20:16Z,
+https://os.henryheffernan.com/,https://os.henryheffernan.com/,200,721,2,2,313849,3,12355,326925,0,0,0,en,sim,sim,sim,three.js; webgl (uso direto); React; Tailwind,,0,2026-12-18T20:24Z,
+https://eyes.nasa.gov/apps/asteroids/,https://eyes.nasa.gov/apps/asteroids/,200,2126,4,1,825163,2,33699,860988,0,0,0,en,sim,nao,nao,three.js,,0,2026-12-18T20:25Z,

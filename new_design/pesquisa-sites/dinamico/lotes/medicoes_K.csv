@@ -1,0 +1,8 @@
+url,url_final,http,bytes_html,n_scripts_externos,n_scripts_inline,bytes_js,n_css_externo,bytes_css,bytes_html_js_css,n_img,img_sem_alt,canvas_no_html,lang,viewport,noscript,reduced_motion,bibliotecas,three_revision,recursos_com_falha,data_medicao,observacao
+https://kapelinski.dev/pesquisa?lang=en,https://kapelinski.dev/pesquisa?lang=en,200,1197,16,1,248375,2,25659,275231,0,0,0,en,sim,sim,sim,,,0,2026-12-18T20:16Z,
+https://kapelinski.dev/pesquisa?lang=pt,https://kapelinski.dev/pesquisa?lang=pt,200,1197,16,1,248375,2,25659,275231,0,0,0,en,sim,sim,sim,,,0,2026-12-18T20:16Z,
+https://kapelinski.dev/pesquisa?lang=es,https://kapelinski.dev/pesquisa?lang=es,200,1197,16,1,248375,2,25659,275231,0,0,0,en,sim,sim,sim,,,0,2026-12-18T20:16Z,
+https://kapelinski.dev/,https://kapelinski.dev/,200,1234,17,1,328326,2,25659,355219,0,0,0,en,sim,sim,sim,,,0,2026-12-18T20:16Z,
+https://kapelinski.dev/projetos.html,https://kapelinski.dev/projetos,200,1201,17,1,278636,2,25659,305496,0,0,0,en,sim,sim,sim,,,0,2026-12-18T20:16Z,
+https://kapelinski.dev/producao.html,https://kapelinski.dev/producao,200,1269,17,1,278645,2,25659,305573,0,0,0,en,sim,sim,sim,,,0,2026-12-18T20:17Z,
+https://kapelinski.dev/sobre.html,https://kapelinski.dev/sobre,200,1188,18,1,300149,2,25659,326996,0,0,0,en,sim,sim,sim,,,0,2026-12-18T20:17Z,
