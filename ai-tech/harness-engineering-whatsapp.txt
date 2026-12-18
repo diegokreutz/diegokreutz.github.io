@@ -1,8 +1,8 @@
 🤖 *Harness engineering: o modelo propõe, o ambiente verifica e decide*
 
-Compartilho um resultado parcial dos projetos da disciplina de *Laboratório de IA Aplicada (LIAA)*: um guia didático e interativo sobre _harness engineering_, que nasceu das práticas e atividades que estamos desenvolvendo em aula.
+Compartilho um guia didático e interativo sobre _harness engineering_. Tudo começou com o vídeo do Diego Santos, algo discutido em aula e extra-classe, um resultado parcial de um projeto da disciplina de *Laboratório de IA Aplicada (LIAA)*. A partir dele nasceu o guia, que se apoia em parte no que vimos na disciplina e depois incorporou outros conteúdos, exemplos e sugestões.
 
-💡 *A ideia central:* Cursor, Claude Code e Codex podem usar o mesmo modelo de IA e entregar resultados muito diferentes. O que muda é o *harness*, tudo o que fica em volta do modelo: instruções, skills, ferramentas, memória, permissões, testes e verificadores. Pedir não é garantir; quem garante é o ambiente.
+💡 *A ideia central:* Cursor, Claude Code e Codex podem usar o mesmo modelo de IA e entregar resultados muito diferentes. O que muda é o *harness*, tudo o que fica em volta do modelo: instruções, skills, ferramentas, memória, permissões, testes e verificadores. Pedir não é garantir; quem garante (ou tenta garantir) é o ambiente.
 
 📌 *O que você encontra na página:*
 • As três camadas (modelo, harness da ferramenta e o seu harness) e o loop que todo agente de código executa
@@ -13,8 +13,8 @@ Compartilho um resultado parcial dos projetos da disciplina de *Laboratório de 
 • *Mão na massa:* um mini-harness completo em 15 minutos, só com Node.js, para baixar, rodar e quebrar de propósito
 • Seis erros comuns, quiz que aponta o que revisar e uma apresentação animada em 3D levando o harness para além do código, inclusive para o ensino
 
-🎓 É um retrato do que a LIAA busca: usar IA com método, transformando cada erro em uma trava permanente e cada regra em algo verificável.
+🎓 A proposta conversa com o que buscamos na LIAA: usar IA com método, transformando cada erro em uma trava permanente e cada regra em algo verificável.
 
 🔗 https://diegokreutz.github.io/ai-tech/harness-engineering.html
 
-O guia parte da série em vídeo de Diego Santos, resultado direto de um projeto da disciplina LIAA. Parabéns pelo excelente trabalho! Comentários e sugestões são muito bem-vindos! 🚀
+Parabéns ao Diego Santos pelo excelente vídeo, que deu origem a tudo isso! Comentários e sugestões são muito bem-vindos! 🚀
