@@ -367,6 +367,35 @@ a:hover {
   text-decoration-color: currentcolor;
 }
 
+/* About in the hero panel: same frame as "Now", tighter rhythm */
+.hero__about .about__text,
+.hero__about .about__note {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.hero__about .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin: 1.25rem 0;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.hero__about .stat__num {
+  font-size: 1.6rem;
+}
+
+.hero__about .stat__label {
+  font-size: 0.9rem;
+}
+
+/* "Now" as a regular section below the research lines */
+.section .now__list {
+  max-width: var(--measure);
+}
+
 /* Research lines: four doors into the work, each with its evidence */
 .research {
   padding-block: clamp(3rem, 8vh, 5rem);
@@ -737,6 +766,14 @@ main {
   font-size: 0.85rem;
 }
 
+/* Defense or qualifying-exam date on student cards */
+.card__banca {
+  margin: -0.2rem 0 0.6rem;
+  font-family: var(--font-wide);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .card__desc {
   flex: 1;
   margin: 0 0 0.75rem;
@@ -846,4 +883,15 @@ main {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Inner pages: the opening section sits right under the top bar */
+.page-intro {
+  border-top: 0;
+}
+
+/* Author line on the papers page */
+.pub__authors {
+  color: var(--muted);
+  font-size: 0.95rem;
 }
