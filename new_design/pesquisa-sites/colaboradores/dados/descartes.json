@@ -1,0 +1,116 @@
+[
+ {
+  "titulo": "MH-100K-Dataset",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "The Kiss Principle In Software-Defined Networking: A Framework For Secure Communications - Dkreutz Data",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": "The KISS Principle in Software-Defined Networking: A Framework for Secure Communications"
+ },
+ {
+  "titulo": "IoT-Zoo: Labeled IoT Network Flow Dataset",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "IoT-Zoo Network Traffic 8 hour capture",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "Cryptographic artifact dataset for \"CryptoCensus: Cryptographic Posture and Post-Quantum Readiness of Docker Hub\"",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "A Uniform Random-Sample Security Measurement of Docker Hub Images (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "A Uniform Random-Sample Security Measurement of Docker Hub Images"
+ },
+ {
+  "titulo": "Per-image scanner reports for \"A Multi-Scanner Census of the Linux Operating-System Base Images of Docker Hub\"",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "Not All 4-bit Quantizers Are Equal: Deployment-Time Mitigation of PII Leakage in Fine-Tuned Small Language Models (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "Not All 4-bit Quantizers Are Equal: Deployment-Time Mitigation of PII Leakage in Fine-Tuned Small Language Models"
+ },
+ {
+  "titulo": "Baseline snapshot database for \"A Uniform Random-Sample Security Measurement of Docker Hub Images\"",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "A Multi-Scanner Census of the Linux Operating-System Base Images of Docker Hub (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "A Multi-Scanner Census of the Linux Operating-System Base Images of Docker Hub"
+ },
+ {
+  "titulo": "AdminForge: Declarative Privileged-Identity Management for Linux Server Fleets (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "AdminForge: Declarative Privileged-Identity Management for Linux Server Fleets"
+ },
+ {
+  "titulo": "Fine-tuned and AWQ-quantized checkpoints for \"Not All 4-bit Quantizers Are Equal\"",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "ZeroLINC: Training-Free Local Classification of Security Incident Reports (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "ZeroLINC: Training-Free Local Classification of Security Incident Reports"
+ },
+ {
+  "titulo": "RAGtrap: Source Revocation and Indexed Provenance Lookup for Poisoned RAG Corpora (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "RAGtrap: Source Revocation and Indexed Provenance Lookup for Poisoned RAG Corpora"
+ },
+ {
+  "titulo": "CryptoCensus: Cryptographic Posture and Post-Quantum Readiness of Docker Hub (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "CryptoCensus: Cryptographic Posture and Post-Quantum Readiness of Docker Hub"
+ },
+ {
+  "titulo": "PixGuard-Sim: A Deadline-Aware Testbed for Pix Fraud Detectors (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "PixGuard-Sim: A Deadline-Aware Testbed for Pix Fraud Detectors"
+ },
+ {
+  "titulo": "Context-Aware SIEM Rule Generation with LLMs: When Site Profiles Are Not Enough (research artifact)",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": "Context-Aware SIEM Rule Generation with LLMs: When Site Profiles Are Not Enough"
+ },
+ {
+  "titulo": "BlockWitness",
+  "tipo": "software",
+  "motivo": "artefato",
+  "de": ""
+ },
+ {
+  "titulo": "BankPairs-BR: Generating Paired Benign and Harmful Messages for Testing Guardrails (research artifact)",
+  "tipo": "dataset",
+  "motivo": "artefato",
+  "de": "BankPairs-BR: Generating Paired Benign and Harmful Messages for Testing Guardrails"
+ }
+]

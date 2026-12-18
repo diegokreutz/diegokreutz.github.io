@@ -1,0 +1,165 @@
+[
+ {
+  "indice": 43,
+  "titulo": "Security-Enhanced Traffic Engineering Frameworks Against DDoS Attacks on Massive Data Flows in Software-Defined Infrastructures",
+  "ano": 2026,
+  "veiculo": "",
+  "autores_atuais": [
+   "J Lawson",
+   "D Kreutz",
+   "H Kim",
+   "S Bera",
+   "K Benzekki",
+   "G Denker",
+   "P Serrano"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:yqoGN6RLRZoC"
+ },
+ {
+  "indice": 47,
+  "titulo": "Topology-Aware Traffic Engineering Using Graph Neural Networks for Massive Graph Processing Workloads in Distributed Systems",
+  "ano": 2026,
+  "veiculo": "",
+  "autores_atuais": [
+   "P Bradford",
+   "D Kreutz",
+   "N Feamster",
+   "S Bera",
+   "K Benzekki",
+   "C Giannelli"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:r_AWSJRzSzQC"
+ },
+ {
+  "indice": 100,
+  "titulo": "IV Seminário dos Grandes Desafios da Computação no Brasil: Trabalhos Apresentados",
+  "ano": 2024,
+  "veiculo": "",
+  "autores_atuais": [
+   "AL de Medeiros Santos",
+   "FR Wagner",
+   "GL Ramalho",
+   "FG Cozman",
+   "SM Peres"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:1lhNe0rCu4AC"
+ },
+ {
+  "indice": 136,
+  "titulo": "The Impact of NFV and SDN Integration on Dynamic Resource Orchestration in Multi-Tenant Cloud Data Centers",
+  "ano": 2023,
+  "veiculo": "",
+  "autores_atuais": [
+   "D Snowden",
+   "D Kreutz",
+   "H Kim",
+   "S Bera",
+   "K Benzekki",
+   "Z Qin",
+   "CJ Bernardos"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:Ehil0879vHcC"
+ },
+ {
+  "indice": 156,
+  "titulo": "Uma análise de métodos de seleção de características aplicados à detecção de malwares android",
+  "ano": 2022,
+  "veiculo": "Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais … ",
+  "autores_atuais": [
+   "T Soares",
+   "D Kreutz",
+   "V Rocha",
+   "E Costa",
+   "L Leao",
+   "J Pontes",
+   "J Assolin"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:kzcrU_BdoSEC"
+ },
+ {
+  "indice": 224,
+  "titulo": "Trustworthy and resilient authentication service architectures",
+  "ano": 2014,
+  "veiculo": "SecFuNet. eu, Tech. Rep ",
+  "autores_atuais": [
+   "H Niedermayer",
+   "D Kreutz",
+   "E Feitosa",
+   "O Malichevskyy",
+   "A Bessani",
+   "J Fraga"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:vV6vV6tmYwMC"
+ },
+ {
+  "indice": 235,
+  "titulo": "Avaliação e Implantação de um Sistema de Abertura de Chamados para a Universidade Federal do Pampa",
+  "ano": 2011,
+  "veiculo": "ANEXO V–ARTIGOS PUBLICADOS, 14 ",
+  "autores_atuais": [
+   "AM Floriano",
+   "MVF Furtado",
+   "P da Silva",
+   "SAMBJ Ribeiro",
+   "AAV Cardoso"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:NaGl4SEjCO4C"
+ },
+ {
+  "indice": 277,
+  "titulo": "Introduçaoa Vulnerabilidades e Ataques em Blockchains e Criptomoedas",
+  "ano": null,
+  "veiculo": "",
+  "autores_atuais": [
+   "D Kreutz",
+   "R Mansilha",
+   "IF Capeletti",
+   "LC Tschiedel",
+   "V Nunez",
+   "L Vargas"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:KUbvn5osdkgC"
+ },
+ {
+  "indice": 279,
+  "titulo": "IoTEdu: Plataforma Integrada para Gestao, Monitoramento e Resposta a Incidentes em Redes WiFi IoT nas IFES",
+  "ano": null,
+  "veiculo": "",
+  "autores_atuais": [
+   "J Assolin",
+   "M Ciocca",
+   "E Carricio",
+   "D Kreutz",
+   "SE Quincozes",
+   "A Diniz"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:48xauSegjOkC"
+ },
+ {
+  "indice": 282,
+  "titulo": "SLO-SISTEMA DE LICITAÇÕES ONLINE",
+  "ano": null,
+  "veiculo": "ANEXO V–ARTIGOS PUBLICADOS, 25 , 0",
+  "autores_atuais": [
+   "ÉO Rizzatti",
+   "P da Silva Ribeiro",
+   "SA Martini",
+   "B Junior",
+   "KM Labrêa"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:fPk4N6BV_jEC"
+ },
+ {
+  "indice": 283,
+  "titulo": "Sistema online de publicação e acompanhamento de licitações para órgãos públicos brasileiros: um estudo de caso",
+  "ano": null,
+  "veiculo": "",
+  "autores_atuais": [
+   "P da Silva Ribeiro",
+   "SAMB Júnior",
+   "É de Oliveira Rizzatti",
+   "KM Labrêa"
+  ],
+  "url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:W7OEmFMy1HYC"
+ }
+]

@@ -1,0 +1,352 @@
+{
+ "fundir": [
+  [
+   "=Software-Defined Networking: A Comprehensive Survey",
+   "=Software-Defined Networking"
+  ],
+  [
+   "=Software-Defined Networking: A Comprehensive Survey",
+   "Point of View: Automating Analytical Homework"
+  ],
+  [
+   "=Software-Defined Networking: A Comprehensive Survey",
+   "By J. Kim, A. Paul"
+  ],
+  [
+   "AttackZoo: A Reproducible Testbed for Attack Execution",
+   "AttackZoo: A Reproducible Testbed for the Execution"
+  ],
+  [
+   "IoTEdu Core: Multi-IDS Correlation",
+   "IoTEdu Core: Automated Intrusion Detection"
+  ],
+  [
+   "MulitaMiner: A Multi-Version Evaluation",
+   "MulitaMiner: Transforming Heterogeneous"
+  ],
+  [
+   "dsm2cli: An Observable Pipeline",
+   "dsm2cli : A Verifiable"
+  ],
+  [
+   "MH-1M: A 1.34 Million-Sample Multi-Feature",
+   "MH-1M: A 1.34 million-sample comprehensive"
+  ],
+  [
+   "The KISS Principle in Software-Defined Networking: A Framework",
+   "The KISS principle in software-defined networking: an architecture"
+  ],
+  [
+   "On the Road to the Softwarization of Networking",
+   "Software-Defined Networks: On The Road To The Softwarization"
+  ],
+  [
+   "Detecção de Malwares Android: reprodução da seleção de caracterı́sticas",
+   "Detecçao de Malwares Android: reproduç ao"
+  ],
+  [
+   "FLEXVAPS: A VIRTUAL APPLIANCE",
+   "FLEXVAPS: UM SISTEMA"
+  ],
+  [
+   "Sec-Mon: Uma Arquitetura para Monitora",
+   "Sec-mon: An architecture for monitoring"
+  ]
+ ],
+ "excluir": [
+  "EVENTO 2–IX SIMPÓSIO DE INFORMÁTICA DA REGIÃO CENTRO"
+ ],
+ "sem_coautoria": [
+  "Minicursos do XXIV Simpósio Brasileiro",
+  "IV Seminário dos Grandes Desafios",
+  "=Apresentação e Organização"
+ ],
+ "suspeitos": [
+  "Security-Enhanced Traffic Engineering Frameworks Against DDoS",
+  "Topology-Aware Traffic Engineering Using Graph Neural Networks",
+  "The Impact of NFV and SDN Integration on Dynamic Resource Orchestration"
+ ],
+ "ano": {
+  "BankPairs-BR": 2026,
+  "Reading the Verdict Instead of Writing It": 2026
+ },
+ "limpar_titulo": [
+  "^[a-z]\\) Artigo \\d+\\s*-\\s*"
+ ],
+ "unir_nomes": [
+  [
+   "Angelo Gaspar",
+   "Angelo Gaspar Diniz Nogueira"
+  ],
+  [
+   "Lucas Vilanova",
+   "Lucas Vilanova Barcellos"
+  ],
+  [
+   "Joner Mello",
+   "Joner de Mello Assolin"
+  ],
+  [
+   "Tadeu Januario",
+   "Tadeu Jenuario"
+  ],
+  [
+   "R Fernandes",
+   "Rafael Fernandes"
+  ],
+  [
+   "P da Silva",
+   "P da Silva Ribeiro"
+  ],
+  [
+   "Nicolas Neves",
+   "Nicolas Gustavo"
+  ],
+  [
+   "Nicolas Neves",
+   "Nicolas Pinto"
+  ],
+  [
+   "G Neri",
+   "Guilherme Sa"
+  ],
+  [
+   "Bisso, Rodrigo",
+   "Rodrigo Machado"
+  ],
+  [
+   "Emanuel Carricio",
+   "Emanuel Ferreira"
+  ],
+  [
+   "SAMB Júnior",
+   "Sergio Antonio Martini Bortolin Junior"
+  ]
+ ],
+ "correcoes_pesquisa": {
+  "C089": {
+   "situacao": "in memoriam",
+   "confirmado": true,
+   "confianca": "alta",
+   "cidade": "",
+   "estado": "",
+   "pais": "",
+   "instituicao_atual": "",
+   "ultima_afiliacao_conhecida": "Universidade Federal do Pampa (UNIPAMPA), Alegrete",
+   "observacoes": "Falecida; a UNIPAMPA prestou homenagem póstuma em 2017 (auditório com o nome dela). Não aparece no mapa de localização atual."
+  },
+  "C042": {
+   "estado": "Nova Gales do Sul"
+  },
+  "C103": {
+   "nome_canonico": "Rodrigo Bisso Machado",
+   "observacoes": "Nome completo confirmado pelo OpenAlex (Rodrigo Bisso Machado). Assina como \"Rodrigo Machado\" na versão de 2019 (ERRC) e como \"Rodrigo Bisso\" na versão estendida de 2020 (REABTIC) do mesmo artigo; as duas formas foram unidas. Paradeiro atual não confirmado."
+  },
+  "C136": {
+   "nome_canonico": "Rodrigo Bisso Machado",
+   "observacoes": "Nome completo confirmado pelo OpenAlex (Rodrigo Bisso Machado). Assina como \"Rodrigo Machado\" na versão de 2019 (ERRC) e como \"Rodrigo Bisso\" na versão estendida de 2020 (REABTIC) do mesmo artigo; as duas formas foram unidas. Paradeiro atual não confirmado."
+  },
+  "C074": {
+   "nome_canonico": "Nicolas Gustavo Neves Pinto",
+   "observacoes": "Nome completo provável (convênio do projeto Malware Hunter na UFAM), não confirmado; as formas \"Nicolas Neves\", \"Nicolas Gustavo\" e \"Nicolas Pinto\" foram unidas por aparecerem nos mesmos trabalhos do grupo. O perfil OpenAlex A5064147123 mistura homônimos. Paradeiro atual desconhecido."
+  },
+  "C235": {
+   "nome_canonico": "Nicolas Gustavo Neves Pinto",
+   "observacoes": "Nome completo provável (convênio do projeto Malware Hunter na UFAM), não confirmado; as formas \"Nicolas Neves\", \"Nicolas Gustavo\" e \"Nicolas Pinto\" foram unidas por aparecerem nos mesmos trabalhos do grupo. O perfil OpenAlex A5064147123 mistura homônimos. Paradeiro atual desconhecido."
+  },
+  "C236": {
+   "nome_canonico": "Nicolas Gustavo Neves Pinto",
+   "observacoes": "Nome completo provável (convênio do projeto Malware Hunter na UFAM), não confirmado; as formas \"Nicolas Neves\", \"Nicolas Gustavo\" e \"Nicolas Pinto\" foram unidas por aparecerem nos mesmos trabalhos do grupo. O perfil OpenAlex A5064147123 mistura homônimos. Paradeiro atual desconhecido."
+  }
+ },
+ "autores": {
+  "Uma análise de métodos de seleção de características aplicados": [
+   "Tainá Soares",
+   "Diego Kreutz",
+   "Vanderson Rocha",
+   "Estevão Costa",
+   "Luiza Leão",
+   "Jonas Pontes",
+   "Joner Assolin",
+   "Gustavo Rodrigues",
+   "Eduardo Feitosa"
+  ],
+  "Avaliação e Implantação de um Sistema de Abertura de Chamados": [
+   "Amarílio Motta Floriano",
+   "Márcio Vinissius Fernandes Furtado",
+   "Patric da Silva Ribeiro",
+   "Sergio Antonio Martini Bortolin Junior",
+   "Alex Adair Vargas Cardoso",
+   "Yusef Mahatma Henchenski Gidrão",
+   "Diego Kreutz"
+  ],
+  "Introdução a Vulnerabilidades e Ataques em Blockchains": [
+   "Diego Kreutz",
+   "Rodrigo Mansilha",
+   "Igor Ferrazza Capeletti",
+   "Laura Caroline Tschiedel",
+   "Vinicius Nunez",
+   "Luciano Vargas",
+   "Roben Lunardi",
+   "Claudio Schepke"
+  ],
+  "IoTEdu: Plataforma Integrada para Gestão": [
+   "Joner Assolin",
+   "Matheus Ciocca",
+   "Emanuel Carricio",
+   "Diego Kreutz",
+   "Silvio E. Quincozes",
+   "Angelo Diniz",
+   "Canofre Santos",
+   "Roberto Rosa dos Santos",
+   "Rui de Quadros Ribeiro"
+  ],
+  "SLO: Sistema de Licitações Online": [
+   "Émerson Oliveira Rizzatti",
+   "Patric da Silva Ribeiro",
+   "Sérgio Antônio Martini Bortolin Junior",
+   "Kim Mansilha Labrêa",
+   "Diego Kreutz"
+  ],
+  "Sistema online de publicação e acompanhamento de licitações": [
+   "Patric da Silva Ribeiro",
+   "Sérgio A. M. Bortolin Júnior",
+   "Émerson de Oliveira Rizzatti",
+   "Kim Mansilha Labrêa",
+   "Diego Kreutz"
+  ]
+ },
+ "corrigir_texto": {
+  "ı́": "í",
+  "ı": "í",
+  "—": ": ",
+  "V–A": "V, A",
+  "Investigaçao o do impacto de frameworks de desenvolvimentode software": "Investigação do impacto de frameworks de desenvolvimento de software",
+  "Monitorao e Controle de Acordos de Nveis de Servio Voltados Segurana": "Monitoração e Controle de Acordos de Níveis de Serviço Voltados à Segurança",
+  "Gerlncia e Operao": "Gerência e Operação",
+  "Instalaçao e Manutençao": "Instalação e Manutenção",
+  "Comunicaçao": "Comunicação",
+  "Implementaçao e Utilizaçao": "Implementação e Utilização",
+  "Administraçao": "Administração",
+  "Introduçao a Blockchain: Visao Geral": "Introdução a Blockchain: Visão Geral",
+  "Introduçaoa Vulnerabilidades": "Introdução a Vulnerabilidades",
+  "Gestao": "Gestão",
+  "SLO-SISTEMA DE LICITAÇÕES ONLINE": "SLO: Sistema de Licitações Online",
+  "Regiao": "Região",
+  "Ciênica": "Ciência"
+ },
+ "pesquisa_extra": [
+  {
+   "id": "C267",
+   "variantes": [
+    "Sérgio Antônio Martini Bortolin Junior",
+    "Sergio Antonio Martini Bortolin Junior",
+    "Sérgio A. M. Bortolin Júnior"
+   ],
+   "nome_canonico": "Sérgio Antônio Martini Bortolin Junior",
+   "instituicao_atual": "",
+   "cargo": "",
+   "cidade": "",
+   "estado": "",
+   "pais": "",
+   "situacao": "desconhecido",
+   "confirmado": false,
+   "confianca": "baixa",
+   "ano_evidencia": 2011,
+   "evidencia_url": "https://sites.unipampa.edu.br/dtic/files/2023/06/unipampa-ntic-pdtic-anexo-v-artigos-publicados-2011.pdf",
+   "evidencia_resumo": "Coautoria em artigos de 2010 e 2011 listados no anexo V do PDTIC da UNIPAMPA.",
+   "ultima_afiliacao_conhecida": "Núcleo de Tecnologia da Informação e Comunicação (NTIC) da UNIPAMPA",
+   "ano_ultima_afiliacao": 2011,
+   "afiliacao_na_epoca": "Núcleo de Tecnologia da Informação e Comunicação (NTIC) da UNIPAMPA (2010-2011)",
+   "observacoes": "Nome completo confirmado nos PDFs do anexo V do PDTIC 2011 (o Google Scholar o havia fundido com Patric da Silva Ribeiro como \"SAMBJ Ribeiro\"). Paradeiro atual não pesquisado (cota de buscas esgotada)."
+  },
+  {
+   "id": "C219",
+   "variantes": [
+    "Márcio Vinissius Fernandes Furtado"
+   ],
+   "nome_canonico": "Márcio Vinissius Fernandes Furtado",
+   "instituicao_atual": "",
+   "cargo": "",
+   "cidade": "",
+   "estado": "",
+   "pais": "",
+   "situacao": "desconhecido",
+   "confirmado": false,
+   "confianca": "baixa",
+   "ano_evidencia": 2011,
+   "evidencia_url": "https://sites.unipampa.edu.br/dtic/files/2023/06/unipampa-ntic-pdtic-anexo-v-artigos-publicados-2011.pdf",
+   "evidencia_resumo": "Coautoria em artigos de 2010 e 2011 listados no anexo V do PDTIC da UNIPAMPA.",
+   "ultima_afiliacao_conhecida": "Núcleo de Tecnologia da Informação e Comunicação (NTIC) da UNIPAMPA",
+   "ano_ultima_afiliacao": 2011,
+   "afiliacao_na_epoca": "Núcleo de Tecnologia da Informação e Comunicação (NTIC) da UNIPAMPA (2011)",
+   "observacoes": "Não pesquisado na web (cota de buscas esgotada); só a afiliação da época é conhecida."
+  },
+  {
+   "id": "X01",
+   "variantes": [
+    "Yusef Mahatma Henchenski Gidrão"
+   ],
+   "nome_canonico": "Yusef Mahatma Henchenski Gidrão",
+   "instituicao_atual": "",
+   "cargo": "",
+   "cidade": "",
+   "estado": "",
+   "pais": "",
+   "situacao": "desconhecido",
+   "confirmado": false,
+   "confianca": "baixa",
+   "ano_evidencia": 2011,
+   "evidencia_url": "https://sites.unipampa.edu.br/dtic/files/2023/06/unipampa-ntic-pdtic-anexo-v-artigos-publicados-2011.pdf",
+   "evidencia_resumo": "Coautoria em artigos de 2010 e 2011 listados no anexo V do PDTIC da UNIPAMPA.",
+   "ultima_afiliacao_conhecida": "Núcleo de Tecnologia da Informação e Comunicação (NTIC) da UNIPAMPA",
+   "ano_ultima_afiliacao": 2011,
+   "afiliacao_na_epoca": "Núcleo de Tecnologia da Informação e Comunicação (NTIC) da UNIPAMPA (2011)",
+   "observacoes": "Não pesquisado na web (cota de buscas esgotada); só a afiliação da época é conhecida."
+  },
+  {
+   "id": "X02",
+   "variantes": [
+    "Canofre Santos"
+   ],
+   "nome_canonico": "Canofre Santos",
+   "instituicao_atual": "Universidade Federal do Pampa (UNIPAMPA), Campus Alegrete",
+   "cargo": "servidor (e-mail institucional de servidor, não de aluno)",
+   "cidade": "Alegrete",
+   "estado": "RS",
+   "pais": "Brasil",
+   "situacao": "academia",
+   "confirmado": true,
+   "confianca": "alta",
+   "ano_evidencia": 2026,
+   "evidencia_url": "https://iotedu.org/papers/2026-wticifes-iotedu.pdf",
+   "evidencia_resumo": "Artigo do WTICIFES 2026 com afiliação UNIPAMPA e e-mail institucional @unipampa.edu.br.",
+   "ultima_afiliacao_conhecida": "Universidade Federal do Pampa (UNIPAMPA)",
+   "ano_ultima_afiliacao": 2026,
+   "afiliacao_na_epoca": "UNIPAMPA (2026)",
+   "observacoes": "Cargo exato não verificado; a plataforma IoTEdu está em implantação no campus Alegrete."
+  },
+  {
+   "id": "X03",
+   "variantes": [
+    "Roberto Rosa dos Santos"
+   ],
+   "nome_canonico": "Roberto Rosa dos Santos",
+   "instituicao_atual": "Universidade Federal de Ciências da Saúde de Porto Alegre (UFCSPA)",
+   "cargo": "",
+   "cidade": "Porto Alegre",
+   "estado": "RS",
+   "pais": "Brasil",
+   "situacao": "academia",
+   "confirmado": true,
+   "confianca": "alta",
+   "ano_evidencia": 2026,
+   "evidencia_url": "https://iotedu.org/papers/2026-wticifes-iotedu.pdf",
+   "evidencia_resumo": "Artigo do WTICIFES 2026 com afiliação UFCSPA e e-mail institucional @ufcspa.edu.br.",
+   "ultima_afiliacao_conhecida": "Universidade Federal de Ciências da Saúde de Porto Alegre (UFCSPA)",
+   "ano_ultima_afiliacao": 2026,
+   "afiliacao_na_epoca": "UFCSPA (2026)",
+   "observacoes": "Cargo não verificado."
+  }
+ ]
+}

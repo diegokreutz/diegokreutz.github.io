@@ -1,0 +1,792 @@
+[
+ {
+  "id": "C010",
+  "nome": "Rodrigo Da Rosa Righi",
+  "variantes": [
+   "R Righi",
+   "R da Rosa Righi",
+   "RR Righi",
+   "Rodrigo Da Rosa Righi",
+   "Rodrigo Righi",
+   "Rodrigo da Rosa Righi"
+  ],
+  "n_publicacoes_com_diego": 18,
+  "anos": [
+   2003,
+   2026
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade do Vale do Rio dos Sinos (2014-2026)",
+   "Universidade Federal do Rio Grande do Sul (2003)"
+  ],
+  "openalex": [
+   {
+    "id": "A5008805433",
+    "nome_oa": "Rodrigo da Rosa Righi",
+    "orcid_oa": "0000-0001-5080-7660",
+    "last_known_institutions_oa": [
+     "Universidade do Vale do Rio dos Sinos (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0001-5080-7660"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "None | Comportamento da Comunicaçao em Ambientes Heterogêneos | ",
+   "None | Comunicação eficiente entre computadores utilizando VIA (Virtual Interface Architecture) | Laboratório 2, 1 , 0",
+   "None | Definição de Métricas para Acordos Sec-SLA em Conformidade com as Normas Internacionais de Segurança | ",
+   "None | Proposta de uma Infraestrutura para Auxiliar no Controle de Ataques em Sistemas Interconectados | "
+  ]
+ },
+ {
+  "id": "C021",
+  "nome": "Guilherme Siqueira",
+  "variantes": [
+   "Guilherme Siqueira",
+   "Siqueira, Guilherme"
+  ],
+  "n_publicacoes_com_diego": 9,
+  "anos": [
+   2021,
+   2025
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2021-2025)"
+  ],
+  "openalex": [
+   {
+    "id": "A5065114099",
+    "nome_oa": "Guilherme Siqueira",
+    "orcid_oa": "0000-0002-8621-0660",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0002-8621-0660"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2021 | Detecção de Malwares Android: Levantamento Empírico da Disponibilidade e da Atualização das Fontes de Dados | Escola Regional de Redes de Computadores (ERRC)",
+   "2021 | Detecção de Malwares Android: datasets e reprodutibilidade | Escola Regional de Redes de Computadores (ERRC)",
+   "2021 | Permissões Android para Detecção de Malwares: Um Estudo Preliminar | Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "2021 | QuickAutoML: Uma ferramenta para treinamento automatizado de modelos de aprendizado de máquina | Escola Regional de Redes de Computadores (ERRC)"
+  ]
+ },
+ {
+  "id": "C032",
+  "nome": "Henrique Fan da Silva",
+  "variantes": [
+   "Henrique F. da Silva",
+   "Henrique Fan",
+   "Henrique Fan da Silva"
+  ],
+  "n_publicacoes_com_diego": 7,
+  "anos": [
+   2025,
+   2026
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2025-2026)"
+  ],
+  "openalex": [
+   {
+    "id": "A5118659249",
+    "nome_oa": "Henrique Fan",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   },
+   {
+    "id": "A5144386010",
+    "nome_oa": "Henrique F. da Silva",
+    "orcid_oa": "0009-0002-9033-2633",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0009-0002-9033-2633"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2025 | Assessing the Impact of Post-Quantum Digital Signature Algorithms on Blockchains | IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",
+   "2025 | Smart Agro RAF API | Escola Regional de Engenharia de Software (ERES)",
+   "2025 | Smart Contracts para Rastreamento da Agricultura Familiar | Workshop em Blockchain: Teoria, Tecnologias e Aplicações (WBlockchain), 112-125 ",
+   "2025 | Uma Interface Web 3.0 Amigável para Rastreabilidade de Produtos da Agricultura Familiar Usando Contratos Inteligentes | Escola Regional de Engenharia de Software (ERES)"
+  ]
+ },
+ {
+  "id": "C043",
+  "nome": "Jonas Pontes",
+  "variantes": [
+   "J Pontes",
+   "Jonas Pontes"
+  ],
+  "n_publicacoes_com_diego": 6,
+  "anos": [
+   2021,
+   2023
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Amazonas (2021-2022)",
+   "Nello Carrara Institute of Applied Physics (2023)"
+  ],
+  "openalex": [
+   {
+    "id": "A5082879871",
+    "nome_oa": "Jonas Pontes",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Nello Carrara Institute of Applied Physics (IT)"
+    ]
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2022 | Avaliação de Métodos de Classificação baseados em Regras de Associação para Detecção de Malwares Android | Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "2022 | Uma análise de métodos de seleção de características aplicados à detecção de malwares android | Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais … ",
+   "2021 | Detecção de Malwares Android: datasets e reprodutibilidade | Escola Regional de Redes de Computadores (ERRC)",
+   "2021 | Ferramentas de extração de características para análise estática de aplicativos Android | Escola Regional de Redes de Computadores (ERRC)"
+  ]
+ },
+ {
+  "id": "C054",
+  "nome": "Gefté Alcantara de Almeida",
+  "variantes": [
+   "Gefte Almeida",
+   "Gefté Alcantara de Almeida",
+   "Gefté Almeida"
+  ],
+  "n_publicacoes_com_diego": 5,
+  "anos": [
+   2025,
+   2026
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2025-2026)"
+  ],
+  "openalex": [
+   {
+    "id": "A5121105381",
+    "nome_oa": "Gefté Alcantara de Almeida",
+    "orcid_oa": "0009-0009-3354-3785",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0009-0009-3354-3785"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2026 | dsm2cli: An Observable Pipeline for Translating Network Intents into Multivendor CLI with Independent Semantic Assessment | Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos (SBRC)",
+   "2025 | LLMs e Engenharia de Prompt para Classificação Automatizada de Incidentes em SOCs | Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "2025 | On-Premise SLMs vs. Commercial LLMs: Prompt Engineering and Incident Classification in SOCs and CSIRTs | Escola Regional de Redes de Computadores (ERRC)",
+   "2025 | Temperature in SLMs: Impact on Incident Categorization in On-Premises Environments | Escola Regional de Redes de Computadores (ERRC)"
+  ]
+ },
+ {
+  "id": "C065",
+  "nome": "Daniel Temp",
+  "variantes": [
+   "Daniel Temp"
+  ],
+  "n_publicacoes_com_diego": 4,
+  "anos": [
+   2019,
+   2020
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2019-2020)",
+   "Instituto Federal Farroupilha (2019-2020)"
+  ],
+  "openalex": [
+   {
+    "id": "A5083104834",
+    "nome_oa": "Daniel Chaves Temp",
+    "orcid_oa": "0000-0002-9724-1331",
+    "last_known_institutions_oa": [
+     "Instituto Federal Farroupilha (BR)",
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0002-9724-1331"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2020 | Sistema para Autenticação entre Clientes, Técnicos e ISPs | Escola Regional de Redes de Computadores (ERRC)",
+   "2020 | Uma Análise da Utilização de HTTPS no Brasil | Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos (SBRC … ",
+   "2020 | Viralização de Questionários Online: desafios e oportunidades | Escola Regional de Redes de Computadores (ERRC)",
+   "2019 | Rumo à Delegação Escalável e Segura de Gerenciamento de LANs para ISPs | Escola Regional de Redes de Computadores (ERRC)"
+  ]
+ },
+ {
+  "id": "C076",
+  "nome": "Renato Sayyed",
+  "variantes": [
+   "Renato Sayyed",
+   "Sayyed, Renato"
+  ],
+  "n_publicacoes_com_diego": 4,
+  "anos": [
+   2021,
+   2022
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2021-2022)"
+  ],
+  "openalex": [
+   {
+    "id": "A5037886543",
+    "nome_oa": "Renato Sayyed",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2022 | Detecção de Malwares Android: Levantamento Empı́rico da Disponibilidade e da Atualização das Fontes de Dados | Revista Eletrônica Argentina-Brasil de Tecnologias da Informação e da Comunicação",
+   "2021 | Análise do impacto de viés nos conjuntos de dados para detecção de Malwares Android | Escola Regional de Redes de Computadores (ERRC)",
+   "2021 | Detecção de Malwares Android: Levantamento Empírico da Disponibilidade e da Atualização das Fontes de Dados | Escola Regional de Redes de Computadores (ERRC)",
+   "2021 | Detecção de Malwares Android: datasets e reprodutibilidade | Escola Regional de Redes de Computadores (ERRC)"
+  ]
+ },
+ {
+  "id": "C087",
+  "nome": "Luiza Leão",
+  "variantes": [
+   "L Leao",
+   "Luiza Leão",
+   "Luíza Leão"
+  ],
+  "n_publicacoes_com_diego": 3,
+  "anos": [
+   2022,
+   2024
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Amazonas (2022-2024)"
+  ],
+  "openalex": [
+   {
+    "id": "A5045568919",
+    "nome_oa": "Luiza Paula Moreira Leão",
+    "orcid_oa": "0000-0003-1962-2873",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Amazonas (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0003-1962-2873"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2024 | MH-API: Uma Solução Escalável Para Detecção de Malwares em Android | Escola Regional de Redes de Computadores (ERRC)",
+   "2022 | FS3E: uma Ferramenta para Execução e Avaliação de Métodos de Seleção de Características para Detecção de Malwares Android | Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "2022 | Uma análise de métodos de seleção de características aplicados à detecção de malwares android | Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais … "
+  ]
+ },
+ {
+  "id": "C098",
+  "nome": "Aldri Santos",
+  "variantes": [
+   "Aldri Santos"
+  ],
+  "n_publicacoes_com_diego": 2,
+  "anos": [
+   2015,
+   2024
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Brazilian Computer Society (2024)",
+   "Universidade Federal do Paraná (2015)"
+  ],
+  "openalex": [
+   {
+    "id": "A5104946815",
+    "nome_oa": "Aldri Luiz dos Santos",
+    "orcid_oa": "0000-0002-5861-4414",
+    "last_known_institutions_oa": [
+     "Universidade Federal de Minas Gerais (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0002-5861-4414"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2024 | Os Desafios de Cibersegurança dos Referenciais do BCS/SBC | ",
+   "2015 | FIT-LDAP: Um Serviço de Diretório Tolerante a Falhas e Intrusões | Simpósio Brasileiro de Cibersegurança (SBSeg)"
+  ]
+ },
+ {
+  "id": "C109",
+  "nome": "Débora Patrícia Ströher",
+  "variantes": [
+   "Débora Patrícia Ströher",
+   "Ströher, Débora Patrı́cia"
+  ],
+  "n_publicacoes_com_diego": 2,
+  "anos": [
+   2021,
+   2022
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2021-2022)"
+  ],
+  "openalex": [
+   {
+    "id": "A5038636560",
+    "nome_oa": "Débora Patrícia Ströher",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2022 | Estatı́sticas de 40k+ sites do Ecossistema HTTPS no Brasil | Revista Eletrônica Argentina-Brasil de Tecnologias da Informação e da Comunicação",
+   "2021 | Estatísticas de 40k+ sites do Ecossistema HTTPS no Brasil | Escola Regional de Redes de Computadores (ERRC)"
+  ]
+ },
+ {
+  "id": "C120",
+  "nome": "Igor Ferrazza Capeletti",
+  "variantes": [
+   "IF Capeletti",
+   "Igor Ferrazza Capeletti"
+  ],
+  "n_publicacoes_com_diego": 2,
+  "anos": [
+   2022,
+   2022
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2022)"
+  ],
+  "openalex": [
+   {
+    "id": "A5070334426",
+    "nome_oa": "Igor Capeletti",
+    "orcid_oa": "0000-0002-8712-2195",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0002-8712-2195"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2022 | ColEdu: um Aplicativo para Colaboração em Atividades Didáticas sobre Computação | Anais do Simpósio Brasileiro de Informática na Educação",
+   "None | Introduçaoa Vulnerabilidades e Ataques em Blockchains e Criptomoedas | "
+  ]
+ },
+ {
+  "id": "C131",
+  "nome": "Priya Narasimhan",
+  "variantes": [
+   "Priya Narasimhan"
+  ],
+  "n_publicacoes_com_diego": 2,
+  "anos": [
+   2012,
+   2013
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Carnegie Mellon University (2012-2013)"
+  ],
+  "openalex": [
+   {
+    "id": "A5071484632",
+    "nome_oa": "Priya Narasimhan",
+    "orcid_oa": "0000-0001-9100-0943",
+    "last_known_institutions_oa": [
+     "Carnegie Mellon University (US)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0001-9100-0943"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2013 | Experiences with Fault-Injection in a Byzantine Fault-Tolerant Protocol | Lecture notes in computer science",
+   "2012 | TRONE: Trustworthy and Resilient Operations in a Network Environment | International Conference on Dependable Systems and Networks workshops"
+  ]
+ },
+ {
+  "id": "C142",
+  "nome": "Tuigg R. Barcelos",
+  "variantes": [
+   "Tuigg Barcelos",
+   "Tuigg R. Barcelos"
+  ],
+  "n_publicacoes_com_diego": 2,
+  "anos": [
+   2026,
+   2026
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2026)"
+  ],
+  "openalex": [
+   {
+    "id": "A5158784013",
+    "nome_oa": "Tuigg R. Barcelos",
+    "orcid_oa": "0009-0000-3520-102X",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0009-0000-3520-102X"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2026 | IoTEdu Core: Multi-IDS Correlation and Automated Containment of Attacks in Institutional IoT Networks | Simpósio Brasileiro de Cibersegurança (SBSeg)",
+   "2026 | Toward Agentic Intrusion Detection in the Internet of Things: Rule Generation and Live Validation for XRCE-DDS Attacks | Simpósio Brasileiro de Cibersegurança (SBSeg)"
+  ]
+ },
+ {
+  "id": "C153",
+  "nome": "Alessandra De Benedictis",
+  "variantes": [
+   "Alessandra De Benedictis"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2021,
+   2021
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "University of Naples Federico II (2021)"
+  ],
+  "openalex": [
+   {
+    "id": "A5052684530",
+    "nome_oa": "Alessandra De Benedictis",
+    "orcid_oa": "0000-0001-7455-4653",
+    "last_known_institutions_oa": [
+     "University of Naples Federico II (IT)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0001-7455-4653"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2021 | ISM-AC: an immune security model based on alert correlation and software-defined networking | International Journal of Information Security"
+  ]
+ },
+ {
+  "id": "C164",
+  "nome": "Bruno Barreto",
+  "variantes": [
+   "Bruno Barreto"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2015,
+   2015
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Amazonas (2015)"
+  ],
+  "openalex": [],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2015 | FIT-LDAP: Um Serviço de Diretório Tolerante a Falhas e Intrusões | Simpósio Brasileiro de Cibersegurança (SBSeg)"
+  ]
+ },
+ {
+  "id": "C175",
+  "nome": "Clebio Dossa",
+  "variantes": [
+   "Clebio Dossa"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2018,
+   2018
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade do Vale do Rio dos Sinos (2018)"
+  ],
+  "openalex": [
+   {
+    "id": "A5079538565",
+    "nome_oa": "Clebio Dossa",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Universidade do Vale do Rio dos Sinos (BR)"
+    ]
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2018 | CoreLB: Towards Providing Multi-metric Score-based Load Balancing using OpenFlow and SNMP | International Journal of Information Technology Communications and Convergence"
+  ]
+ },
+ {
+  "id": "C186",
+  "nome": "FL da Silva",
+  "variantes": [
+   "FL da Silva"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2005,
+   2005
+  ],
+  "afiliacao_na_epoca_openalex": [],
+  "openalex": [],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2005 | Análise de Sistemas de Gerenciamento de Conteúdo para o Projeto PDSCE | SIRC "
+  ]
+ },
+ {
+  "id": "C197",
+  "nome": "Godinho Rodrigo",
+  "variantes": [
+   "Godinho Rodrigo"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2025,
+   2025
+  ],
+  "afiliacao_na_epoca_openalex": [],
+  "openalex": [
+   {
+    "id": "A5119591802",
+    "nome_oa": "Godinho Rodrigo",
+    "orcid_oa": "",
+    "last_known_institutions_oa": []
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2025 | LLMs e Engenharia de Prompt para Classificação Automatizada de Incidentes em SOCs | Simpósio Brasileiro de Cibersegurança (SBSeg)"
+  ]
+ },
+ {
+  "id": "C208",
+  "nome": "João Dinis",
+  "variantes": [
+   "João Dinis"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2026,
+   2026
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade do Vale do Rio dos Sinos (2026)"
+  ],
+  "openalex": [
+   {
+    "id": "A5136803147",
+    "nome_oa": "João Dinis",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Universidade do Vale do Rio dos Sinos (BR)"
+    ]
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2026 | Adaptive Compression of Clinical Signals: A Hybrid TinyML-Federated Learning Approach in Edge-Fog Environments | International Conference on Cloud Computing and Services Science"
+  ]
+ },
+ {
+  "id": "C219",
+  "nome": "MVF Furtado",
+  "variantes": [
+   "MVF Furtado"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2011,
+   2011
+  ],
+  "afiliacao_na_epoca_openalex": [],
+  "openalex": [],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2011 | Avaliação e Implantação de um Sistema de Abertura de Chamados para a Universidade Federal do Pampa | ANEXO V–ARTIGOS PUBLICADOS, 14 "
+  ]
+ },
+ {
+  "id": "C230",
+  "nome": "Muriel Figueredo Franco",
+  "variantes": [
+   "Muriel Figueredo Franco"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2025,
+   2025
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal de Ciências da Saúde de Porto Alegre (2025)"
+  ],
+  "openalex": [
+   {
+    "id": "A5069785997",
+    "nome_oa": "Muriel Figueredo Franco",
+    "orcid_oa": "0000-0002-0208-0521",
+    "last_known_institutions_oa": [
+     "Universidade Federal de Ciências da Saúde de Porto Alegre (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0002-0208-0521"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2025 | Exploiting Latent Space Discontinuities for Building Universal LLM Jailbreaks and Data Extraction Attacks | Simpósio Brasileiro de Cibersegurança (SBSeg)"
+  ]
+ },
+ {
+  "id": "C241",
+  "nome": "Pablo Viegas",
+  "variantes": [
+   "Pablo Viegas"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2020,
+   2020
+  ],
+  "afiliacao_na_epoca_openalex": [],
+  "openalex": [
+   {
+    "id": "A5041083508",
+    "nome_oa": "Pablo Viegas",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2020 | Os meus dados de fato vazaram? Uma análise de serviços que monitoram vazamentos de dados na Internet | Revista Eletrônica Argentina-Brasil de Tecnologias da Informação e da Comunicação"
+  ]
+ },
+ {
+  "id": "C252",
+  "nome": "RF da Silva",
+  "variantes": [
+   "RF da Silva"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   null,
+   null
+  ],
+  "afiliacao_na_epoca_openalex": [],
+  "openalex": [],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "None | AVALIAÇÃO DE SCANNERS WEB OFERECIDOS COMO SERVIÇO (SAAS) | "
+  ]
+ },
+ {
+  "id": "C263",
+  "nome": "Rodrigo Barbosa",
+  "variantes": [
+   "Rodrigo Barbosa"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2019,
+   2019
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2019)"
+  ],
+  "openalex": [
+   {
+    "id": "A5066294620",
+    "nome_oa": "Rodrigo Nacif Barbosa",
+    "orcid_oa": "0000-0002-2675-608X",
+    "last_known_institutions_oa": [
+     "Unimed Belo Horizonte (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0002-2675-608X"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2019 | Introdução à Propriedades Básicas e Avançadas de Segurança da Informação | Sociedade Brasileira de Computação - SBC eBooks"
+  ]
+ },
+ {
+  "id": "C274",
+  "nome": "Sidnei Barbieri",
+  "variantes": [
+   "Sidnei Barbieri"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2026,
+   2026
+  ],
+  "afiliacao_na_epoca_openalex": [],
+  "openalex": [
+   {
+    "id": "A5041473034",
+    "nome_oa": "Sidnei Barbieri",
+    "orcid_oa": "0000-0001-9090-9469",
+    "last_known_institutions_oa": [
+     "Instituto Tecnológico de Aeronáutica (BR)"
+    ]
+   }
+  ],
+  "orcid": [
+   "0000-0001-9090-9469"
+  ],
+  "publicacoes_conjuntas_exemplos": [
+   "2026 | Inteligência Artificial aplicada à Resposta a Incidentes | "
+  ]
+ },
+ {
+  "id": "C285",
+  "nome": "Washington L. M. F. Junior",
+  "variantes": [
+   "Washington L. M. F. Junior"
+  ],
+  "n_publicacoes_com_diego": 1,
+  "anos": [
+   2022,
+   2022
+  ],
+  "afiliacao_na_epoca_openalex": [
+   "Universidade Federal do Pampa (2022)"
+  ],
+  "openalex": [
+   {
+    "id": "A5034051234",
+    "nome_oa": "L. M. F. Washington",
+    "orcid_oa": "",
+    "last_known_institutions_oa": [
+     "Universidade Federal do Pampa (BR)"
+    ]
+   }
+  ],
+  "orcid": [],
+  "publicacoes_conjuntas_exemplos": [
+   "2022 | FWNL: Um Sistema de Processamento de Linguagem Natural para Configuração de Múltiplos Firewalls | Simpósio Brasileiro de Cibersegurança (SBSeg)"
+  ]
+ }
+]

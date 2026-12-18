@@ -1,0 +1,87 @@
+{
+  "truncadas": [
+    {
+      "indice": 156,
+      "titulo": "Uma Análise de Métodos de Seleção de Características aplicados à Detecção de Malwares Android",
+      "autores_completos": ["Tainá Soares", "Diego Kreutz", "Vanderson Rocha", "Estevão Costa", "Luiza Leão", "Jonas Pontes", "Joner Assolin", "Gustavo Rodrigues", "Eduardo Feitosa"],
+      "fonte_url": "https://sol.sbc.org.br/index.php/sbseg/article/view/21675",
+      "confirmado": true,
+      "observacao": "Anais do XXII SBSeg (2022), p. 288-301, DOI 10.5753/sbseg.2022.225321. Afiliações: Tainá Soares e Diego Kreutz (UNIPAMPA); Gustavo Rodrigues (Combate à Fraude); demais (UFAM)."
+    },
+    {
+      "indice": 224,
+      "titulo": "Trustworthy and resilient authentication service architectures",
+      "autores_completos": ["Heiko Niedermayer", "Diego Kreutz", "Eduardo Feitosa", "Oleksandr Malichevskyy", "Alysson Bessani", "Joni Fraga"],
+      "fonte_url": "https://scholar.google.com/citations?view_op=view_citation&user=JcL8biEAAAAJ&citation_for_view=JcL8biEAAAAJ:vV6vV6tmYwMC",
+      "confirmado": false,
+      "observacao": "Relatório técnico (entregável) do projeto SecFuNet, 2014. Não localizei o documento original: o site secfunet.eu não está mais no ar e o wiki do grupo Navigators (FCUL) não respondeu. A lista acima contém só os seis primeiros autores dados pelo Scholar (que termina em '...'), com nomes expandidos a partir de coautorias conhecidas (Heiko Niedermayer e Diego Kreutz assinam juntos o artigo ARES 2014; Oleksandr Malichevskyy e Eduardo Feitosa, o JNCA 2016; Alysson Bessani, o PRDC 2014). A expansão de 'J Fraga' para Joni Fraga (UFSC, parceira do SecFuNet) é provável, mas não confirmada. Faltam os autores seguintes."
+    },
+    {
+      "indice": 235,
+      "titulo": "Avaliação e Implantação de um Sistema de Abertura de Chamados para a Universidade Federal do Pampa",
+      "autores_completos": ["Amarílio Motta Floriano", "Márcio Vinissius Fernandes Furtado", "Patric da Silva Ribeiro", "Sergio Antonio Martini Bortolin Junior", "Alex Adair Vargas Cardoso", "Yusef Mahatma Henchenski Gidrão", "Diego Kreutz"],
+      "fonte_url": "https://sites.unipampa.edu.br/dtic/files/2023/06/unipampa-ntic-pdtic-anexo-v-artigos-publicados-2011.pdf",
+      "confirmado": true,
+      "observacao": "Artigo do IV Workshop de Tecnologia da Informação das IFES (WTICIFES), CBPF, Rio de Janeiro, 11 a 13 de maio de 2010 (o Scholar registra 2011, ano do anexo V do PDTIC da UNIPAMPA). No PDF, Diego aparece como 'Diego Luís Kreutz'. O Scholar fundiu Patric da Silva Ribeiro e Sergio Antonio Martini Bortolin Junior em 'SAMBJ Ribeiro'. O PDF grafa 'Sergio Antonio' sem acento; nos outros dois artigos do mesmo anexo, ele aparece como 'Sérgio Antônio Martini Bortolin Junior' e 'Sérgio A. M. Bortolin Júnior'."
+    },
+    {
+      "indice": 277,
+      "titulo": "Introdução à Vulnerabilidades e Ataques em Blockchains e Criptomoedas",
+      "autores_completos": ["Diego Kreutz", "Rodrigo Mansilha", "Igor Ferrazza Capeletti", "Laura Caroline Tschiedel", "Vinicius Nunez", "Luciano Vargas", "Roben Lunardi", "Claudio Schepke"],
+      "fonte_url": "https://unihacker-club.github.io/files/unihacker_ebook_2.pdf",
+      "confirmado": true,
+      "observacao": "Capítulo 4 (p. 101) do livro 'UniHacker: Tecnologias e Desafios em Cibersegurança I', organizado por Diego Kreutz, Roben Lunardi, Ewerton Andrade, Érico Amaral e Rodrigo Mansilha (Bagé: EDIURCAMP, 2024; ISBN 978-65-86471-47-2; DOI 10.29327/5463083). O título está assim no original ('Introdução à'). Ano: 2024. 'L Vargas' é Luciano Vargas. Todos os autores são da UNIPAMPA, exceto Roben Lunardi (IFRS)."
+    },
+    {
+      "indice": 279,
+      "titulo": "IoTEdu: Plataforma Integrada para Gestão, Monitoramento e Resposta a Incidentes em Redes WiFi IoT nas IFES",
+      "autores_completos": ["Joner Assolin", "Matheus Ciocca", "Emanuel Carricio", "Diego Kreutz", "Silvio E. Quincozes", "Angelo Diniz", "Canofre Santos", "Roberto Rosa dos Santos", "Rui de Quadros Ribeiro"],
+      "fonte_url": "https://iotedu.org/papers/2026-wticifes-iotedu.pdf",
+      "confirmado": true,
+      "observacao": "Artigo do WTICIFES 2026 (18º Workshop de Tecnologia da Informação e Comunicação das IFES, Bento Gonçalves, RS, 4 a 6 de agosto de 2026), listado em https://iotedu.org/publicacoes.html. A lista foi conferida na primeira página do PDF. Ano: 2026. Afiliações: UNIPAMPA (todos os autores, exceto Roberto Rosa dos Santos, da UFCSPA, e Rui de Quadros Ribeiro, da UFRGS); Silvio E. Quincozes também tem afiliação na UFCSPA. Pelo e-mail, Emanuel Carricio é a mesma pessoa que assina 'Emanuel Ferreira' em outros artigos. Angelo Diniz é Angelo Gaspar Diniz Nogueira, segundo a página da equipe do IoTEdu."
+    },
+    {
+      "indice": 282,
+      "titulo": "SLO - Sistema de Licitações Online",
+      "autores_completos": ["Émerson Oliveira Rizzatti", "Patric da Silva Ribeiro", "Sérgio Antônio Martini Bortolin Junior", "Kim Mansilha Labrêa", "Diego Kreutz"],
+      "fonte_url": "https://sites.unipampa.edu.br/dtic/files/2023/06/unipampa-ntic-pdtic-anexo-v-artigos-publicados-2011.pdf",
+      "confirmado": true,
+      "observacao": "Artigo do IV Workshop de Tecnologia da Informação das IFES (WTICIFES), Rio de Janeiro, maio de 2010; está no anexo V do PDTIC da UNIPAMPA, p. 25. No PDF, Diego aparece como 'Diego Luís Kreutz'. O Scholar quebrou o nome de Sérgio em 'SA Martini' e 'B Junior'."
+    },
+    {
+      "indice": 283,
+      "titulo": "Sistema online de publicação e acompanhamento de licitações para órgãos públicos brasileiros: um estudo de caso",
+      "autores_completos": ["Patric da Silva Ribeiro", "Sérgio A. M. Bortolin Júnior", "Émerson de Oliveira Rizzatti", "Kim Mansilha Labrêa", "Diego Kreutz"],
+      "fonte_url": "https://sites.unipampa.edu.br/dtic/files/2023/06/unipampa-ntic-pdtic-anexo-v-artigos-publicados-2011.pdf",
+      "confirmado": true,
+      "observacao": "Artigo do IX Simpósio de Informática da Região Centro do RS (SIRC/RS), UNIFRA, Santa Maria, 6 a 8 de outubro de 2010; está no anexo V do PDTIC da UNIPAMPA, p. 36. Ano: 2010. Sérgio A. M. Bortolin Júnior é Sérgio Antônio Martini Bortolin Junior. No PDF, Diego aparece como 'Diego Luís Kreutz'. A lista do Scholar já estava completa; aqui só se completaram os nomes."
+    }
+  ],
+  "suspeitos": [
+    {
+      "titulo": "Security-Enhanced Traffic Engineering Frameworks Against DDoS Attacks on Massive Data Flows in Software-Defined Infrastructures",
+      "existe": false,
+      "evidencia": "Não encontrei rastro fora do Scholar. O Crossref (busca por título e por autores Kreutz/Benzekki) não tem o título; também não aparece no OpenAlex do autor, no ORCID 0000-0003-0830-0238 nem no DBLP (pid 72/10127, 74 registros). No perfil do Scholar, o registro não tem veículo nem ano visível. Além disso, os coautores são autores de surveys de SDN muito citados (Kreutz et al. 2015; Kim e Feamster 2013; Bera et al. 2017; Benzekki et al. 2016), misturados a um primeiro autor desconhecido. Isso indica uma referência fabricada (provavelmente texto gerado automaticamente que cita esses surveys) que o Scholar indexou como obra. Ressalva: a cota de buscas na web acabou antes de uma busca pelo título exato em buscadores gerais.",
+      "url": ""
+    },
+    {
+      "titulo": "Topology-Aware Traffic Engineering Using Graph Neural Networks for Massive Graph Processing Workloads in Distributed Systems",
+      "existe": false,
+      "evidencia": "Não encontrei rastro fora do Scholar. O Crossref não tem o título (só trabalhos parecidos de outros autores); também não aparece no OpenAlex do autor, no ORCID nem no DBLP. O registro do Scholar não tem veículo. Os coautores (N. Feamster, S. Bera, K. Benzekki, C. Giannelli) são autores de surveys de SDN e IoT citados em conjunto, e o primeiro autor ('P Bradford') não tem relação conhecida com Diego Kreutz. O padrão é o mesmo do item anterior: referência fabricada. Ressalva: a cota de buscas na web acabou antes de uma busca pelo título exato em buscadores gerais.",
+      "url": ""
+    },
+    {
+      "titulo": "The Impact of NFV and SDN Integration on Dynamic Resource Orchestration in Multi-Tenant Cloud Data Centers",
+      "existe": false,
+      "evidencia": "Não encontrei rastro fora do Scholar. O Crossref não tem o título; também não aparece no OpenAlex do autor, no ORCID nem no DBLP. O registro do Scholar não tem veículo. Os coautores (H. Kim, S. Bera, K. Benzekki, Z. Qin, C. J. Bernardos) são autores de trabalhos de SDN e NFV muito citados, e o primeiro autor ('D Snowden') é implausível. É provável que seja uma referência fabricada indexada pelo Scholar. Ressalva: a cota de buscas na web acabou antes de uma busca pelo título exato em buscadores gerais.",
+      "url": ""
+    }
+  ],
+  "dblp": {
+    "obtido": true,
+    "pid_url": "https://dblp.org/pid/72/10127",
+    "n_publicacoes": 74,
+    "arquivo": "/home/kreutz/pesquisa-sites/colaboradores/dados/brutos/dblp_publicacoes.json",
+    "observacao": "As páginas HTML, XML e BibTeX do DBLP e a API de busca continuam bloqueadas pelo Anubis. A lista veio do endpoint SPARQL oficial do DBLP (https://sparql.dblp.org/sparql), um serviço público de consulta que não exige resolver o desafio. O pid 72/10127 está ligado ao ORCID 0000-0003-0830-0238, com os nomes 'Diego Kreutz' e 'Diego Luis Kreutz'. Total: 74 registros, de 2005 a 2027 (BRACIS 2027, conforme o DBLP). Preprints do CoRR e as versões publicadas são registros separados, então há títulos repetidos. Cada registro traz chave DBLP, título, ano, veículo, tipo, DOI e autores em ordem."
+  }
+}
