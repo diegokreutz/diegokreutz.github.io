@@ -296,6 +296,8 @@ main,
     height: 100vh;
     padding: 1.5rem 1.75rem;
     overflow-y: auto;
+    scrollbar-color: rgb(180 203 199 / 40%) transparent;
+    scrollbar-width: thin;
   }
 
   .side__id {
@@ -333,6 +335,34 @@ main,
 @media (width >= 64rem) and (height < 62rem) {
   .side__areas {
     display: none;
+  }
+
+  .side__id {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.9rem;
+    align-items: center;
+  }
+
+  .side__photo {
+    grid-row: span 2;
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .side__name {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+
+  .side__role {
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .side__links {
+    grid-column: 1 / -1;
+    margin-top: 0.9rem;
   }
 }
 
