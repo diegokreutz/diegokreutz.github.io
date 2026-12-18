@@ -1,0 +1,20 @@
+🤖 *Harness engineering: o modelo propõe, o ambiente verifica e decide*
+
+Compartilho um resultado parcial dos projetos da disciplina de *Laboratório de IA Aplicada (LIAA)*: um guia didático e interativo sobre _harness engineering_, que nasceu das práticas e atividades que estamos desenvolvendo em aula.
+
+💡 *A ideia central:* Cursor, Claude Code e Codex podem usar o mesmo modelo de IA e entregar resultados muito diferentes. O que muda é o *harness*, tudo o que fica em volta do modelo: instruções, skills, ferramentas, memória, permissões, testes e verificadores. Pedir não é garantir; quem garante é o ambiente.
+
+📌 *O que você encontra na página:*
+• As três camadas (modelo, harness da ferramenta e o seu harness) e o loop que todo agente de código executa
+• Feedforward e feedback: guiar antes, corrigir depois, com um simulador para ligar e desligar cada lado
+• Casos reais e as nove fases do harness-bootstrap, com um portão entre cada uma
+• Um laboratório com um "agente descuidado": guards que acusam bugs na hora e um hook que impede a IA de editar os próprios sensores
+• Os bugs clássicos por trás dos guards (dinheiro com casas decimais, data em UTC, poltrona duplicada, tenant vindo da requisição)
+• *Mão na massa:* um mini-harness completo em 15 minutos, só com Node.js, para baixar, rodar e quebrar de propósito
+• Seis erros comuns, quiz que aponta o que revisar e uma apresentação animada em 3D levando o harness para além do código, inclusive para o ensino
+
+🎓 É um retrato do que a LIAA busca: usar IA com método, transformando cada erro em uma trava permanente e cada regra em algo verificável.
+
+🔗 https://diegokreutz.github.io/ai-tech/harness-engineering.html
+
+O guia parte da série em vídeo de Diego Santos, resultado direto de um projeto da disciplina LIAA. Parabéns pelo excelente trabalho! Comentários e sugestões são muito bem-vindos! 🚀
