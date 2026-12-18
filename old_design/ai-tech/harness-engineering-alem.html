@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness engineering para ir além: apresentação animada em 3D</title>
+<meta name="description" content="Apresentação animada em 3D com conteúdo próprio sobre harness engineering fora do código: guias e sensores, sensores computacionais e inferenciais, rigor proporcional ao risco, manutenção do harness, um harness para aprender (LearnHarness), a sala de aula, a pesquisa reprodutível e os pipelines de dados.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+/* VOZ      uma ideia por tela, letra grande, fundo branco
+   IDEIA    cada conceito do harness vira uma maquete viva; a câmera voa de uma para outra
+   CENA     WebGL com luz de estúdio e sombras suaves à direita, texto à esquerda sob um véu branco
+   COR      tinta escura, laranja do guia como destaque, azul para o modelo, verde para "passou", vermelho para "erro"
+   TIPO     Space Grotesk nos títulos e números, Inter no apoio, JetBrains Mono nos rótulos
+   LEIAUTE  palco lógico de 1920 por 1080, escalado para caber na janela */
+
+:root {
+  --bg: #fff;
+  --ink: #14171f;
+  --mute: #545b69;
+  --rule: #d5d9e1;
+  --laranja: #c2410c;
+  --azul: #1f4fbf;
+  --verde: #17784a;
+  --vermelho: #c0281f;
+  --sans: "Inter", system-ui, sans-serif;
+  --disp: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 40px/1.3 var(--sans);
+}
+
+body.ocioso {
+  cursor: none;
+}
+
+a {
+  color: var(--azul);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- cena 3D e palco ---------- */
+
+.cena3d {
+  position: fixed;
+  display: block;
+  transition: opacity 0.9s ease;
+}
+
+.cena3d.apagada {
+  opacity: 0;
+}
+
+.veu {
+  position: fixed;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.94) 33%, rgb(255 255 255 / 0.55) 46%, rgb(255 255 255 / 0) 58%);
+}
+
+.palco {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 100px 120px 90px;
+  visibility: hidden;
+}
+
+.slide.ativo {
+  visibility: visible;
+}
+
+.slide > * {
+  position: relative;
+}
+
+/* ---------- entrada escalonada ---------- */
+
+.r {
+  opacity: 0;
+}
+
+.ativo .r {
+  animation: surgir 1.1s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 140ms + 200ms);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(36px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.linha {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.linha > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+.ativo .linha > span {
+  animation: subir 1.2s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 160ms + 150ms);
+}
+
+@keyframes subir {
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- tipografia ---------- */
+
+.rot {
+  margin: 0 0 24px;
+  color: var(--laranja);
+  font: 700 26px/1.2 var(--mono);
+  letter-spacing: 0.14em;
+}
+
+.manchete {
+  max-width: 940px;
+  margin: 0;
+  font: 700 100px/1.02 var(--disp);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.manchete--capa {
+  max-width: 1000px;
+  font-size: 108px;
+}
+
+.titulo {
+  max-width: 940px;
+  margin: 0;
+  font: 700 80px/1.05 var(--disp);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.texto {
+  max-width: 860px;
+  margin: 40px 0 0;
+  font-size: 40px;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.destaque {
+  color: var(--laranja);
+}
+
+.azul {
+  color: var(--azul);
+}
+
+.verde {
+  color: var(--verde);
+}
+
+.vermelho {
+  color: var(--vermelho);
+}
+
+.filete {
+  width: 820px;
+  height: 0;
+  margin: 48px 0;
+  border: 0;
+  border-top: 2px solid var(--rule);
+}
+
+.selo {
+  margin: 48px 0 0;
+  color: var(--ink);
+  font: 700 34px/1.3 var(--mono);
+}
+
+.credito {
+  position: absolute;
+  bottom: 90px;
+  left: 120px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 30px;
+}
+
+.fonte {
+  position: absolute;
+  bottom: 90px;
+  left: 120px;
+  max-width: 1000px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+/* ---------- listas ---------- */
+
+.lista {
+  max-width: 880px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  position: relative;
+  margin: 0 0 34px;
+  padding-left: 48px;
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+.lista li::before {
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--laranja);
+  border-radius: 50%;
+  content: "";
+}
+
+.lista b {
+  font-weight: 700;
+}
+
+.passos {
+  max-width: 900px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.passos li {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  margin: 0 0 26px;
+  font-size: 44px;
+  counter-increment: passo;
+}
+
+.passos li::before {
+  min-width: 64px;
+  color: var(--laranja);
+  font: 700 44px var(--mono);
+  content: counter(passo, decimal-leading-zero);
+}
+
+/* ---------- linha do tempo ---------- */
+
+.tempo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 920px;
+  margin: 72px 0 0;
+  padding: 0;
+  border-top: 3px solid var(--laranja);
+  list-style: none;
+}
+
+.tempo li {
+  position: relative;
+  padding-top: 40px;
+}
+
+.tempo li::before {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  background: var(--bg);
+  border: 4px solid var(--laranja);
+  border-radius: 50%;
+  content: "";
+}
+
+.tempo li:last-child::before {
+  background: var(--laranja);
+}
+
+.tempo b {
+  display: block;
+  font: 700 40px/1.1 var(--disp);
+}
+
+.tempo span {
+  display: block;
+  margin-top: 10px;
+  color: var(--mute);
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+/* ---------- números ---------- */
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  max-width: 1000px;
+  margin: 64px 0 0;
+}
+
+.numeros dt {
+  color: var(--laranja);
+  font: 700 110px/1 var(--disp);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.numeros dd {
+  margin: 16px 0 0;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+/* ---------- fases ---------- */
+
+.fases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 36px;
+  max-width: 1000px;
+  margin: 60px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fase;
+}
+
+.fases li {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--rule);
+  font: 700 38px/1.15 var(--disp);
+  counter-increment: fase;
+}
+
+.fases li::before {
+  color: var(--laranja);
+  font: 700 30px var(--mono);
+  content: counter(fase);
+}
+
+/* ---------- interface do apresentador ---------- */
+
+.progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  height: 5px;
+  background: var(--laranja);
+  transition: width 0.6s var(--ease-out);
+}
+
+.numero {
+  position: fixed;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.controles {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  transition: opacity 0.4s ease;
+}
+
+.ocioso .controles {
+  opacity: 0;
+}
+
+.controles button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--ink);
+  font: 700 18px var(--sans);
+  cursor: pointer;
+}
+
+.controles button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+/* Quadro pequeno (a apresentação embutida na página do guia): controles compactos. */
+@media (max-height: 560px) {
+  .controles {
+    bottom: 6px;
+    left: 6px;
+    gap: 4px;
+  }
+
+  .controles button {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+}
+
+.controles button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.controles button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.notas {
+  position: fixed;
+  right: 14px;
+  bottom: 70px;
+  left: 14px;
+  z-index: 7;
+  display: none;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: rgb(20 23 31 / 0.94);
+  color: #fff;
+  font: 400 20px/1.5 var(--sans);
+}
+
+.notas.aberta {
+  display: block;
+}
+
+.notas p {
+  margin: 0;
+}
+
+.notas .notas__meta {
+  margin-bottom: 8px;
+  color: #c9ced8;
+  font: 500 16px var(--mono);
+}
+
+.ajuda {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 8;
+  display: none;
+  min-width: 320px;
+  padding: 24px 28px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(20 23 31 / 0.18);
+  font: 400 18px/1.6 var(--sans);
+  transform: translate(-50%, -50%);
+}
+
+.ajuda.aberta {
+  display: block;
+}
+
+.ajuda h2 {
+  margin: 0 0 10px;
+  font: 700 22px var(--disp);
+}
+
+.ajuda dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+  margin: 0;
+}
+
+.ajuda dt {
+  font: 700 16px var(--mono);
+}
+
+.ajuda dd {
+  margin: 0;
+}
+
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  display: none;
+  background: #000;
+}
+
+.cortina.fechada {
+  display: block;
+}
+
+.carregando {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--mute);
+  font: 500 18px var(--mono);
+  letter-spacing: 0.1em;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.carregando.pronto {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r,
+  .linha > span {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ativo .r,
+  .ativo .linha > span {
+    animation: none;
+  }
+
+  .cena3d,
+  .progresso {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+<canvas class="cena3d apagada" id="cena3d" aria-hidden="true"></canvas>
+<div class="veu" id="veu"></div>
+<div class="progresso" id="progresso"></div>
+
+<main class="palco" id="palco">
+
+  <!-- 1. CAPA -->
+  <section class="slide" data-cena="capa" aria-labelledby="t1">
+    <p class="rot r" style="--i:0">HARNESS ENGINEERING · PARA IR ALÉM</p>
+    <h1 class="manchete manchete--capa" id="t1">
+      <span class="linha" style="--i:1"><span>Harness</span></span>
+      <span class="linha" style="--i:2"><span>além do</span></span>
+      <span class="linha" style="--i:3"><span><span class="destaque">código.</span></span></span>
+    </h1>
+    <hr class="filete r" style="--i:5">
+    <p class="texto r" style="--i:6">Princípios para guiar e verificar qualquer trabalho feito com IA: no ensino, na pesquisa e nos dados.</p>
+    <p class="credito r" style="--i:8">Conteúdo próprio, complementar ao guia de harness engineering</p>
+    <div class="oculto notas-texto">A primeira apresentação seguiu a série do Diego Santos, centrada em código. Esta generaliza: os mesmos princípios valem para aprender, para dar aula, para pesquisar e para cuidar de dados.</div>
+  </section>
+
+  <!-- 2. GUIAS E SENSORES -->
+  <section class="slide" data-cena="sensores" aria-labelledby="t2">
+    <p class="rot r" style="--i:0">PRINCÍPIO 1</p>
+    <h2 class="manchete" id="t2">
+      <span class="linha" style="--i:1"><span>Guias constroem.</span></span>
+      <span class="linha" style="--i:2"><span class="destaque">Sensores conferem.</span></span>
+    </h2>
+    <p class="texto r" style="--i:4">Guia age antes: instruções, exemplos, modelos. Sensor confere depois: testes, checklists, revisão.</p>
+    <p class="fonte r" style="--i:6">Vocabulário de guias e sensores: Birgitta Böckeler, martinfowler.com.</p>
+    <div class="oculto notas-texto">Os feixes azuis guiam cada camada enquanto ela é construída. Depois, o anel laranja sobe conferindo a pilha: uma camada sai vermelha e é refeita. Só guia não basta, porque o agente pode ignorar; só sensor sai caro, porque tudo vira retrabalho.</div>
+  </section>
+
+  <!-- 3. COMPUTACIONAL E INFERENCIAL -->
+  <section class="slide" data-cena="tipos" aria-labelledby="t3">
+    <p class="rot r" style="--i:0">PRINCÍPIO 2</p>
+    <h2 class="titulo r" id="t3" style="--i:1">Nem todo sensor é igual</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b>Computacional</b>: teste, linter, script. Rápido, barato, sempre igual.</li>
+      <li class="r" style="--i:4"><b class="destaque">Inferencial</b>: revisão por IA ou por pessoa. Alcança o que não tem regra, mas custa mais e varia.</li>
+    </ul>
+    <p class="selo r" style="--i:6">O barato roda sempre; o caro, onde a regra não alcança.</p>
+    <div class="oculto notas-texto">A engrenagem gira sempre em passos iguais: mesma entrada, mesma saída. A nuvem muda de forma o tempo todo: uma revisão por IA pode dar respostas diferentes para o mesmo texto. Quando um erro inferencial se repete, vale transformá-lo em sensor computacional.</div>
+  </section>
+
+  <!-- 4. RISCO -->
+  <section class="slide" data-cena="risco" aria-labelledby="t4">
+    <p class="rot r" style="--i:0">PRINCÍPIO 3</p>
+    <h2 class="titulo r" id="t4" style="--i:1">Rigor proporcional ao risco</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b>Protótipo</b>: um comando que roda tudo.</li>
+      <li class="r" style="--i:4"><b>Produto</b>: regras com verificação, CI e hooks.</li>
+      <li class="r" style="--i:5"><b class="destaque">Missão crítica</b>: revisão humana e trilha de auditoria.</li>
+    </ul>
+    <p class="selo r" style="--i:7">Harness demais também custa: atrasa e ensina a ignorar.</p>
+    <div class="oculto notas-texto">Cada plataforma ganha mais anéis de proteção conforme o risco sobe. Um trabalho de fim de semana não precisa da mesma régua de um sistema de saúde. A pergunta certa é: quanto custa este erro se ele chegar ao usuário?</div>
+  </section>
+
+  <!-- 5. MANUTENÇÃO -->
+  <section class="slide" data-cena="manutencao" aria-labelledby="t5">
+    <p class="rot r" style="--i:0">PRINCÍPIO 4</p>
+    <h2 class="titulo r" id="t5" style="--i:1">O harness também precisa de manutenção</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b>Nunca dispara</b>: talvez esteja cego. Teste-o.</li>
+      <li class="r" style="--i:4"><b class="vermelho">Alarme falso</b>: o time aprende a ignorar.</li>
+      <li class="r" style="--i:5"><b>Ninguém sabe por quê</b>: registre a origem ou apague.</li>
+    </ul>
+    <p class="selo r" style="--i:7">Meça o harness como você mede o código.</p>
+    <div class="oculto notas-texto">Os sensores cinza nunca dispararam e são retirados depois de verificados. Os que piscam em vermelho são alarmes falsos e precisam ser consertados. Um harness que só cresce fica lento e vira ruído.</div>
+  </section>
+
+  <!-- 6. CICLO DE APRENDER -->
+  <section class="slide" data-cena="ciclo" aria-labelledby="t6">
+    <p class="rot r" style="--i:0">FORA DO CÓDIGO · APRENDER</p>
+    <h2 class="titulo r" id="t6" style="--i:1">Um harness para aprender</h2>
+    <ol class="passos">
+      <li class="r" style="--i:3">Medir</li>
+      <li class="r" style="--i:4">Planejar</li>
+      <li class="r" style="--i:5">Ensinar</li>
+      <li class="r" style="--i:6">Praticar</li>
+    </ol>
+    <p class="fonte r" style="--i:8">Ciclo do LearnHarness, projeto de código aberto: github.com/amosblomqvist/learnharness</p>
+    <div class="oculto notas-texto">O LearnHarness usa agentes de IA para conduzir aulas, e se define como um harness de agentes para aprender. O pulso percorre as quatro etapas; a cada volta o cristal do entendimento cresce. Vale sugerir aos alunos que explorem o repositório procurando as peças de harness.</div>
+  </section>
+
+  <!-- 7. MEDIR -->
+  <section class="slide" data-cena="medir" aria-labelledby="t7">
+    <p class="rot r" style="--i:0">APRENDER · 1</p>
+    <h2 class="manchete" id="t7">
+      <span class="linha" style="--i:1"><span>Medir antes</span></span>
+      <span class="linha" style="--i:2"><span class="destaque">de ensinar.</span></span>
+    </h2>
+    <p class="texto r" style="--i:4">Ensinar o que a pessoa já sabe é desperdício. Pular o que falta é frustração.</p>
+    <p class="selo r" style="--i:6">No código: rodar os sensores antes de mexer.</p>
+    <div class="oculto notas-texto">Cada esfera é um conceito; as linhas são pré-requisitos. Os níveis azuis são o que a pessoa já domina. A faixa laranja é a fronteira, onde o entendimento termina. É dali que a aula começa.</div>
+  </section>
+
+  <!-- 8. PLANEJAR -->
+  <section class="slide" data-cena="planejar" aria-labelledby="t8">
+    <p class="rot r" style="--i:0">APRENDER · 2</p>
+    <h2 class="titulo r" id="t8" style="--i:1">Da fronteira até o objetivo</h2>
+    <p class="texto r" style="--i:3">Um mapa de dependências mostra o caminho. Cada conceito só entra quando os anteriores estão firmes.</p>
+    <p class="selo r" style="--i:5">No código: fases com portão.</p>
+    <div class="oculto notas-texto">O caminho acende em laranja, da fronteira até o objetivo dourado. É o mesmo raciocínio das fases com portão: não se avança enquanto a verificação da etapa anterior não passa.</div>
+  </section>
+
+  <!-- 9. ENSINAR -->
+  <section class="slide" data-cena="ensinar" aria-labelledby="t9">
+    <p class="rot r" style="--i:0">APRENDER · 3</p>
+    <h2 class="titulo r" id="t9" style="--i:1">Prever, explicar, checar</h2>
+    <ol class="passos">
+      <li class="r" style="--i:3">Você prevê a resposta</li>
+      <li class="r" style="--i:4">Recebe a explicação</li>
+      <li class="r" style="--i:5">O entendimento é checado</li>
+    </ol>
+    <p class="selo r" style="--i:7">A previsão expõe o erro; a checagem é o sensor.</p>
+    <div class="oculto notas-texto">Comparar o próprio palpite com a resposta fixa muito mais do que só ler a resposta. Na prática, depois vêm sessões separadas, com problemas variados e dicas que se adaptam.</div>
+  </section>
+
+  <!-- 10. RUBRICA -->
+  <section class="slide" data-cena="rubrica" aria-labelledby="t10">
+    <p class="rot r" style="--i:0">NA SALA DE AULA</p>
+    <h2 class="titulo r" id="t10" style="--i:1">A rubrica é um sensor</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3">Toda afirmação tem <b>fonte verificável</b>.</li>
+      <li class="r" style="--i:4">O código entregue <b>roda com um comando</b>.</li>
+      <li class="r" style="--i:5">O <b class="destaque">uso de IA</b> está declarado.</li>
+    </ul>
+    <p class="selo r" style="--i:7">Critério que ninguém confere não é critério.</p>
+    <div class="oculto notas-texto">A barra laranja varre os trabalhos e cada critério acende verde ou vermelho. Escrever a rubrica como verificação deixa a correção mais justa e permite que o aluno confira o próprio trabalho antes de entregar.</div>
+  </section>
+
+  <!-- 11. ENTREGA -->
+  <section class="slide" data-cena="entrega" aria-labelledby="t11">
+    <p class="rot r" style="--i:0">NA SALA DE AULA</p>
+    <h2 class="manchete" id="t11">
+      <span class="linha" style="--i:1"><span>A entrega passa</span></span>
+      <span class="linha" style="--i:2"><span class="destaque">por portões.</span></span>
+    </h2>
+    <p class="texto r" style="--i:4">Formato, fontes e testes são conferidos antes de chegar ao professor. O que falha volta com o motivo, não com uma nota.</p>
+    <p class="selo r" style="--i:6">A correção humana fica para o que importa.</p>
+    <div class="oculto notas-texto">Uma das entregas bate no portão das fontes, volta, é corrigida e passa. O professor recebe só o que já passou pelos sensores computacionais e gasta o tempo dele na parte inferencial: argumento, clareza, originalidade.</div>
+  </section>
+
+  <!-- 12. O ALUNO -->
+  <section class="slide" data-cena="aluno" aria-labelledby="t12">
+    <p class="rot r" style="--i:0">NA SALA DE AULA</p>
+    <h2 class="titulo r" id="t12" style="--i:1">O aluno também monta o seu harness</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b>Instruções do trabalho</b>: objetivo, restrições e formato.</li>
+      <li class="r" style="--i:4"><b>Um comando</b> que confere tudo antes de entregar.</li>
+      <li class="r" style="--i:5"><b class="destaque">Erros que viraram regra</b>, para não voltar.</li>
+    </ul>
+    <p class="selo r" style="--i:7">Quem entrega já sabe que passou.</p>
+    <div class="oculto notas-texto">Se o aluno usa um agente de IA, o arquivo de instruções do trabalho é o guia dele, e o comando de verificação é o sensor. É o mesmo mini-harness do guia, aplicado a um trabalho de disciplina.</div>
+  </section>
+
+  <!-- 13. PESQUISA -->
+  <section class="slide" data-cena="pesquisa" aria-labelledby="t13">
+    <p class="rot r" style="--i:0">EXEMPLO · LABORATÓRIO DE PESQUISA</p>
+    <h2 class="titulo r" id="t13" style="--i:1">Resultado que se refaz sozinho</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b>Semente fixa</b> e dados versionados.</li>
+      <li class="r" style="--i:4"><b>Um script</b> regenera cada figura e tabela.</li>
+      <li class="r" style="--i:5"><b class="destaque">Sensor</b>: os números do artigo batem com a execução.</li>
+    </ul>
+    <p class="selo r" style="--i:7">Se não se reproduz, não entra no artigo.</p>
+    <div class="oculto notas-texto">As barras sobem, descem e sobem de novo até exatamente o mesmo contorno. Um agente que gera análises sem esse harness pode produzir um gráfico bonito que ninguém consegue refazer. O sensor compara o número citado no texto com o número que sai do script.</div>
+  </section>
+
+  <!-- 14. DADOS -->
+  <section class="slide" data-cena="dados" aria-labelledby="t14">
+    <p class="rot r" style="--i:0">EXEMPLO · PIPELINE DE DADOS</p>
+    <h2 class="titulo r" id="t14" style="--i:1">Dado ruim não entra</h2>
+    <ul class="lista">
+      <li class="r" style="--i:3"><b>Contrato</b>: colunas, tipos e campos obrigatórios.</li>
+      <li class="r" style="--i:4"><b>Checagens</b>: nulos, duplicatas e faixas válidas.</li>
+      <li class="r" style="--i:5"><b class="vermelho">Reprovado</b> vai para a quarentena, com o motivo.</li>
+    </ul>
+    <p class="selo r" style="--i:7">O painel só mostra o que passou pelos sensores.</p>
+    <div class="oculto notas-texto">Os registros passam pelo anel de checagem. Os verdes seguem para o armazém que alimenta o painel; os vermelhos caem na quarentena, onde alguém vê o motivo e decide. Nenhum registro some em silêncio.</div>
+  </section>
+
+  <!-- 15. FIM -->
+  <section class="slide" data-cena="fim" aria-labelledby="t15">
+    <p class="rot r" style="--i:0">PARA LEVAR</p>
+    <h2 class="manchete" id="t15">
+      <span class="linha" style="--i:1"><span>O modelo propõe.</span></span>
+      <span class="linha" style="--i:2"><span>O ambiente verifica.</span></span>
+      <span class="linha" style="--i:3"><span class="destaque">Em qualquer área.</span></span>
+    </h2>
+    <p class="texto r" style="--i:5">Guia completo: <a href="harness-engineering.html" target="_top">harness-engineering.html</a></p>
+    <p class="texto r" style="--i:6">Para aprender com um harness: <a href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noopener">LearnHarness</a></p>
+    <div class="oculto notas-texto">Voltamos ao núcleo: o anel do seu harness fica verde e as travas aparecem em volta. Sugira o guia para a prática com código e o LearnHarness para ver as mesmas ideias aplicadas ao ensino.</div>
+  </section>
+
+</main>
+
+<p class="numero" id="numero" aria-hidden="true">01</p>
+<p class="oculto" id="anuncio" aria-live="polite"></p>
+
+<nav class="controles" id="controles" aria-label="Navegação da apresentação">
+  <button type="button" data-acao="inicio" aria-label="Primeiro slide">⏮</button>
+  <button type="button" data-acao="anterior" aria-label="Slide anterior">←</button>
+  <button type="button" data-acao="proximo" aria-label="Próximo slide">→</button>
+  <button type="button" data-acao="fim" aria-label="Último slide">⏭</button>
+  <button type="button" data-acao="telaCheia" aria-label="Tela cheia" aria-pressed="false">⛶</button>
+  <button type="button" data-acao="ajuda" aria-label="Atalhos de teclado">?</button>
+</nav>
+
+<aside class="notas" id="notas" aria-label="Notas do apresentador">
+  <p class="notas__meta" id="notas-meta"></p>
+  <p id="notas-fala"></p>
+</aside>
+
+<aside class="ajuda" id="ajuda" aria-labelledby="ajuda-titulo">
+  <h2 id="ajuda-titulo">Atalhos</h2>
+  <dl>
+    <dt>→ espaço</dt><dd>avança</dd>
+    <dt>←</dt><dd>volta</dd>
+    <dt>Home End</dt><dd>primeiro e último</dd>
+    <dt>3 Enter</dt><dd>vai para o slide 3</dd>
+    <dt>F</dt><dd>tela cheia</dd>
+    <dt>N</dt><dd>notas do apresentador</dd>
+    <dt>B</dt><dd>tela preta</dd>
+    <dt>?</dt><dd>esta ajuda</dd>
+  </dl>
+</aside>
+
+<div class="cortina" id="cortina"></div>
+<div class="carregando" id="carregando" role="status">CARREGANDO</div>
+
+<script type="module" src="harness-engineering-alem-cenas.mjs"></script>
+<script type="module" src="harness-engineering-apresentacao-palco.mjs"></script>
+</body>
+</html>

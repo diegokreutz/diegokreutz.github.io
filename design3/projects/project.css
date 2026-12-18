@@ -1,0 +1,84 @@
+/* ===================================================================
+   Project pages (extension and innovation projects), design3.
+   Builds on ../proposta.css and reuses its variables.
+   =================================================================== */
+
+.project__kind {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  color: var(--horizon);
+  font-family: var(--font-wide);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-wide);
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.project__lead {
+  max-width: var(--measure);
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.facts {
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.facts__row {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (width >= 40rem) {
+  .facts__row {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+.facts dt {
+  color: var(--muted);
+  font-family: var(--font-wide);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.project__text {
+  max-width: var(--measure);
+  margin: 0 0 1.1rem;
+}
+
+.axes {
+  max-width: var(--measure);
+  margin: 0 0 1.5rem;
+  padding-left: 1.3rem;
+}
+
+.axes li {
+  margin: 0 0 0.9rem;
+  padding-left: 0.25rem;
+}
+
+.project__back {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: var(--font-wide);
+  font-weight: 600;
+}

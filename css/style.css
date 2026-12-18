@@ -399,6 +399,33 @@ a:hover { color: var(--accent-dk); text-decoration: underline; }
 .award__link:hover,
 .award__link:focus-visible { text-decoration-color: var(--accent); }
 
+/* ----- Service to the scientific community ----- */
+.section__sub {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 32px 0 6px;
+}
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.service-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .98rem;
+}
+.service-list li:last-child { border-bottom: none; }
+.service-list__years {
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 /* ----- Journals (peer review) ----- */
 .journals {
   list-style: none;
