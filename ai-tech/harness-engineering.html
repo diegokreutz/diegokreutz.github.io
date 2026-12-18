@@ -6,6 +6,10 @@
 <title>Harness engineering na prática: guia didático com exemplos reais</title>
 <meta name="description" content="Guia interativo e didático sobre harness engineering: o que é, as três camadas, o loop do agente, feedforward e feedback, guards, hooks e as nove fases que construíram o harness do Go Barber, com os casos reais Mandato e SecureCore e exemplos de venda de ingressos de cinema e de servidor de jogo online. Baseado na série em vídeo de Diego Santos, com um mini-harness completo para montar e testar no seu computador.">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap"></noscript>
 <style>
   :root {
     --papel: #f6f2ec;
@@ -26,9 +30,9 @@
     --raio: 14px;
     --sombra: 0 10px 30px rgba(29, 29, 31, 0.12);
     --largura: 72rem;
-    --mao: "Comic Neue", "Segoe Print", "Bradley Hand", "Chalkboard SE", ui-rounded, system-ui, sans-serif;
-    --texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --disp: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   }
 
   * { box-sizing: border-box; }
@@ -55,10 +59,11 @@
     backdrop-filter: blur(6px);
   }
   .topo__dentro { max-width: var(--largura); margin: 0 auto; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between; }
-  .topo__marca { font-family: var(--mao); font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--tinta); }
+  .topo__marca { font-family: var(--disp); font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--tinta); white-space: nowrap; }
   .topo__lista { list-style: none; display: none; margin: 0; padding: 0; overflow-x: auto; white-space: nowrap; }
-  .topo__lista li { margin-left: 0.85rem; }
-  .topo__lista a { text-decoration: none; color: var(--tinta-2); font-size: 0.9rem; }
+  .topo__dentro nav { min-width: 0; }
+  .topo__lista li { margin-left: 0.75rem; }
+  .topo__lista a { text-decoration: none; color: var(--tinta-2); font-size: 0.85rem; }
   .topo__lista a:hover { color: var(--laranja); }
   .progresso { height: 3px; background: var(--laranja-vivo); width: 0; }
   @media (min-width: 60rem) { .topo__lista { display: flex; } }
@@ -66,13 +71,13 @@
   /* Estrutura */
   .faixa { max-width: var(--largura); margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
   section.bloco { padding-top: 4rem; padding-bottom: 2rem; scroll-margin-top: 4rem; }
-  h1, h2, h3 { font-family: var(--mao); line-height: 1.2; }
-  h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: 0.5rem 0 1rem; }
+  h1, h2, h3 { font-family: var(--disp); line-height: 1.15; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 0.5rem 0 1rem; }
   h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 1rem; }
   h3 { font-size: 1.35rem; margin: 1.5rem 0 0.5rem; }
   .sublinhado { background-image: linear-gradient(transparent 82%, rgba(31, 79, 191, 0.35) 82%); }
   .etiqueta {
-    display: inline-block; font-family: var(--mao); color: var(--laranja);
+    display: inline-block; font-family: var(--disp); color: var(--laranja);
     border: 2px solid var(--laranja-vivo); border-radius: 999px; padding: 0.1rem 0.8rem; font-size: 0.95rem;
   }
   .lead { font-size: 1.2rem; color: var(--tinta-2); max-width: 46rem; }
@@ -92,10 +97,10 @@
   }
   .nota--alerta { border-left-color: var(--laranja-vivo); background: var(--vermelho-claro); }
   .geek { border-left: 4px dashed var(--borda); background: var(--papel-2); padding: 0.75rem 1rem; border-radius: 0 var(--raio) var(--raio) 0; margin: 1rem 0 0; }
-  .geek strong { font-family: var(--mao); }
-  .nota strong { font-family: var(--mao); }
+  .geek strong { font-family: var(--disp); }
+  .nota strong { font-family: var(--disp); }
   .botao {
-    font: inherit; font-family: var(--mao); font-weight: 700; cursor: pointer;
+    font: inherit; font-family: var(--disp); font-weight: 700; cursor: pointer;
     background: var(--cartao); color: var(--tinta); border: 2px solid var(--borda); border-radius: 10px;
     padding: 0.45rem 1rem; box-shadow: 2px 2px 0 var(--borda); transition: transform 0.1s;
   }
@@ -115,13 +120,13 @@
   /* Herói com pilha 3D */
   .heroi { padding-top: 3rem; display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 60rem) { .heroi { grid-template-columns: 1.1fr 1fr; } }
-  .heroi__frase { font-family: var(--mao); font-size: 1.5rem; color: var(--laranja); margin: 0.5rem 0 1rem; }
+  .heroi__frase { font-family: var(--disp); font-size: 1.5rem; color: var(--laranja); margin: 0.5rem 0 1rem; }
   .palco { perspective: 1100px; height: 24rem; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; position: relative; }
   .palco:active { cursor: grabbing; }
   .pilha { position: relative; width: 17rem; height: 17rem; transform-style: preserve-3d; transition: transform 0.08s linear; }
   .placa {
     position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: flex-start; justify-content: center;
-    font-family: var(--mao); font-weight: 700; border: 3px solid var(--borda); padding-top: 0.6rem;
+    font-family: var(--disp); font-weight: 700; border: 3px solid var(--borda); padding-top: 0.6rem;
     transform-style: preserve-3d; cursor: pointer; transition: transform 0.6s, box-shadow 0.3s;
     color: var(--tinta); font-size: 1.05rem;
   }
@@ -140,11 +145,11 @@
   .no {
     position: absolute; width: 7.5rem; transform: translate(-50%, -50%); text-align: center;
     background: var(--cartao); border: 2px solid var(--borda); border-radius: 10px; padding: 0.3rem;
-    font-family: var(--mao); font-size: 0.95rem; transition: background 0.3s, transform 0.3s;
+    font-family: var(--disp); font-size: 0.95rem; transition: background 0.3s, transform 0.3s;
   }
   .no.ativo { background: var(--azul); color: #fff; transform: translate(-50%, -50%) scale(1.12); }
   @media (max-width: 26rem) { .no { width: 6rem; font-size: 0.85rem; } }
-  .roda__centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-family: var(--mao); }
+  .roda__centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-family: var(--disp); }
   .roda__centro strong { display: block; font-size: 2rem; }
   .registro { background: var(--codigo); color: var(--codigo-texto); font-family: var(--mono); font-size: 0.88rem; border-radius: 10px; padding: 1rem; min-height: 14rem; max-height: 20rem; overflow-y: auto; }
   .registro p { margin: 0 0 0.35rem; }
@@ -153,7 +158,7 @@
 
   /* Fluxo de setas */
   .fluxo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0; }
-  .fluxo__passo { border: 2px solid var(--borda); border-radius: 10px; padding: 0.5rem 0.9rem; background: var(--cartao); font-family: var(--mao); transition: transform 0.5s, box-shadow 0.5s; }
+  .fluxo__passo { border: 2px solid var(--borda); border-radius: 10px; padding: 0.5rem 0.9rem; background: var(--cartao); font-family: var(--disp); transition: transform 0.5s, box-shadow 0.5s; }
   .fluxo__passo small { display: block; font-family: var(--texto); font-size: 0.8rem; color: var(--tinta-2); }
   .fluxo__passo.visivel { transform: translateY(-3px); box-shadow: 3px 3px 0 var(--borda); }
   .fluxo__passo--erro { border-color: var(--laranja-vivo); color: var(--laranja); }
@@ -167,7 +172,7 @@
   .vira__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow-y: auto; }
   .vira__verso { transform: rotateY(180deg); }
   .numeros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 1rem 0; }
-  .numero strong { display: block; font-family: var(--mao); font-size: 2.2rem; line-height: 1; color: var(--azul); }
+  .numero strong { display: block; font-family: var(--disp); font-size: 2.2rem; line-height: 1; color: var(--azul); }
   .numero:nth-child(even) strong { color: var(--laranja); }
   .numero span { font-size: 0.9rem; color: var(--tinta-2); }
 
@@ -179,7 +184,7 @@
     position: absolute; inset: 0; border: 2px solid var(--borda); border-radius: var(--raio); background: var(--cartao);
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     font: inherit; cursor: pointer; backface-visibility: hidden; padding: 0.5rem;
-    font-family: var(--mao); color: var(--tinta);
+    font-family: var(--disp); color: var(--tinta);
   }
   .fase b { font-size: 2.6rem; line-height: 1; color: var(--azul); }
   .fase.atual { border-color: var(--laranja-vivo); box-shadow: 0 0 0 4px rgba(224, 85, 42, 0.3); }
@@ -189,7 +194,7 @@
 
   /* Régua de rigor */
   .regua { width: 100%; accent-color: var(--azul); }
-  .regua-rotulos { display: flex; justify-content: space-between; font-family: var(--mao); font-size: 0.95rem; }
+  .regua-rotulos { display: flex; justify-content: space-between; font-family: var(--disp); font-size: 0.95rem; }
 
   /* Lab de guards */
   .codigo-lab { list-style: none; margin: 0; padding: 1rem; background: var(--codigo); color: var(--codigo-texto); border-radius: 10px; font-family: var(--mono); font-size: 0.86rem; overflow-x: auto; position: relative; }
@@ -220,13 +225,13 @@
   .verify li.passou::before { content: "✓ "; color: #8fe0a9; }
   .verify li.passou { color: #e8e6e3; }
   .verify { padding: 1rem; margin: 0; background: var(--codigo); color: #9a9a9a; border-radius: 10px; }
-  .verde { font-family: var(--mao); font-size: 1.4rem; color: var(--verde); min-height: 2rem; }
+  .verde { font-family: var(--disp); font-size: 1.4rem; color: var(--verde); min-height: 2rem; }
 
   /* Tabela */
   .tabela-rolagem { overflow-x: auto; position: relative; }
   table { border-collapse: collapse; width: 100%; background: var(--cartao); border: 2px solid var(--borda); border-radius: var(--raio); }
   th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid #ddd5ca; vertical-align: top; }
-  thead th { font-family: var(--mao); background: var(--papel-2); }
+  thead th { font-family: var(--disp); background: var(--papel-2); }
   td { min-width: 9rem; }
 
   /* Quiz */
@@ -241,7 +246,7 @@
   /* Glossário */
   dl.glossario { display: grid; gap: 0.75rem; }
   @media (min-width: 48rem) { dl.glossario { grid-template-columns: 12rem 1fr; } }
-  dl.glossario dt { font-family: var(--mao); font-weight: 700; color: var(--azul); }
+  dl.glossario dt { font-family: var(--disp); font-weight: 700; color: var(--azul); }
   dl.glossario dd { margin: 0; }
 
   /* Vídeo */
@@ -249,7 +254,7 @@
   /* Destaque: apresentação animada em 3D */
   .apres { padding-top: 2rem; display: grid; gap: 1.5rem; align-items: center; }
   @media (min-width: 60rem) { .apres { grid-template-columns: 0.8fr 1.4fr; gap: 2.5rem; } }
-  .apres__titulo { font-family: var(--mao); font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 0.6rem 0 0.75rem; }
+  .apres__titulo { font-family: var(--disp); font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 0.6rem 0 0.75rem; }
   .apres__quadro { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--borda); border-radius: var(--raio); box-shadow: 4px 4px 0 var(--borda); overflow: hidden; background: #fff; }
   .apres__quadro iframe { display: block; width: 100%; height: 100%; border: 0; }
   .apres__capa { all: unset; position: absolute; inset: 0; cursor: pointer; display: block; }
@@ -259,7 +264,7 @@
   .apres__play {
     position: absolute; right: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem;
     background: var(--tinta); color: #fff; border-radius: 999px; padding: 0.55rem 1.1rem 0.55rem 0.9rem;
-    font-family: var(--mao); font-weight: 700; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(29, 29, 31, 0.25);
+    font-family: var(--disp); font-weight: 700; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(29, 29, 31, 0.25);
   }
   .apres__play::before { content: ""; width: 0; height: 0; border-left: 0.75rem solid var(--laranja-vivo); border-top: 0.45rem solid transparent; border-bottom: 0.45rem solid transparent; }
   .apres__dica { font-size: 0.95rem; color: var(--tinta-2); }
@@ -270,14 +275,14 @@
   .transcricao { max-height: 24rem; overflow-y: auto; background: var(--cartao); border: 1px solid #d9d2c7; border-radius: 10px; padding: 0.75rem 1rem; }
   .transcricao p { margin: 0 0 0.4rem; }
   .marca-tempo { font-family: var(--mono); font-size: 0.85rem; color: var(--azul); margin-right: 0.4rem; }
-  details > summary { cursor: pointer; font-family: var(--mao); font-weight: 700; margin: 0.5rem 0; }
+  details > summary { cursor: pointer; font-family: var(--disp); font-weight: 700; margin: 0.5rem 0; }
 
   /* Demos dos bugs */
   article.cartao + article.cartao { margin-top: 1.25rem; }
   .compara { display: grid; gap: 0.75rem; margin: 0.75rem 0; }
   @media (min-width: 40rem) { .compara { grid-template-columns: 1fr 1fr; } }
   .compara > div { min-width: 0; background: var(--papel-2); border-radius: 10px; padding: 0.75rem 1rem; }
-  .compara h4 { margin: 0 0 0.35rem; font-family: var(--mao); font-size: 1.05rem; }
+  .compara h4 { margin: 0 0 0.35rem; font-family: var(--disp); font-size: 1.05rem; }
   .compara code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .res-ok { color: #17613a; font-weight: 700; }
   .res-ruim { color: var(--laranja); font-weight: 700; }
@@ -301,7 +306,7 @@
   .arvore { background: var(--cartao); color: var(--tinta); border: 2px solid var(--borda); }
   .passos-tutorial { counter-reset: passo; padding-left: 0; list-style: none; }
   .passos-tutorial > li { min-width: 0; counter-increment: passo; position: relative; padding-left: 2.6rem; margin-bottom: 1rem; }
-  .passos-tutorial > li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--azul); color: #fff; font-family: var(--mao); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .passos-tutorial > li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--azul); color: #fff; font-family: var(--disp); font-weight: 700; display: flex; align-items: center; justify-content: center; }
   .esperado { border-left: 4px solid var(--verde); background: var(--verde-claro); padding: 0.5rem 0.9rem; border-radius: 0 10px 10px 0; }
   pre.esperado { color: var(--tinta); }
 
@@ -325,15 +330,16 @@
         <li><a href="#video">Vídeo</a></li>
         <li><a href="#conceito">Conceito</a></li>
         <li><a href="#loop">Loop</a></li>
-        <li><a href="#guiar">Guiar e corrigir</a></li>
+        <li><a href="#guiar">Guiar</a></li>
         <li><a href="#casos">Casos</a></li>
         <li><a href="#fases">9 fases</a></li>
         <li><a href="#laboratorio">Laboratório</a></li>
         <li><a href="#bugs">Bugs</a></li>
         <li><a href="#produto">Produto</a></li>
         <li><a href="#comecar">Mão na massa</a></li>
-        <li><a href="#erros">Erros comuns</a></li>
+        <li><a href="#erros">Erros</a></li>
         <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#alem">Ir além</a></li>
       </ul>
     </nav>
   </div>
@@ -373,6 +379,15 @@
         <a class="botao botao--forte" href="#conceito">Começar pelo conceito</a>
         <a class="botao" href="#video">Assistir ao vídeo</a>
         <a class="botao" href="#comecar">Ir para a prática</a>
+      </div>
+      <div class="nota">
+        <p><strong>Por onde começar?</strong> Escolha a frase que mais combina com você:</p>
+        <ul>
+          <li>"Nunca ouvi falar de harness": comece pela <a href="#conceito">Parte 1, o conceito</a>, e siga na ordem.</li>
+          <li>"Já uso agentes de IA, mas eles repetem erros": vá para a <a href="#guiar">Parte 3, guiar e corrigir</a>, e depois para o <a href="#laboratorio">laboratório</a>.</li>
+          <li>"Quero montar o meu agora": pule para a <a href="#comecar">Parte 9, mão na massa</a>, e volte às outras partes quando surgir dúvida.</li>
+        </ul>
+        <p>Não tem certeza? Faça antes o <a href="#quiz">quiz</a>: cada erro aponta a parte que vale revisar.</p>
       </div>
     </div>
     <div>
@@ -740,6 +755,7 @@
     <h3>1. Rode os guards neste código</h3>
     <p>Código escrito por um agente descuidado dentro de <code>services/relatorios</code>, o serviço que fecha o caixa do dia de cada cinema:</p>
     <ol class="codigo-lab" id="codigo-lab"></ol>
+    <p><strong>Antes de clicar, preveja:</strong> quais linhas o harness vai acusar, e por quê? Anote sua resposta e só então rode os guards. Comparar o palpite com o resultado fixa muito mais do que só ler a saída.</p>
     <div class="botoes">
       <button type="button" class="botao botao--forte" id="rodar-guards">harness guard --all</button>
       <button type="button" class="botao" id="corrigir-codigo">Aplicar a versão corrigida</button>
@@ -1346,6 +1362,35 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
     <h2 id="t-quiz">Teste o que ficou</h2>
     <div id="form-quiz"></div>
     <p class="saida" id="placar" aria-live="polite">Responda as perguntas acima.</p>
+    <p id="revisar" aria-live="polite"></p>
+  </section>
+
+  <!-- Para ir além -->
+  <section class="faixa bloco" id="alem" aria-labelledby="t-alem">
+    <span class="etiqueta">Parte 12 · Para ir além</span>
+    <h2 id="t-alem">O mesmo harness, agora para aprender</h2>
+    <p class="lead">Harness não é exclusividade de quem programa. O <strong>LearnHarness</strong> é um projeto de código aberto que se define como "um harness de agentes para aprender": em vez de escrever código, os agentes de IA planejam e conduzem aulas que partem do que você já entende e vão até o objetivo que você escolheu.</p>
+    <p>Vale explorar o repositório com os olhos deste guia. As mesmas ideias aparecem, só que aplicadas ao ensino:</p>
+    <div class="grade grade--2">
+      <div class="cartao"><h3>1. Medir</h3><p>Primeiro descobre onde o seu entendimento termina. É o equivalente a rodar os guards antes de mexer no código: ninguém corrige o que não mediu.</p></div>
+      <div class="cartao"><h3>2. Planejar</h3><p>Monta um mapa de dependências do ponto atual até o objetivo. Lembra as <a href="#fases">nove fases</a>: cada etapa só faz sentido quando a anterior está firme.</p></div>
+      <div class="cartao"><h3>3. Ensinar</h3><p>Você prevê, recebe a explicação e o entendimento é checado. Feedforward antes, feedback depois, como na <a href="#guiar">Parte 3</a>.</p></div>
+      <div class="cartao"><h3>4. Praticar</h3><p>Sessões separadas, com problemas variados e dicas que se adaptam. E um grafo de conhecimento que persiste entre sessões, papel que aqui cabe à memória e aos ADRs.</p></div>
+    </div>
+    <div class="nota">
+      <p><strong>Sugestão de estudo.</strong> Leia o README e a pasta <code>docs</code> do repositório e procure as peças de harness que você aprendeu aqui: onde está o contexto que guia o agente, onde ficam as verificações e o que é guardado como memória. É um ótimo exercício para fixar o conceito fora do mundo do código.</p>
+      <p>É um aplicativo de desktop (macOS, Windows e Linux), com licença AGPL-3.0, que funciona com o modelo que você escolher: chave de API de um provedor, o Claude Code instalado ou um servidor compatível com a API da OpenAI, inclusive local.</p>
+    </div>
+    <div class="botoes">
+      <a class="botao botao--forte" href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noopener">Repositório no GitHub</a>
+      <a class="botao" href="https://learnharness.ai" target="_blank" rel="noopener">Site do LearnHarness</a>
+    </div>
+    <h3>Apresentação 3D: harness além do código</h3>
+    <p>Uma segunda apresentação animada, com conteúdo próprio e não baseada no vídeo, leva estas ideias para fora do código: guias e sensores, sensores computacionais e inferenciais, rigor proporcional ao risco, manutenção do harness, o ciclo do LearnHarness, a sala de aula, a pesquisa reprodutível e os pipelines de dados.</p>
+    <div class="botoes">
+      <a class="botao botao--forte" href="harness-engineering-alem.html" target="_blank" rel="noopener">Abrir a apresentação</a>
+    </div>
+    <p>Este guia já pega duas ideias emprestadas dele: o bloco "Por onde começar?" no topo mede antes de ensinar, e o quiz aponta a parte que vale revisar a cada erro.</p>
   </section>
 
   <!-- Glossário -->
@@ -1379,7 +1424,7 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
 </main>
 
 <footer class="faixa rodape">
-  <p><strong>Créditos.</strong> Vídeo <cite>Harness engineering: série completa</cite>, de <strong>Diego Santos</strong>: os casos Mandato e SecureCore, o projeto Go Barber, a skill <code>harness-bootstrap</code> e todos os números citados vêm do trabalho dele. Modelo de camadas: Birgitta Böckeler, martinfowler.com.</p>
+  <p><strong>Créditos.</strong> Vídeo <cite>Harness engineering: série completa</cite>, de <strong>Diego Santos</strong>: os casos Mandato e SecureCore, o projeto Go Barber, a skill <code>harness-bootstrap</code> e todos os números citados vêm do trabalho dele. Modelo de camadas: Birgitta Böckeler, martinfowler.com. O ciclo medir, planejar, ensinar e praticar da parte 12 é do projeto <a href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noopener">LearnHarness</a>.</p>
   <p>As simulações das partes 6 e 7 reproduzem o comportamento descrito no vídeo, com exemplos próprios deste guia: o Cine Pipoca, o Cine Estrela e o servidor de MMO são fictícios. O produto da parte 8 é ilustrativo. O mini-harness da parte 9 (Mini Cine) é um exemplo didático próprio deste guia, testado com Node.js 24.</p>
   <p>Esse é o ponto: o harness vem antes do código, e cada erro que se repete vira uma nova trava.</p>
 </footer>
@@ -1826,19 +1871,51 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
 
   /* ---------- Quiz ---------- */
   const QUIZ = [
-    { p: "Cursor, Claude Code e Codex usam o mesmo modelo. O que mais muda o resultado?", o: ["O tamanho do prompt", "O harness em volta do modelo", "A cor do editor"], c: 1, e: "Mesmo modelo, harness diferente, resultado diferente." },
-    { p: "Qual é a regra do Mandato?", o: ["O modelo decide e executa", "O humano escreve todo o código", "O modelo propõe, o ambiente verifica e decide"], c: 2, e: "A decisão final é do ambiente, com regras e verificações." },
-    { p: "No Go Barber, o que acontece com uma regra sem verificação?", o: ["É aceita com aviso", "É recusada", "Vira comentário"], c: 1, e: "Toda regra diz onde vale, de onde veio e como é verificada." },
-    { p: "Um guard precisa ser testado contra...", o: ["um exemplo errado, que precisa pegar, e um certo, que não pode acusar", "só exemplos certos", "nenhum exemplo"], c: 0, e: "Assim se evitam guards cegos e falsos positivos." },
-    { p: "O que o hook de proteção faz quando o agente tenta editar harness/guards?", o: ["Pede desculpas", "Bloqueia a edição antes de ela acontecer", "Desfaz depois"], c: 1, e: "O agente não edita o que o governa." },
-    { p: "Por que o dinheiro é guardado em centavos?", o: ["Ocupa menos espaço", "Ponto flutuante gera erro de arredondamento", "Por estética"], c: 1, e: "Em centavos inteiros, a conta sempre fecha." },
-    { p: "Às 22h30 em São Paulo, o que new Date().toISOString().slice(0, 10) devolve?", o: ["A data de hoje", "A data de amanhã, porque em UTC já passou da meia-noite", "Um erro"], c: 1, e: "São Paulo está 3 horas atrás de UTC; depois das 21h, UTC já está no dia seguinte." },
-    { p: "Instruções, skills e regras são exemplos de...", o: ["feedforward: guiam antes da ação", "feedback: corrigem depois da ação", "baseline"], c: 0, e: "Testes, guards e revisão são o feedback; os dois lados juntos evitam erros repetidos." },
-    { p: "O que pode acontecer com a baseline.json ao longo do tempo?", o: ["Só crescer", "Só encolher", "Qualquer coisa"], c: 1, e: "Nada novo entra; o que foi corrigido precisa sair." },
-    { p: "Se o hook já bloqueia edições perigosas, por que rodar o verify também no CI?", o: ["Não precisa", "O hook só roda na máquina de quem usa o agente; o CI vale para todo mundo", "Porque o CI é mais rápido"], c: 1, e: "O CI é a rede final, independente de ferramenta e de pessoa." },
-    { p: "A checagem b.inicio >= a.inicio && b.inicio < a.fim detecta toda sobreposição de sessões na mesma sala?", o: ["Sim", "Não: perde o caso em que B começa antes de A e termina dentro dele", "Só detecta horários iguais"], c: 1, e: "A forma correta é a.inicio < b.fim && b.inicio < a.fim, e o banco deve garantir com uma restrição." },
-    { p: "Num MMO, duas trocas da mesma espada lendária chegam no mesmo tick e o item é duplicado. Qual correção é a mesma da poltrona F7 vendida duas vezes?", o: ["Pedir ao jogador que não clique duas vezes", "Fazer o banco garantir um único dono por item, numa transação", "Deixar o servidor mais rápido"], c: 1, e: "Checar no código não basta com pedidos simultâneos: quem recusa a duplicata é o banco, e a chave de idempotência evita o clique repetido." },
+    { p: "Cursor, Claude Code e Codex usam o mesmo modelo. O que mais muda o resultado?", o: ["O tamanho do prompt", "O harness em volta do modelo", "A cor do editor"], c: 1, e: "Mesmo modelo, harness diferente, resultado diferente.", s: "conceito" },
+    { p: "Qual é a regra do Mandato?", o: ["O modelo decide e executa", "O humano escreve todo o código", "O modelo propõe, o ambiente verifica e decide"], c: 2, e: "A decisão final é do ambiente, com regras e verificações.", s: "casos" },
+    { p: "No Go Barber, o que acontece com uma regra sem verificação?", o: ["É aceita com aviso", "É recusada", "Vira comentário"], c: 1, e: "Toda regra diz onde vale, de onde veio e como é verificada.", s: "fases" },
+    { p: "Um guard precisa ser testado contra...", o: ["um exemplo errado, que precisa pegar, e um certo, que não pode acusar", "só exemplos certos", "nenhum exemplo"], c: 0, e: "Assim se evitam guards cegos e falsos positivos.", s: "erros" },
+    { p: "O que o hook de proteção faz quando o agente tenta editar harness/guards?", o: ["Pede desculpas", "Bloqueia a edição antes de ela acontecer", "Desfaz depois"], c: 1, e: "O agente não edita o que o governa.", s: "laboratorio" },
+    { p: "Por que o dinheiro é guardado em centavos?", o: ["Ocupa menos espaço", "Ponto flutuante gera erro de arredondamento", "Por estética"], c: 1, e: "Em centavos inteiros, a conta sempre fecha.", s: "bugs" },
+    { p: "Às 22h30 em São Paulo, o que new Date().toISOString().slice(0, 10) devolve?", o: ["A data de hoje", "A data de amanhã, porque em UTC já passou da meia-noite", "Um erro"], c: 1, e: "São Paulo está 3 horas atrás de UTC; depois das 21h, UTC já está no dia seguinte.", s: "bugs" },
+    { p: "Instruções, skills e regras são exemplos de...", o: ["feedforward: guiam antes da ação", "feedback: corrigem depois da ação", "baseline"], c: 0, e: "Testes, guards e revisão são o feedback; os dois lados juntos evitam erros repetidos.", s: "guiar" },
+    { p: "O que pode acontecer com a baseline.json ao longo do tempo?", o: ["Só crescer", "Só encolher", "Qualquer coisa"], c: 1, e: "Nada novo entra; o que foi corrigido precisa sair.", s: "erros" },
+    { p: "Se o hook já bloqueia edições perigosas, por que rodar o verify também no CI?", o: ["Não precisa", "O hook só roda na máquina de quem usa o agente; o CI vale para todo mundo", "Porque o CI é mais rápido"], c: 1, e: "O CI é a rede final, independente de ferramenta e de pessoa.", s: "comecar" },
+    { p: "A checagem b.inicio >= a.inicio && b.inicio < a.fim detecta toda sobreposição de sessões na mesma sala?", o: ["Sim", "Não: perde o caso em que B começa antes de A e termina dentro dele", "Só detecta horários iguais"], c: 1, e: "A forma correta é a.inicio < b.fim && b.inicio < a.fim, e o banco deve garantir com uma restrição.", s: "bugs" },
+    { p: "Num MMO, duas trocas da mesma espada lendária chegam no mesmo tick e o item é duplicado. Qual correção é a mesma da poltrona F7 vendida duas vezes?", o: ["Pedir ao jogador que não clique duas vezes", "Fazer o banco garantir um único dono por item, numa transação", "Deixar o servidor mais rápido"], c: 1, e: "Checar no código não basta com pedidos simultâneos: quem recusa a duplicata é o banco, e a chave de idempotência evita o clique repetido.", s: "bugs" },
   ];
+
+  // Cada pergunta aponta a seção que a explica: o erro vira um caminho de revisão.
+  const SECOES_QUIZ = {
+    conceito: "Parte 1 · O que é harness",
+    guiar: "Parte 3 · Guiar e corrigir",
+    casos: "Parte 4 · Dois casos reais",
+    fases: "Parte 5 · Nove fases",
+    laboratorio: "Parte 6 · Laboratório",
+    bugs: "Parte 7 · Os bugs por trás dos guards",
+    comecar: "Parte 9 · Mão na massa",
+    erros: "Parte 10 · Erros comuns",
+  };
+
+  function linkSecao(id) {
+    const a = criar("a", SECOES_QUIZ[id]);
+    a.href = `#${id}`;
+    return a;
+  }
+
+  function mostrarRevisao(acertos) {
+    const alvo = $("#revisar");
+    const errados = [...acertos].filter(([, certo]) => !certo).map(([i]) => QUIZ[i].s);
+    const secoes = [...new Set(errados)];
+    alvo.replaceChildren();
+    if (!secoes.length) return;
+    alvo.append(document.createTextNode("Vale revisar: "));
+    secoes.forEach((id, k) => {
+      if (k) alvo.append(document.createTextNode(", "));
+      alvo.append(linkSecao(id));
+    });
+    alvo.append(document.createTextNode("."));
+  }
 
   function iniciarQuiz() {
     const form = $("#form-quiz");
@@ -1858,9 +1935,11 @@ HARNESS VERMELHO: ainda não está pronto.</code></pre>
           const certo = k === q.c;
           acertos.set(i, certo);
           ret.className = `retorno ${certo ? "certo" : "errado"}`;
-          ret.textContent = certo ? `Certo! ${q.e}` : `Ainda não. ${q.e}`;
+          ret.textContent = certo ? `Certo! ${q.e}` : `Ainda não. ${q.e} Reveja: `;
+          if (!certo) ret.append(linkSecao(q.s), document.createTextNode("."));
           const total = [...acertos.values()].filter(Boolean).length;
           $("#placar").textContent = `Acertos: ${total} de ${QUIZ.length}.`;
+          mostrarRevisao(acertos);
         });
         lab.append(inp, document.createTextNode(` ${op}`));
         fs.append(lab);
