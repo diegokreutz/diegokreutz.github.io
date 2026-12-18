@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colaboradores · Diego Kreutz</title>
+    <meta
+      name="description"
+      content="Mapa dos coautores de Diego Kreutz: onde estão hoje as pessoas com quem ele publicou, com fios que saem de Alegrete até cada cidade."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://server.arcgisonline.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="preload"
+      as="style"
+      onload="this.rel='stylesheet'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin
+    />
+    <link rel="stylesheet" href="estilo.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin
+    ></script>
+    <script defer src="dados.js"></script>
+    <script defer src="mapa.js"></script>
+  </head>
+  <body>
+    <header class="topo">
+      <a class="topo__marca" href="../">Diego Kreutz</a>
+      <nav class="topo__nav" aria-label="Principal">
+        <a href="../#publications">Publicações</a>
+        <a href="../papers/">Artigos</a>
+        <a href="../students/">Alunos</a>
+        <a class="ativo" href="./" aria-current="page">Colaboradores</a>
+      </nav>
+    </header>
+
+    <main class="palco">
+      <section class="painel" aria-labelledby="titulo">
+        <p class="painel__sobre">Colaboradores</p>
+        <h1 id="titulo">Com quem publico</h1>
+        <ul class="numeros" id="numeros" aria-label="Resumo"></ul>
+
+        <div class="legenda" aria-hidden="true">
+          <div class="legenda__item">
+            <svg width="44" height="22" viewBox="0 0 44 22">
+              <path d="M2 20 Q22 -2 42 20" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <path d="M2 20 Q22 4 42 20" fill="none" stroke="currentColor" stroke-width="4" />
+            </svg>
+            <span>fio mais grosso, mais publicações em comum</span>
+          </div>
+          <div class="legenda__item">
+            <span class="legenda__selo">12</span>
+            <span>cidade com várias pessoas mostra a contagem</span>
+          </div>
+        </div>
+
+        <div class="filtros">
+          <label class="busca">
+            <span class="sr">Buscar por nome, instituição ou cidade</span>
+            <input id="busca" type="search" placeholder="Buscar nome, instituição ou cidade" autocomplete="off" />
+          </label>
+          <label class="chave">
+            <input id="confirmados" type="checkbox" />
+            <span>Só afiliação atual confirmada</span>
+          </label>
+        </div>
+
+        <div id="lista" class="lista"></div>
+
+        <p class="nota">
+          Levantamento de dezembro de 2026 a partir do Google Scholar, OpenAlex, DBLP, ORCID e da página de publicações. Cada pessoa aparece na cidade da
+          instituição atual (ou da última afiliação conhecida, quando não confirmada); as coordenadas são do centro do município.
+        </p>
+      </section>
+
+      <div class="mapa-area">
+        <section id="mapa" class="mapa" aria-label="Mapa dos coautores por cidade, com um fio saindo de Alegrete até cada cidade"></section>
+        <div class="vistas" role="group" aria-label="Enquadramentos do mapa">
+          <button type="button" data-vista="rs">Rio Grande do Sul</button>
+          <button type="button" data-vista="br" class="ativo">Brasil</button>
+          <button type="button" data-vista="eu">Europa</button>
+          <button type="button" data-vista="mundo">Mundo</button>
+        </div>
+        <figure class="encarte" aria-hidden="true">
+          <div id="encarte" class="encarte__mapa"></div>
+          <figcaption>o mundo inteiro · clique para ir</figcaption>
+        </figure>
+        <aside id="cartao" class="cartao" aria-live="polite" tabindex="-1" hidden></aside>
+      </div>
+    </main>
+  </body>
+</html>

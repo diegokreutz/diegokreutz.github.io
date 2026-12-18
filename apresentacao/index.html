@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Kreutz: números, conquistas e destaques</title>
+<meta name="description" content="Apresentação 3D animada com os números, as conquistas e os destaques da carreira de Diego Kreutz, Professor Associado da UNIPAMPA.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/apresentacao.css">
+<script src="js/three.min.js" defer></script>
+<script src="js/cenas.js" defer></script>
+<script src="js/palco.js" defer></script>
+</head>
+<body>
+
+<canvas class="cena3d" id="cena3d" aria-hidden="true"></canvas>
+<div class="veu" id="veu"></div>
+<div class="progresso" id="progresso"></div>
+
+<main class="palco" id="palco">
+
+  <!-- 1. CAPA -->
+  <section class="slide" data-cena="rede" aria-label="Capa">
+    <p class="rot r" style="--i:0">CIBERSEGURANÇA · REDES · SISTEMAS DISTRIBUÍDOS · IA</p>
+    <h1 class="manchete manchete--nome">
+      <span class="linha-revela" style="--i:1"><span>Diego</span></span>
+      <span class="linha-revela" style="--i:2"><span class="destaque">Kreutz</span></span>
+    </h1>
+    <hr class="filete r" style="--i:4">
+    <p class="texto r" style="--i:5">Professor Associado da Universidade Federal do Pampa (UNIPAMPA). Pesquisa em segurança que se mede, se publica e se reproduz.</p>
+    <p class="selo r" style="--i:6">Doutor por Luxemburgo · Pós-doutor pela Monash</p>
+    <div class="oculto notas-texto">Abertura. Cada ponto da esfera é um nó de uma rede distribuída, e os pulsos azuis são mensagens circulando: o fio condutor de toda a trajetória, de SDN a blockchain e IA.</div>
+  </section>
+
+  <!-- 2. TRAJETÓRIA -->
+  <section class="slide" data-cena="trajetoria" aria-labelledby="t2">
+    <p class="rot r" style="--i:0">TRAJETÓRIA</p>
+    <h2 class="manchete" id="t2">
+      <span class="linha-revela" style="--i:1"><span>De Luxemburgo</span></span>
+      <span class="linha-revela" style="--i:2"><span>ao <span class="destaque">Pampa.</span></span></span>
+    </h2>
+    <ol class="marcos">
+      <li class="r" style="--i:4"><b>DOUTORADO</b><span>Universidade de Luxemburgo, tese com Excellent Thesis Award</span></li>
+      <li class="r" style="--i:5"><b>PÓS-DOUTORADO</b><span>Monash University, Austrália</span></li>
+      <li class="r" style="--i:6"><b>DOCÊNCIA</b><span>Professor Associado na UNIPAMPA, Alegrete (RS)</span></li>
+      <li class="r" style="--i:7"><b>LIDERANÇA</b><span>Coordenador da CESeg/SBC, 2026–2028</span></li>
+    </ol>
+    <div class="oculto notas-texto">Quatro marcos, quatro pilares na cena. O último, em âmbar, é a coordenação da Comissão Especial de Cibersegurança da SBC, de 2026 a 2028.</div>
+  </section>
+
+  <!-- 3. NÚMEROS -->
+  <section class="slide" data-cena="numeros" aria-labelledby="t3">
+    <p class="rot r" style="--i:0">EM NÚMEROS</p>
+    <h2 class="manchete" id="t3">
+      <span class="linha-revela" style="--i:1"><span>Produção que a</span></span>
+      <span class="linha-revela" style="--i:2"><span>comunidade <span class="destaque">cita.</span></span></span>
+    </h2>
+    <dl class="numeros r" style="--i:4">
+      <div><dt><span data-contar="10" data-atraso="0.8">10</span>k+</dt><dd>citações no Google Scholar</dd></div>
+      <div><dt><span data-contar="100" data-atraso="0.9">100</span>+</dt><dd>artigos em conferências</dd></div>
+      <div><dt><span data-contar="30" data-atraso="1">30</span>+</dt><dd>artigos em periódicos</dd></div>
+      <div><dt><span data-contar="50" data-atraso="1.1">50</span>+</dt><dd>prêmios e distinções</dd></div>
+    </dl>
+    <p class="fonte r" style="--i:6">Fontes: Google Scholar e currículo Lattes. Valores arredondados para baixo.</p>
+    <div class="oculto notas-texto">Cada bloco da maquete é um artigo: os brancos são de conferências, os azuis, de periódicos.</div>
+  </section>
+
+  <!-- 4. SDN -->
+  <section class="slide" data-cena="sdn" aria-labelledby="t4">
+    <p class="rot r" style="--i:0">FUNDAMENTOS</p>
+    <h2 class="manchete" id="t4">
+      <span class="linha-revela" style="--i:1"><span>Ajudou a definir as</span></span>
+      <span class="linha-revela" style="--i:2"><span>redes <span class="destaque">programáveis.</span></span></span>
+    </h2>
+    <ul class="lista">
+      <li class="r" style="--i:4"><b>Software-Defined Networking: A Comprehensive Survey</b><small>Proceedings of the IEEE, 2015</small></li>
+      <li class="r" style="--i:5">The KISS Principle in SDN<small>IEEE Security &amp; Privacy, 2018</small></li>
+      <li class="r" style="--i:6">ANCHOR: segurança logicamente centralizada<small>ACM Transactions on Privacy and Security, 2019</small></li>
+    </ul>
+    <p class="selo r" style="--i:7">Artigo considerado para o Test of Time Award 2024 da ACM SIGCOMM</p>
+    <div class="oculto notas-texto">Na cena, o plano de controle replicado no alto programa os switches abaixo: a ideia de SDN segura e tolerante a falhas.</div>
+  </section>
+
+  <!-- 5. LINHAS DE PESQUISA -->
+  <section class="slide" data-cena="linhas" aria-labelledby="t5">
+    <p class="rot r" style="--i:0">PESQUISA</p>
+    <h2 class="manchete" id="t5">
+      <span class="linha-revela" style="--i:1"><span>Quatro linhas, um fio:</span></span>
+      <span class="linha-revela" style="--i:2"><span class="destaque">segurança.</span></span>
+    </h2>
+    <ul class="lista">
+      <li class="r" style="--i:4"><b>IA para segurança</b> e segurança da IA</li>
+      <li class="r" style="--i:5"><b>Malware</b> detectado com grandes bases de dados</li>
+      <li class="r" style="--i:6"><b>Pesquisa reprodutível</b> com artefatos abertos</li>
+      <li class="r" style="--i:7"><b>Sistemas distribuídos</b> resilientes e blockchain</li>
+    </ul>
+    <div class="oculto notas-texto">As quatro linhas orbitam o mesmo núcleo. Exemplos recentes: vazamento de dados pessoais em modelos de linguagem quantizados (SBSeg 2026), jailbreaks universais (SBSeg 2025) e assinaturas pós-quânticas em blockchains (IEEE TrustCom 2025).</div>
+  </section>
+
+  <!-- 6. DADOS ABERTOS -->
+  <section class="slide" data-cena="dados" aria-labelledby="t6">
+    <p class="rot r" style="--i:0">DADOS ABERTOS</p>
+    <h2 class="manchete" id="t6">
+      <span class="linha-revela" style="--i:1"><span>Bases que a área</span></span>
+      <span class="linha-revela" style="--i:2"><span>inteira <span class="destaque">reutiliza.</span></span></span>
+    </h2>
+    <p class="gigante r" style="--i:4"><span data-contar="1.34" data-dec="2" data-atraso="0.9" data-dur="2.6">1,34</span> mi</p>
+    <p class="texto r" style="--i:5">aplicativos Android no MH-1M, publicado na Scientific Data (Nature), com mais de 400 GB abertos.</p>
+    <dl class="numeros r" style="--i:6">
+      <div><dt><span data-contar="52895" data-atraso="1.4">52.895</span></dt><dd>imagens Docker no ChimangoScan</dd></div>
+      <div><dt><span data-contar="60" data-atraso="1.5">60</span></dt><dd>ataques reprodutíveis no AttackZoo</dd></div>
+    </dl>
+    <div class="oculto notas-texto">Mil cubos se juntam num bloco: cada um representa mais de mil aplicativos do MH-1M. Os vermelhos são malware.</div>
+  </section>
+
+  <!-- 7. FERRAMENTAS -->
+  <section class="slide" data-cena="ferramentas" aria-labelledby="t7">
+    <p class="rot r" style="--i:0">FERRAMENTAS ABERTAS</p>
+    <h2 class="manchete" id="t7">
+      <span class="linha-revela" style="--i:1"><span>Do artigo ao software</span></span>
+      <span class="linha-revela" style="--i:2"><span>que <span class="destaque">qualquer um roda.</span></span></span>
+    </h2>
+    <dl class="numeros numeros--3 r" style="--i:4">
+      <div><dt><span data-contar="20" data-atraso="0.8">20</span>+</dt><dd>ferramentas e artefatos</dd></div>
+      <div><dt><span data-contar="9" data-atraso="0.9">9</span></dt><dd>ferramentas premiadas</dd></div>
+      <div><dt>5/5</dt><dd>destaques do SBSeg 2024</dd></div>
+    </dl>
+    <p class="texto r" style="--i:6">AnonShield, MalDataGen, MH-FSF, AdminForge, ZeroLINC e MulitaMiner, nos Salões de Ferramentas da SBC.</p>
+    <div class="oculto notas-texto">Vinte blocos formam a pirâmide; os nove azuis são ferramentas premiadas. Os cinco Featured Artifacts do SBSeg 2024 vieram todos de ferramentas coautoradas por Diego.</div>
+  </section>
+
+  <!-- 8. AVALIAÇÃO DE ARTEFATOS -->
+  <section class="slide" data-cena="artefatos" aria-labelledby="t8">
+    <p class="rot r" style="--i:0">REPRODUTIBILIDADE</p>
+    <h2 class="manchete" id="t8">
+      <span class="linha-revela" style="--i:1"><span>Levou a avaliação de</span></span>
+      <span class="linha-revela" style="--i:2"><span><span class="destaque">artefatos</span> ao Brasil.</span></span>
+    </h2>
+    <p class="texto r" style="--i:4">Desde 2022, com Tiago Heinrich, no SBSeg e no SBRC: avaliação aberta e educativa, com quatro selos de reprodutibilidade.</p>
+    <dl class="numeros r" style="--i:5">
+      <div><dt><span data-contar="18" data-atraso="1">18</span></dt><dd>prêmios de artefatos, 2022–2026</dd></div>
+      <div><dt><span data-contar="4" data-atraso="1.1">4</span></dt><dd>prêmios de melhor avaliador</dd></div>
+    </dl>
+    <p class="selo r" style="--i:7">Em 2026, chega à trilha principal do SBRC</p>
+    <div class="oculto notas-texto">Os quatro selos giram e se apresentam; a pilha ao lado tem dezoito moedas, uma por prêmio de artefato. O relato da experiência saiu na ACM SIGCOMM CCR em 2026.</div>
+  </section>
+
+  <!-- 9. PRÊMIOS 2026 -->
+  <section class="slide" data-cena="premios" aria-labelledby="t9">
+    <p class="rot r" style="--i:0">PRÊMIOS EM 2026</p>
+    <h2 class="manchete" id="t9">
+      <span class="linha-revela" style="--i:1"><span>Cinco prêmios</span></span>
+      <span class="linha-revela" style="--i:2"><span>em <span class="destaque">um só ano.</span></span></span>
+    </h2>
+    <ul class="lista lista--premios">
+      <li class="r" style="--i:4">Melhor Artefato, <b>SBSeg 2026</b></li>
+      <li class="r" style="--i:5">Menção Honrosa (AdminForge), <b>SBSeg 2026</b></li>
+      <li class="r" style="--i:6">Melhor Artigo, <b>SBCUP 2026</b></li>
+      <li class="r" style="--i:7">Melhor Artigo, <b>CBlockchain 2026</b></li>
+      <li class="r" style="--i:8">Melhor Artefato (AnonShield), <b>SBRC 2026</b></li>
+    </ul>
+    <div class="oculto notas-texto">Cinco estrelas entram em órbita do troféu, uma por prêmio de 2026. Antes delas, o Google Award no SBSeg 2025 e o Best Paper no Salão de Ferramentas do SBRC 2025.</div>
+  </section>
+
+  <!-- 10. PROJETOS -->
+  <section class="slide" data-cena="projetos" aria-labelledby="t10">
+    <p class="rot r" style="--i:0">PROJETOS FINANCIADOS</p>
+    <h2 class="manchete" id="t10">
+      <span class="linha-revela" style="--i:1"><span>Pesquisa com recursos</span></span>
+      <span class="linha-revela" style="--i:2"><span>e <span class="destaque">parceiros.</span></span></span>
+    </h2>
+    <p class="gigante r" style="--i:4">R$ <span data-contar="4.8" data-dec="1" data-atraso="0.9" data-dur="2.4">4,8</span> mi+</p>
+    <p class="texto r" style="--i:5">em oito projetos recentes, com Motorola, RNP, CNPq e FAPERGS.</p>
+    <ul class="lista">
+      <li class="r" style="--i:6"><b>Malware Hunter</b>, Motorola: R$ 3,5 milhões</li>
+      <li class="r" style="--i:7"><b>GT-IoTEdu</b>, RNP: R$ 600 mil</li>
+    </ul>
+    <div class="oculto notas-texto">Cada pilha de moedas é um projeto: Malware Hunter, GT-IoTEdu, GT-LFI, GT-Malware DataLab, CYBERGUARD, GT-Smart AgroRAF e duas bolsas da FAPERGS.</div>
+  </section>
+
+  <!-- 11. COMUNIDADE -->
+  <section class="slide" data-cena="comunidade" aria-labelledby="t11">
+    <p class="rot r" style="--i:0">SERVIÇO À COMUNIDADE</p>
+    <h2 class="manchete" id="t11">
+      <span class="linha-revela" style="--i:1"><span>Liderança na</span></span>
+      <span class="linha-revela" style="--i:2"><span>comunidade de <span class="destaque">segurança.</span></span></span>
+    </h2>
+    <ul class="lista">
+      <li class="r" style="--i:4">Coordenador da <b>CESeg/SBC</b>, 2026–2028</li>
+      <li class="r" style="--i:5">Coordenador geral do <b>SBSeg 2024</b></li>
+      <li class="r" style="--i:6">Coordenador de programa do <b>SBSeg 2025</b> e do <b>SBCUP 2026</b></li>
+      <li class="r" style="--i:7">Revisor de periódicos como IEEE TDSC, ACM Computing Surveys e IEEE/ACM ToN</li>
+    </ul>
+    <div class="oculto notas-texto">Anéis de pessoas se formam em volta do pódio: comitês de programa, de artefatos e de competições, de 2020 a 2026.</div>
+  </section>
+
+  <!-- 12. FORMAÇÃO E EXTENSÃO -->
+  <section class="slide" data-cena="formacao" aria-labelledby="t12">
+    <p class="rot r" style="--i:0">FORMAÇÃO E EXTENSÃO</p>
+    <h2 class="manchete" id="t12">
+      <span class="linha-revela" style="--i:1"><span>Formando a</span></span>
+      <span class="linha-revela" style="--i:2"><span><span class="destaque">próxima geração.</span></span></span>
+    </h2>
+    <dl class="numeros r" style="--i:4">
+      <div><dt><span data-contar="50" data-atraso="0.9">50</span>+</dt><dd>estudantes no UniHacker.Club</dd></div>
+      <div><dt><span data-contar="6" data-atraso="1">6</span></dt><dd>projetos de extensão e inovação, 2026–2029</dd></div>
+    </dl>
+    <p class="texto r" style="--i:6">Pampa CTF, Pampa IA, IA na Sociedade, Codefolio e Pint of Science Alegrete.</p>
+    <div class="oculto notas-texto">Cinquenta estudantes avançam até a bandeira do CTF. O Pampa CTF é uma plataforma gratuita e gamificada de aprendizagem em cibersegurança, com competições abertas.</div>
+  </section>
+
+  <!-- 13. ENCERRAMENTO -->
+  <section class="slide" data-cena="fim" aria-labelledby="t13">
+    <p class="rot r" style="--i:0">OBRIGADO</p>
+    <h2 class="manchete" id="t13">
+      <span class="linha-revela" style="--i:1"><span>Vamos construir</span></span>
+      <span class="linha-revela" style="--i:2"><span><span class="destaque">juntos?</span></span></span>
+    </h2>
+    <div class="contato r" style="--i:4">
+      <img src="img/qr-site.svg" width="290" height="290" alt="QR Code para diegokreutz.github.io">
+      <p>diegokreutz.github.io<small>SITE PESSOAL</small><br>diegokreutz@unipampa.edu.br<small>E-MAIL</small></p>
+    </div>
+    <p class="fonte r" style="--i:6"><a href="https://scholar.google.com/citations?user=JcL8biEAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0003-0830-0238" target="_blank" rel="noopener">ORCID</a> · <a href="https://diegokreutz.github.io/" target="_blank" rel="noopener">Site</a></p>
+    <div class="oculto notas-texto">Encerramento. A rede volta, agora com todos os nós acesos. Convide para parcerias e deixe o QR Code na tela durante as perguntas.</div>
+  </section>
+
+</main>
+
+<p class="marca" id="marca">Diego Kreutz · UNIPAMPA</p>
+<p class="numero" id="numero" aria-live="polite">01</p>
+
+<nav class="controles" id="controles" aria-label="Navegação dos slides">
+  <button type="button" data-acao="inicio" aria-label="Primeiro slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="m18 6-7 6 7 6"/></svg></button>
+  <button type="button" data-acao="anterior" aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button type="button" data-acao="proximo" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button type="button" data-acao="fim" aria-label="Último slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14"/><path d="m6 6 7 6-7 6"/></svg></button>
+  <button type="button" data-acao="telaCheia" aria-label="Tela cheia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
+</nav>
+
+<aside class="notas" id="notas" aria-label="Notas do apresentador">
+  <p class="notas__meta" id="notas-meta">1/13 · 00:00</p>
+  <p class="notas__fala" id="notas-fala"></p>
+</aside>
+
+<aside class="ajuda" id="ajuda" aria-label="Atalhos de teclado">
+  <h2>Atalhos</h2>
+  <dl>
+    <dt>→ espaço clique</dt><dd>avançar</dd>
+    <dt>← botão direito</dt><dd>voltar</dd>
+    <dt>número + Enter</dt><dd>ir ao slide</dd>
+    <dt>N</dt><dd>notas do apresentador</dd>
+    <dt>F</dt><dd>tela cheia</dd>
+    <dt>B</dt><dd>tela preta</dd>
+    <dt>?</dt><dd>esta ajuda</dd>
+  </dl>
+</aside>
+
+<div class="cortina" id="cortina"></div>
+<div class="carregando" id="carregando">PREPARANDO A CENA 3D</div>
+
+</body>
+</html>

@@ -1,0 +1,569 @@
+/* VOZ     palco: uma ideia por tela, letra grande, números que contam sozinhos
+   IDEIA   cada conquista vira uma maquete 3D viva; a câmera voa de uma para outra
+   CENA    WebGL à direita (sombras suaves, reflexos de estúdio), texto à esquerda
+   COR     branco, tinta marinho, azul como destaque, âmbar só para prêmios
+   TIPO    Space Grotesk nos títulos e números, Inter no apoio, JetBrains Mono nos rótulos
+   GRADE   palco lógico de 1920 por 1080, escalado para caber na tela */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: block;
+}
+
+:root {
+  --bg: #fff;
+  --ink: #00153c;
+  --mute: #4d5d7e;
+  --rule: #c8d2e6;
+  --blue: #2560ff;
+  --amber: #a86400;
+  --sans: "Inter", system-ui, sans-serif;
+  --disp: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 40px/1.3 var(--sans);
+}
+
+body.ocioso {
+  cursor: none;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.oculto {
+  display: none;
+}
+
+/* ---------- palco, cena 3D e véu ---------- */
+
+.cena3d {
+  position: fixed;
+  display: block;
+  transition: opacity 0.9s ease;
+}
+
+.veu {
+  position: fixed;
+  pointer-events: none;
+  background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.94) 36%, rgb(255 255 255 / 0.55) 48%, rgb(255 255 255 / 0) 62%);
+}
+
+.palco {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 110px 120px 90px;
+  visibility: hidden;
+}
+
+.slide.ativo {
+  visibility: visible;
+}
+
+.slide > * {
+  position: relative;
+}
+
+.progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+
+/* ---------- entrada escalonada ---------- */
+
+.r {
+  opacity: 0;
+}
+
+.ativo .r {
+  animation: surgir 1.1s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 140ms + 200ms);
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(36px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.linha-revela {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.linha-revela > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+.ativo .linha-revela > span {
+  animation: subir 1.2s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 160ms + 150ms);
+}
+
+@keyframes subir {
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- tipografia ---------- */
+
+.rot {
+  margin: 0 0 24px;
+  color: var(--blue);
+  font: 700 26px/1.2 var(--mono);
+  letter-spacing: 0.16em;
+}
+
+.manchete {
+  max-width: 960px;
+  margin: 0;
+  font: 700 96px/1.02 var(--disp);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.manchete--nome {
+  font-size: 150px;
+  letter-spacing: -0.04em;
+}
+
+.gigante {
+  margin: 0;
+  color: var(--blue);
+  font: 700 220px/0.9 var(--disp);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.texto {
+  max-width: 880px;
+  margin: 36px 0 0;
+  font-size: 40px;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.destaque {
+  color: var(--blue);
+}
+
+.filete {
+  width: 820px;
+  height: 0;
+  margin: 44px 0;
+  border: 0;
+  border-top: 2px solid var(--rule);
+}
+
+.selo {
+  margin: 40px 0 0;
+  color: var(--blue);
+  font: 700 32px/1.3 var(--mono);
+}
+
+.selo--ambar {
+  color: var(--amber);
+}
+
+/* ---------- rodapé ---------- */
+
+.fonte {
+  position: absolute;
+  bottom: 96px;
+  left: 120px;
+  max-width: 1050px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 24px;
+  line-height: 1.4;
+}
+
+.marca {
+  position: fixed;
+  margin: 0;
+  color: var(--mute);
+  font-family: var(--sans);
+  font-weight: 600;
+  pointer-events: none;
+  transform-origin: 0 100%;
+}
+
+.numero {
+  position: fixed;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* ---------- números lado a lado ---------- */
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 56px;
+  max-width: 980px;
+  margin: 56px 0 0;
+}
+
+.numeros--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.numeros dt {
+  color: var(--blue);
+  font: 700 120px/1 var(--disp);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.numeros--3 dt {
+  font-size: 104px;
+}
+
+.numeros dd {
+  margin: 14px 0 0;
+  font-size: 34px;
+  line-height: 1.25;
+}
+
+/* ---------- lista com marcador ---------- */
+
+.lista {
+  max-width: 960px;
+  margin: 52px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  position: relative;
+  margin: 0 0 30px;
+  padding-left: 44px;
+  font-size: 38px;
+  line-height: 1.28;
+}
+
+.lista li::before {
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: var(--blue);
+  border-radius: 50%;
+  content: "";
+}
+
+.lista b {
+  color: var(--blue);
+}
+
+.lista small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mute);
+  font: 500 28px/1.3 var(--mono);
+}
+
+.lista--premios li::before {
+  background: var(--amber);
+}
+
+/* ---------- marcos da trajetória ---------- */
+
+.marcos {
+  max-width: 980px;
+  margin: 60px 0 0;
+  padding: 0 0 0 48px;
+  border-left: 3px solid var(--blue);
+  list-style: none;
+}
+
+.marcos li {
+  position: relative;
+  margin: 0 0 40px;
+}
+
+.marcos li::before {
+  position: absolute;
+  top: 6px;
+  left: -64px;
+  width: 26px;
+  height: 26px;
+  background: var(--bg);
+  border: 4px solid var(--blue);
+  border-radius: 50%;
+  content: "";
+}
+
+.marcos li:last-child::before {
+  background: var(--blue);
+}
+
+.marcos b {
+  display: block;
+  color: var(--blue);
+  font: 700 26px var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.marcos span {
+  display: block;
+  margin-top: 8px;
+  font-size: 38px;
+  line-height: 1.25;
+}
+
+/* ---------- encerramento ---------- */
+
+.contato {
+  display: flex;
+  gap: 56px;
+  align-items: center;
+  margin: 56px 0 0;
+}
+
+.contato img {
+  width: 300px;
+  height: 300px;
+  padding: 10px;
+  background: #fff;
+}
+
+.contato p {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.5;
+}
+
+.contato small {
+  display: block;
+  color: var(--mute);
+  font: 500 28px var(--mono);
+}
+
+/* ---------- carregamento, cortina, notas, ajuda, controles ---------- */
+
+.carregando {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--mute);
+  font: 600 24px var(--mono);
+  letter-spacing: 0.14em;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.carregando.pronto {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.cortina {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.cortina.fechada {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.notas,
+.ajuda {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  display: none;
+  max-width: min(620px, calc(100vw - 48px));
+  max-height: 60vh;
+  overflow: auto;
+  padding: 22px 26px;
+  background: var(--ink);
+  border-radius: 12px;
+  color: #fff;
+  font: 400 18px/1.5 var(--sans);
+  box-shadow: 0 20px 60px rgb(0 21 60 / 0.35);
+}
+
+.notas.aberta,
+.ajuda.aberta {
+  display: block;
+}
+
+.notas__meta {
+  margin: 0 0 10px;
+  color: #b9c6ff;
+  font: 600 16px var(--mono);
+}
+
+.notas__fala {
+  margin: 0;
+}
+
+.ajuda h2 {
+  margin: 0 0 12px;
+  font: 700 20px var(--disp);
+}
+
+.ajuda dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+  margin: 0;
+}
+
+.ajuda dt {
+  color: #b9c6ff;
+  font: 600 16px var(--mono);
+}
+
+.ajuda dd {
+  margin: 0;
+}
+
+.controles {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: rgb(255 255 255 / 0.92);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.3s ease;
+}
+
+.controles:hover,
+.controles:focus-within,
+body:not(.ocioso) .controles {
+  opacity: 1;
+}
+
+.controles button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.controles button:hover:not(:disabled) {
+  background: #eef2fb;
+}
+
+.controles button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.controles svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ativo .r,
+  .ativo .linha-revela > span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .progresso,
+  .cena3d {
+    transition: none;
+  }
+}
