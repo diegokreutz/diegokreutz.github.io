@@ -432,6 +432,17 @@ main,
   list-style: none;
 }
 
+/* Six figures read better as two rows of three than as five plus one. */
+.stats--3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 40rem) {
+  .stats--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .stat {
   padding-left: 0.85rem;
   border-left: 2px solid var(--accent);
