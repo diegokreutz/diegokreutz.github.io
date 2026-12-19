@@ -75,8 +75,15 @@
             </div>
             <label class="chave">
               <input id="fios-cidades" type="checkbox" />
-              <span>Fios até as cidades com mais trabalhos citantes</span>
+              <span>Fios até as cidades</span>
             </label>
+            <div class="minimos">
+              <label class="minimos__rotulo" for="min-pais">Mínimo por país</label>
+              <input id="min-pais" class="minimos__campo" type="number" min="1" step="1" value="1" inputmode="numeric" />
+              <label class="minimos__rotulo" for="min-cidade">Mínimo por cidade</label>
+              <input id="min-cidade" class="minimos__campo" type="number" min="1" step="1" value="10" inputmode="numeric" />
+              <p id="conta-minimos" class="minimos__conta" aria-live="polite"></p>
+            </div>
           </fieldset>
 
           <div class="legenda" id="legenda"></div>

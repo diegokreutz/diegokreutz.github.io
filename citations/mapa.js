@@ -943,7 +943,7 @@
   /* ------------------------------------------------------------------ mapa */
   const mapa = (() => {
     const L = window.L;
-    const M = { modo: "paises", fiosPais: new Map(), halosPais: new Map(), camadaPais: new Map(), paisAtivo: null, cidadeAtiva: null, grupos: [], regiao: null };
+    const M = { modo: "paises", fiosPais: new Map(), halosPais: new Map(), camadaPais: new Map(), paisAtivo: null, cidadeAtiva: null, grupos: [], regiao: null, tPais: new Map(), minPais: 1, minCidade: 10 };
     /* países de cada vista: ao escolher uma região, só ficam as arestas dos países dela
        (Turquia, Rússia e Chipre aparecem na Europa e na Ásia); o Brasil não tem aresta de país,
        então "br" só mantém as arestas das cidades brasileiras */
@@ -956,6 +956,9 @@
       br: new Set(["BR"]),
     };
     const naRegiao = (cc) => !M.regiao || !REGIOES[M.regiao] || REGIOES[M.regiao].has(cc);
+    /* mínimo de trabalhos citantes escolhido no painel para ganhar fio */
+    const paisAtinge = (cc) => (M.tPais.get(cc) || 0) >= M.minPais;
+    const cidadesComFio = () => DADOS.cidades.filter((c) => c.lat !== null && c.lat !== undefined && c.t >= M.minCidade && naRegiao(c.cc));
     const VISTAS = {
       mundo: [
         [-50, -150],
@@ -990,7 +993,6 @@
     const CORES = ["#d2e8e4", "#a7d2cb", "#79bab1", "#4b9f96", "#22847b", "#0f6464", "#073c3c"];
     const SEM_COR = "#e7e5df";
     const CELULA = 64;
-    const FIOS_CIDADES = 200;
     const LADO_PEQUENO = 1.3; /* graus de latitude e de longitude abaixo dos quais o contorno do país some no mapa-múndi */
     const ATRIB = 'Relevo e rótulos: Esri, USGS, NOAA, OpenStreetMap · Fronteiras: Natural Earth · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>';
     const URL_RELEVO = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}";
@@ -1180,6 +1182,7 @@
       M.camadaFios.clearLayers();
       M.fiosPais.clear();
       M.halosPais.clear();
+      M.tPais.clear();
       DADOS.paises
         .slice()
         .sort((a, b) => a.t - b.t)
@@ -1195,6 +1198,7 @@
           fio.on("click", () => abrirPais(p.cc, false));
           fio.bindTooltip(`${p.nome}: ${comSemAuto(p)}`, { className: "dica", sticky: true });
           M.fiosPais.set(p.cc, fio);
+          M.tPais.set(p.cc, p.t);
           M.halosPais.set(p.cc, halo);
         });
       marcarPaisAtivo();
@@ -1208,10 +1212,10 @@
       });
     }
 
-    /* a aresta fica se o país é da região escolhida ou se é o país aberto no cartão */
+    /* a aresta fica se o país é da região escolhida e atinge o mínimo, ou se é o país aberto no cartão */
     function filtrarFios() {
       M.fiosPais.forEach((fio, cc) => {
-        const ver = naRegiao(cc) || cc === M.paisAtivo;
+        const ver = (naRegiao(cc) && paisAtinge(cc)) || cc === M.paisAtivo;
         [M.halosPais.get(cc), fio].forEach((l) => {
           if (ver && !M.camadaFios.hasLayer(l)) {
             M.camadaFios.addLayer(l);
@@ -1220,6 +1224,21 @@
           }
         });
       });
+      contarMinimos();
+    }
+
+    /* quantos países e cidades ficam com fio, já com a região escolhida */
+    function contarMinimos() {
+      const alvo = $("#conta-minimos");
+      if (!alvo) {
+        return;
+      }
+      const paises = [...M.fiosPais.keys()].filter(naRegiao);
+      const comFio = paises.filter(paisAtinge).length;
+      const cidades = DADOS.cidades.filter((c) => c.lat !== null && c.lat !== undefined && naRegiao(c.cc)).length;
+      const nCidades = cidadesComFio().length;
+      const ligado = $("#fios-cidades").checked ? "" : " (ligue os fios até as cidades para vê-las)";
+      alvo.textContent = `Mínimos em trabalhos citantes. Com fio: ${fmt(comFio)} de ${plural(paises.length, "país", "países")} e ${fmt(nCidades)} de ${plural(cidades, "cidade", "cidades")}${ligado}.`;
     }
 
     function marcarPaisAtivo() {
@@ -1331,15 +1350,12 @@
 
     function desenharFiosCidades(ligar) {
       M.camadaFiosCidades.clearLayers();
+      contarMinimos();
       if (!ligar) {
         return;
       }
-      DADOS.cidades
-        .filter((c) => c.lat !== null && c.lat !== undefined && naRegiao(c.cc))
-        .slice()
-        .sort((a, b) => b.t - a.t)
-        .slice(0, FIOS_CIDADES)
-        .reverse()
+      cidadesComFio()
+        .sort((a, b) => a.t - b.t)
         .forEach((c) => {
           L.polyline(curva(M.casa, L.latLng(c.lat, c.lon), 32), {
             renderer: M.canvas,
@@ -1399,6 +1415,20 @@
       M.regiao = regiao;
       marcarPaisAtivo();
       desenharFiosCidades($("#fios-cidades").checked);
+    }
+
+    /* campo vazio ou inválido não redesenha nada; abaixo de 1 vale 1 */
+    function mudarMinimo(chave, valor) {
+      const n = Math.floor(Number(valor));
+      if (valor === "" || !Number.isFinite(n)) {
+        return;
+      }
+      M[chave] = Math.max(1, n);
+      if (chave === "minPais") {
+        marcarPaisAtivo();
+      } else {
+        desenharFiosCidades($("#fios-cidades").checked);
+      }
     }
 
     function limparVistas() {
@@ -1587,6 +1617,8 @@
       });
       document.querySelectorAll('input[name="camada"]').forEach((r) => r.addEventListener("change", () => mudarModo(r.value)));
       $("#fios-cidades").addEventListener("change", (e) => desenharFiosCidades(e.target.checked));
+      $("#min-pais").addEventListener("input", (e) => mudarMinimo("minPais", e.target.value));
+      $("#min-cidade").addEventListener("input", (e) => mudarMinimo("minCidade", e.target.value));
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && !cartao.hidden) {
           fecharCartao();

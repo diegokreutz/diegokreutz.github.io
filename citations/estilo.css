@@ -265,6 +265,39 @@ a {
   accent-color: var(--acento);
 }
 
+.minimos {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 0.6rem;
+  align-items: center;
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  color: var(--tinta-suave);
+}
+
+.minimos__campo {
+  width: 5.5rem;
+  padding: 0.25rem 0.45rem;
+  font: inherit;
+  color: var(--tinta);
+  text-align: right;
+  background: #fff;
+  border: 1px solid var(--filete);
+  border-radius: 6px;
+}
+
+.minimos__campo:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 1px;
+}
+
+.minimos__conta {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--tinta-fraca);
+}
+
 .legenda {
   display: grid;
   gap: 0.6rem;
