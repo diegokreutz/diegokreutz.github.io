@@ -1,0 +1,865 @@
+{
+ "passos": [
+  {
+   "args": [],
+   "rc": 2,
+   "stdout": "Coleta das citações aos trabalhos de Diego Kreutz.\n\nCada subcomando é uma tarefa idempotente da fila: confere se a saída já\nexiste, grava em arquivo temporário e renomeia no fim. As consultas ao\nOpenAlex e ao Semantic Scholar passam pelos hosts liberados (via ssh), porque\ncada IP tem a própria cota diária gratuita do OpenAlex. Quando nenhum host tem\ncota ou rede, a tarefa sai com 75 (causa externa, não conta tentativa).\n\nUso:\n    python3 coleta.py obras\n    python3 coleta.py citantes W123\n    python3 coleta.py instituicoes\n    python3 coleta.py s2 W123\n    python3 coleta.py scholar\n    python3 coleta.py planeja\n    python3 coleta.py indiretas 0007\n\n",
+   "stderr": "",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "desconhecido"
+   ],
+   "rc": 2,
+   "stdout": "Coleta das citações aos trabalhos de Diego Kreutz.\n\nCada subcomando é uma tarefa idempotente da fila: confere se a saída já\nexiste, grava em arquivo temporário e renomeia no fim. As consultas ao\nOpenAlex e ao Semantic Scholar passam pelos hosts liberados (via ssh), porque\ncada IP tem a própria cota diária gratuita do OpenAlex. Quando nenhum host tem\ncota ou rede, a tarefa sai com 75 (causa externa, não conta tentativa).\n\nUso:\n    python3 coleta.py obras\n    python3 coleta.py citantes W123\n    python3 coleta.py instituicoes\n    python3 coleta.py s2 W123\n    python3 coleta.py scholar\n    python3 coleta.py planeja\n    python3 coleta.py indiretas 0007\n\n",
+   "stderr": "",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "citantes",
+    "W1"
+   ],
+   "rc": 75,
+   "stdout": "",
+   "stderr": "obras ainda não baixadas\n",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "obras"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "4 obras\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=author.id:A5088960174|A5085770334&per-page=200&page=1&select=id,doi,title,publication_year,type,cited_by_count,authorships,primary_location,counts_by_year,ids'",
+     "url": "https://api.openalex.org/works?filter=author.id:A5088960174|A5085770334&per-page=200&page=1&select=id,doi,title,publication_year,type,cited_by_count,authorships,primary_location,counts_by_year,ids"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=author.id:A5088960174|A5085770334&per-page=200&page=2&select=id,doi,title,publication_year,type,cited_by_count,authorships,primary_location,counts_by_year,ids'",
+     "url": "https://api.openalex.org/works?filter=author.id:A5088960174|A5085770334&per-page=200&page=2&select=id,doi,title,publication_year,type,cited_by_count,authorships,primary_location,counts_by_year,ids"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' https://api.openalex.org/authors/A5088960174",
+     "url": "https://api.openalex.org/authors/A5088960174"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' https://api.openalex.org/authors/A5085770334",
+     "url": "https://api.openalex.org/authors/A5085770334"
+    }
+   ]
+  },
+  {
+   "args": [
+    "obras"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "4 obras\n",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "citantes",
+    "W1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W1: 3 citantes\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:W1&per-page=200&page=1&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count'",
+     "url": "https://api.openalex.org/works?filter=cites:W1&per-page=200&page=1&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:W1&per-page=200&page=2&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count'",
+     "url": "https://api.openalex.org/works?filter=cites:W1&per-page=200&page=2&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count"
+    }
+   ]
+  },
+  {
+   "args": [
+    "citantes",
+    "W3"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W3: 2 citantes\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:W3&per-page=200&page=1&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count'",
+     "url": "https://api.openalex.org/works?filter=cites:W3&per-page=200&page=1&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count"
+    }
+   ]
+  },
+  {
+   "args": [
+    "citantes",
+    "W1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "instituicoes",
+    "2"
+   ],
+   "rc": 75,
+   "stdout": "",
+   "stderr": "",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "planeja"
+   ],
+   "rc": 75,
+   "stdout": "",
+   "stderr": "aguardando os metadados do OpenCitations\n",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "ocmeta"
+   ],
+   "rc": 75,
+   "stdout": "",
+   "stderr": "faltam OpenCitations de 2 obras\n",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "oc",
+    "W1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W1: OpenCitations 5 citantes\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' https://api.opencitations.net/index/v2/citations/doi:10.1/abc",
+     "url": "https://api.opencitations.net/index/v2/citations/doi:10.1/abc"
+    }
+   ]
+  },
+  {
+   "args": [
+    "oc",
+    "W2"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W2: OpenCitations 0 citantes\n",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "oc",
+    "W3"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W3: OpenCitations 0 citantes\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' https://api.opencitations.net/index/v2/citations/doi:10.1/xyz",
+     "url": "https://api.opencitations.net/index/v2/citations/doi:10.1/xyz"
+    }
+   ]
+  },
+  {
+   "args": [
+    "scholar"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "Scholar: 3 itens, resumo {'citacoes': 120, 'h': 6, 'i10': 4}\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://scholar.google.com/citations?user=JcL8biEAAAAJ&hl=en&cstart=0&pagesize=100'",
+     "url": "https://scholar.google.com/citations?user=JcL8biEAAAAJ&hl=en&cstart=0&pagesize=100"
+    }
+   ]
+  },
+  {
+   "args": [
+    "s2",
+    "W1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W1: S2 P1 com 6 citantes\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/DOI:10.1/abc?fields=paperId,title,citationCount'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1/abc?fields=paperId,title,citationCount"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/P1/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/P1/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/P1/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/P1/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000"
+    }
+   ]
+  },
+  {
+   "args": [
+    "s2",
+    "W2"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W2: S2 T10 com 6 citantes\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/search?query=Beta+Paper&fields=paperId%2Ctitle%2CcitationCount&limit=3'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Beta+Paper&fields=paperId%2Ctitle%2CcitationCount&limit=3"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/T10/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/T10/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/T10/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/T10/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000"
+    }
+   ]
+  },
+  {
+   "args": [
+    "s2",
+    "W3"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W3: S2 T11 com 6 citantes\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/DOI:10.1/xyz?fields=paperId,title,citationCount'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1/xyz?fields=paperId,title,citationCount"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/search?query=Gamma%3A+A%C3%A7%C3%A3o&fields=paperId%2Ctitle%2CcitationCount&limit=3'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Gamma%3A+A%C3%A7%C3%A3o&fields=paperId%2Ctitle%2CcitationCount&limit=3"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/T11/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/T11/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/T11/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/T11/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000"
+    }
+   ]
+  },
+  {
+   "args": [
+    "s2",
+    "W4"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "s2",
+    "W9"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "s2reforco",
+    "W1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W1: registro S2 P9 com 6 citantes substitui P1\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/search?query=Alpha+Study&fields=paperId%2Ctitle%2CcitationCount&limit=10'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Alpha+Study&fields=paperId%2Ctitle%2CcitationCount&limit=10"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/P9/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/P9/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=0"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/P9/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/P9/citations?fields=title,year,venue,publicationVenue,citationCount,externalIds,authors,publicationTypes&limit=1000&offset=1000"
+    }
+   ]
+  },
+  {
+   "args": [
+    "s2reforco",
+    "W3"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W3: registro S2 P9 com 6 citantes substitui T11\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/search?query=Gamma%3A+A%C3%A7%C3%A3o&fields=paperId%2Ctitle%2CcitationCount&limit=10'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Gamma%3A+A%C3%A7%C3%A3o&fields=paperId%2Ctitle%2CcitationCount&limit=10"
+    }
+   ]
+  },
+  {
+   "args": [
+    "s2reforco",
+    "W1"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "s2reforco",
+    "W4"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "W4: registro S2 P9 com 6 citantes substitui None\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.semanticscholar.org/graph/v1/paper/search?query=Delta&fields=paperId%2Ctitle%2CcitationCount&limit=10'",
+     "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Delta&fields=paperId%2Ctitle%2CcitationCount&limit=10"
+    }
+   ]
+  },
+  {
+   "args": [
+    "ocmeta"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "OpenCitations: 1 IDs e 2 DOIs novos; 2 no OpenAlex, 1 só no Crossref\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=openalex_id:C9&per-page=50&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count'",
+     "url": "https://api.openalex.org/works?filter=openalex_id:C9&per-page=50&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=doi:10.9/oaonly|10.9/only&per-page=50&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count'",
+     "url": "https://api.openalex.org/works?filter=doi:10.9/oaonly|10.9/only&per-page=50&select=id,doi,title,publication_year,publication_date,type,language,cited_by_count,authorships,primary_location,counts_by_year,primary_topic,referenced_works_count"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' https://api.crossref.org/works/10.9/only",
+     "url": "https://api.crossref.org/works/10.9/only"
+    }
+   ]
+  },
+  {
+   "args": [
+    "instituicoes"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "2 de 2 instituições detalhadas\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/institutions?filter=openalex_id:I1|I2&per-page=50&select=id,display_name,ror,country_code,type,geo,homepage_url,works_count,cited_by_count'",
+     "url": "https://api.openalex.org/institutions?filter=openalex_id:I1|I2&per-page=50&select=id,display_name,ror,country_code,type,geo,homepage_url,works_count,cited_by_count"
+    }
+   ]
+  },
+  {
+   "args": [
+    "instituicoes",
+    "2"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "3 de 1 instituições detalhadas\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/institutions?filter=openalex_id:I3&per-page=50&select=id,display_name,ror,country_code,type,geo,homepage_url,works_count,cited_by_count'",
+     "url": "https://api.openalex.org/institutions?filter=openalex_id:I3&per-page=50&select=id,display_name,ror,country_code,type,geo,homepage_url,works_count,cited_by_count"
+    }
+   ]
+  },
+  {
+   "args": [
+    "planeja"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "4 citantes com citações, 1 lotes\n",
+   "pedidos": []
+  },
+  {
+   "args": [
+    "indiretas",
+    "0000"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "lote 0000: 6 trabalhos de segunda geração\n",
+   "pedidos": [
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C1|C3|C4|C9&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C1|C3|C4|C9&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C1|C3&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C1|C3&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C1&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C1&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C1,publication_year:%3C2020&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C1,publication_year:%3C2020&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C1,publication_year:2020-2022&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C1,publication_year:2020-2022&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C1,publication_year:%3E2022&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C1,publication_year:%3E2022&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C3&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C3&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C4|C9&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C4|C9&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C4&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C4&per-page=200&page=1&select=id,publication_year"
+    },
+    {
+     "opcoes": [
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ServerAliveInterval=15"
+     ],
+     "remoto": "curl -s -m 90 -A citacoes-pesquisa/1.0 -w '\\n%{http_code}' 'https://api.openalex.org/works?filter=cites:C9&per-page=200&page=1&select=id,publication_year'",
+     "url": "https://api.openalex.org/works?filter=cites:C9&per-page=200&page=1&select=id,publication_year"
+    }
+   ]
+  },
+  {
+   "args": [
+    "indiretas",
+    "0000"
+   ],
+   "rc": 0,
+   "stdout": "",
+   "stderr": "",
+   "pedidos": []
+  }
+ ],
+ "dados": {
+  "brutos/autores_dk.json": "[{\"id\": \"A5088960174\"}, {\"id\": \"A5085770334\"}]",
+  "brutos/citantes/W1.json": "[{\"id\": \"https://openalex.org/C1\", \"doi\": \"https://doi.org/10.9/c1\", \"title\": \"Citante C1\", \"cited_by_count\": 5, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I1\"}]}]}, {\"id\": \"https://openalex.org/C2\", \"doi\": null, \"title\": \"Citante C2\", \"cited_by_count\": 0, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I1\"}, {\"id\": \"https://openalex.org/I2\"}]}]}, {\"id\": \"https://openalex.org/C3\", \"doi\": \"https://doi.org/10.9/c3\", \"title\": \"Citante C3\", \"cited_by_count\": 2, \"publication_year\": 2020, \"authorships\": [{\"institutions\": []}]}]",
+  "brutos/citantes/W3.json": "[{\"id\": \"https://openalex.org/C3\", \"doi\": \"https://doi.org/10.9/c3\", \"title\": \"Citante C3\", \"cited_by_count\": 2, \"publication_year\": 2020, \"authorships\": [{\"institutions\": []}]}, {\"id\": \"https://openalex.org/C4\", \"doi\": null, \"title\": \"Citante C4\", \"cited_by_count\": 1, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I2\"}]}]}]",
+  "brutos/indiretas/0000.json": "[[\"XC122\", null], [\"XC126\", null], [\"XC122\", null], [\"YC3\", null], [\"YC4\", null], [\"YC9\", null]]",
+  "brutos/instituicoes.json": "{\"I1\": {\"id\": \"https://openalex.org/I1\", \"display_name\": \"Univ Um\"}, \"I2\": {\"id\": \"https://openalex.org/I2\", \"display_name\": \"Univ Dois\"}, \"I3\": {\"id\": \"https://openalex.org/I3\", \"display_name\": \"Univ Três\"}}",
+  "brutos/lotes_indiretas.json": "[[\"C1\", \"C3\", \"C4\", \"C9\"]]",
+  "brutos/obras_oa.json": "[{\"id\": \"https://openalex.org/W1\", \"doi\": \"https://doi.org/10.1/abc\", \"title\": \"Alpha Study\", \"cited_by_count\": 3}, {\"id\": \"https://openalex.org/W2\", \"doi\": null, \"title\": \"Beta Paper\"}, {\"id\": \"https://openalex.org/W3\", \"doi\": \"https://doi.org/10.1/xyz\", \"title\": \"Gamma: Ação\", \"cited_by_count\": 1}, {\"id\": \"https://openalex.org/W4\", \"doi\": null, \"title\": \"Delta\"}]",
+  "brutos/oc/W1.json": "[{\"doi\": \"10.9/c1\", \"openalex\": \"C1\"}, {\"doi\": \"10.9/new1\", \"openalex\": \"C9\"}, {\"doi\": \"10.9/only\", \"openalex\": \"\"}, {\"doi\": \"10.9/oaonly\", \"openalex\": \"\"}, {\"doi\": \"\", \"openalex\": \"\"}]",
+  "brutos/oc/W2.json": "[]",
+  "brutos/oc/W3.json": "[]",
+  "brutos/oc_meta.json": "{\"openalex\": [{\"id\": \"https://openalex.org/C9\", \"doi\": \"https://doi.org/10.9/new1\", \"title\": \"Citante C9\", \"cited_by_count\": 2, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I3\"}]}]}, {\"id\": \"https://openalex.org/C8\", \"doi\": \"https://doi.org/10.9/OAONLY\", \"title\": \"Citante C8\", \"cited_by_count\": 0, \"publication_year\": 2020, \"authorships\": [{\"institutions\": []}]}], \"crossref\": [{\"doi\": \"10.9/only\", \"title\": \"Só Crossref\", \"year\": 2022, \"venue\": \"Revista\", \"type\": \"journal-article\", \"publisher\": \"Editora\", \"citations\": 4, \"authors\": [\"Ana Silva\", \"Souza\"], \"affiliations\": [[\"UFX\"], []]}]}",
+  "brutos/s2/W1.json": "{\"paperId\": \"P9\", \"paperId_doi\": \"P1\", \"citantes\": [{\"paperId\": \"P9-0-0\"}, {\"paperId\": \"P9-0-1\"}, {}, {\"paperId\": \"P9-1000-0\"}, {\"paperId\": \"P9-1000-1\"}, {}, {\"paperId\": \"P1-0-0\"}, {\"paperId\": \"P1-0-1\"}, {\"paperId\": \"P1-1000-0\"}, {\"paperId\": \"P1-1000-1\"}]}",
+  "brutos/s2/W1.reforco": "",
+  "brutos/s2/W2.json": "{\"paperId\": \"T10\", \"citantes\": [{\"paperId\": \"T10-0-0\"}, {\"paperId\": \"T10-0-1\"}, {}, {\"paperId\": \"T10-1000-0\"}, {\"paperId\": \"T10-1000-1\"}, {}]}",
+  "brutos/s2/W3.json": "{\"paperId\": \"P9\", \"paperId_doi\": \"T11\", \"citantes\": [{\"paperId\": \"P9-0-0\"}, {\"paperId\": \"P9-0-1\"}, {}, {\"paperId\": \"P9-1000-0\"}, {\"paperId\": \"P9-1000-1\"}, {}, {\"paperId\": \"T11-0-0\"}, {\"paperId\": \"T11-0-1\"}, {\"paperId\": \"T11-1000-0\"}, {\"paperId\": \"T11-1000-1\"}]}",
+  "brutos/s2/W3.reforco": "",
+  "brutos/s2/W4.json": "{\"paperId\": \"P9\", \"paperId_doi\": null, \"citantes\": [{\"paperId\": \"P9-0-0\"}, {\"paperId\": \"P9-0-1\"}, {}, {\"paperId\": \"P9-1000-0\"}, {\"paperId\": \"P9-1000-1\"}, {}]}",
+  "brutos/s2/W4.reforco": "",
+  "brutos/s2/W9.json": "{\"paperId\": null, \"citantes\": [], \"pulado\": false}",
+  "brutos/scholar_perfil.json": "{\"resumo\": {\"citacoes\": 120, \"h\": 6, \"i10\": 4}, \"itens\": [{\"titulo\": \"Alpha Study\", \"citacoes\": 7, \"ano\": 2019, \"cites_id\": \"111,222\"}, {\"titulo\": \"Beta Paper\", \"citacoes\": 0, \"ano\": null, \"cites_id\": \"\"}, {\"titulo\": \"Beta  paper!\", \"citacoes\": 2, \"ano\": 2021, \"cites_id\": \"333\"}]}",
+  "cache/crossref/cbb419d5ad88d9c774334edb7a8c9ead04e678d01155a6b9e8a950becb2831d6.json": "{\"message\": {\"title\": [\"Só\", \"Crossref\"], \"issued\": {\"date-parts\": [[2022, 3]]}, \"container-title\": [\"Revista\"], \"type\": \"journal-article\", \"publisher\": \"Editora\", \"is-referenced-by-count\": 4, \"author\": [{\"given\": \"Ana\", \"family\": \"Silva\", \"affiliation\": [{\"name\": \"UFX\"}]}, {\"family\": \"Souza\"}]}}",
+  "cache/oa/0fa023224fe8c4970d4e5644372491b6384fd72abbd469a0d503dddb8343c404.json": "{\"meta\": {\"count\": 20000}, \"results\": []}",
+  "cache/oa/16581bcb31c1c7de78f437fe5558ac5ef7eb4615bcf63a6dc6817f312b0c1b73.json": "{\"meta\": {\"count\": 3}, \"results\": [{\"id\": \"https://openalex.org/C1\", \"doi\": \"https://doi.org/10.9/c1\", \"title\": \"Citante C1\", \"cited_by_count\": 5, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I1\"}]}]}, {\"id\": \"https://openalex.org/C2\", \"doi\": null, \"title\": \"Citante C2\", \"cited_by_count\": 0, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I1\"}, {\"id\": \"https://openalex.org/I2\"}]}]}]}",
+  "cache/oa/2d3a99e1feb99d107b25f1c553e3c80743bf122fb8765eccf4a67b4e13caa9d0.json": "{\"results\": [{\"id\": \"https://openalex.org/I1\", \"display_name\": \"Univ Um\"}, {\"id\": \"https://openalex.org/I2\", \"display_name\": \"Univ Dois\"}]}",
+  "cache/oa/32ac2108ef988ec62b0a299422005adadb4306f7b22f6914f73f2bba8f2acaa7.json": "{\"id\": \"A5088960174\"}",
+  "cache/oa/48bbec1b8aee6ae925d74d25cf23b90c27627ce2ad03b783ea78f055afb67561.json": "{\"id\": \"A5085770334\"}",
+  "cache/oa/4cd98235a19f61d1fa9cac3b8040226e10747af2d1be3e760126d7b99fcb9e80.json": "{\"meta\": {\"count\": 3}, \"results\": [{\"id\": \"https://openalex.org/C3\", \"doi\": \"https://doi.org/10.9/c3\", \"title\": \"Citante C3\", \"cited_by_count\": 2, \"publication_year\": 2020, \"authorships\": [{\"institutions\": []}]}]}",
+  "cache/oa/63db7a8935ef6a817579efbec07abaa4abab50cae80f3aac7fd49427843feba1.json": "{\"results\": [{\"id\": \"https://openalex.org/I3\", \"display_name\": \"Univ Três\"}]}",
+  "cache/oa/641a14633fdff87341f60090d064ead06f82d99a204af2182b85817152ce93ad.json": "{\"meta\": {\"count\": 1}, \"results\": [{\"id\": \"https://openalex.org/YC9\"}]}",
+  "cache/oa/67820201e608d65674ad9a6d184139acdeb5795c8fb8afe0df5ac61fa2dadd59.json": "{\"meta\": {\"count\": 1}, \"results\": [{\"id\": \"https://openalex.org/XC122\"}]}",
+  "cache/oa/6fc1b0b67c4be8ca79968cb86659e4d9b05c4ebfb2d0fbe555620ef517fb98a3.json": "{\"meta\": {\"count\": 1}, \"results\": [{\"id\": \"https://openalex.org/YC3\"}]}",
+  "cache/oa/7da47f320c4eca8702128ff70c4ddf7a45185df641764b0c2c8b377253387f30.json": "{\"meta\": {\"count\": 1}, \"results\": [{\"id\": \"https://openalex.org/XC126\"}]}",
+  "cache/oa/8b9571e9addf0c5651c162262e802ffc7fc19a14ca312a73150228ff8b9b1a3f.json": "{\"meta\": {\"count\": 4}, \"results\": [{\"id\": \"https://openalex.org/W3\", \"doi\": \"https://doi.org/10.1/xyz\", \"title\": \"Gamma: Ação\", \"cited_by_count\": 1}, {\"id\": \"https://openalex.org/W4\", \"doi\": null, \"title\": \"Delta\"}]}",
+  "cache/oa/a73e69af648f0af454dc52b094fed129eb80de753b847b19885774be2ee6d0fc.json": "{\"meta\": {\"count\": 4}, \"results\": [{\"id\": \"https://openalex.org/W1\", \"doi\": \"https://doi.org/10.1/abc\", \"title\": \"Alpha Study\", \"cited_by_count\": 3}, {\"id\": \"https://openalex.org/W2\", \"doi\": null, \"title\": \"Beta Paper\"}]}",
+  "cache/oa/be64bb0aef342768d1e8cd091febab726f1535f96307eea92ef3a91f556719b6.json": "{\"meta\": {\"count\": 1}, \"results\": [{\"id\": \"https://openalex.org/XC122\"}]}",
+  "cache/oa/c004d551c7394b3bca20a43d1a7a3c9316ffdbc6b52b2409a0b3441452f4bf19.json": "{\"meta\": {\"count\": 2}, \"results\": [{\"id\": \"https://openalex.org/C3\", \"doi\": \"https://doi.org/10.9/c3\", \"title\": \"Citante C3\", \"cited_by_count\": 2, \"publication_year\": 2020, \"authorships\": [{\"institutions\": []}]}, {\"id\": \"https://openalex.org/C4\", \"doi\": null, \"title\": \"Citante C4\", \"cited_by_count\": 1, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I2\"}]}]}]}",
+  "cache/oa/c49affa3d8ef98f4df6b38876b8e2fad9c0c36227468344e75aa0b4eb1206809.json": "{\"meta\": {\"count\": 15000}, \"results\": []}",
+  "cache/oa/db4142a8527efcebda918a28cba318bbc58df2be981a0305a57023746352c397.json": "{\"results\": [{\"id\": \"https://openalex.org/C8\", \"doi\": \"https://doi.org/10.9/OAONLY\", \"title\": \"Citante C8\", \"cited_by_count\": 0, \"publication_year\": 2020, \"authorships\": [{\"institutions\": []}]}]}",
+  "cache/oa/ddd7caa6be29c999db861288ac501f31caed1fe5caba285f7443c951236bea56.json": "{\"meta\": {\"count\": 20000}, \"results\": []}",
+  "cache/oa/f019c27442d79116b093a0ef695b057aa1e332787e03ff802bb64889f3166840.json": "{\"meta\": {\"count\": 20000}, \"results\": []}",
+  "cache/oa/f20c5cf91841ae9bda8b388f641f6c3a3c4618eff78da4710b042601967c40d2.json": "{\"meta\": {\"count\": 1}, \"results\": [{\"id\": \"https://openalex.org/YC4\"}]}",
+  "cache/oa/f5b127683b7e1ff0a928f05ad0e2df50dc15640965fbc51fea633a9d4bb9cf85.json": "{\"results\": [{\"id\": \"https://openalex.org/C9\", \"doi\": \"https://doi.org/10.9/new1\", \"title\": \"Citante C9\", \"cited_by_count\": 2, \"publication_year\": 2020, \"authorships\": [{\"institutions\": [{\"id\": \"https://openalex.org/I3\"}]}]}]}",
+  "cache/oc/484f236bdf8d7558f45bb53974bef58f54efdc407cd7014fd18cdb05dc7ba838.json": "[{\"citing\": \"omid:br/1 doi:10.9/c1 openalex:C1\"}, {\"citing\": \"doi:10.9/new1 openalex:C9\"}, {\"citing\": \"doi:10.9/ONLY\"}, {\"citing\": \"doi:10.9/oaonly\"}, {\"citing\": \"sem-dois-pontos\"}]",
+  "cache/oc/c9630853de03e763f222ad86ab023213a972a1c7413631365600950fa5ac50d9.json": "[]",
+  "cache/s2/0227c3d3d1b6e65b574760f83f92dc9fa9d3691f1ac5a2e4b0fadbbffd676046.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"P1-0-0\"}}, {\"citingPaper\": {\"paperId\": \"P1-0-1\"}}, {\"citingPaper\": null}], \"next\": 1000}",
+  "cache/s2/1223d8d87a783947d4ca1eba5ed28232ea19c07d35cc2e99fcb4fcce71993bb9.json": "{\"data\": [{\"paperId\": \"P0\", \"title\": \"Outro\", \"citationCount\": 99}, {\"paperId\": \"T5\", \"title\": \"Delta\", \"citationCount\": 1}, {\"paperId\": \"P9\", \"title\": \"DELTA\", \"citationCount\": 50}]}",
+  "cache/s2/2e534d737d136aff2462dc35bf2f7ba611b87ee2741977563e199235fdeda31f.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"T11-1000-0\"}}, {\"citingPaper\": {\"paperId\": \"T11-1000-1\"}}, {\"citingPaper\": null}]}",
+  "cache/s2/477b1bce25e27ae76472348ab312f07835509609e617e8185f5d52f2c1b33ffd.json": "{\"data\": [{\"paperId\": \"P0\", \"title\": \"Outro\", \"citationCount\": 99}, {\"paperId\": \"T10\", \"title\": \"Beta Paper\", \"citationCount\": 1}]}",
+  "cache/s2/5d4475c831fc4e7510992d797703c8f542aa3ffbd980f38d8e4ddc3dba63173d.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"P1-1000-0\"}}, {\"citingPaper\": {\"paperId\": \"P1-1000-1\"}}, {\"citingPaper\": null}]}",
+  "cache/s2/627ea69508ee37767ccb32d90480b396221c9d2bc41f42d2bacf857e7083a96d.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"T10-0-0\"}}, {\"citingPaper\": {\"paperId\": \"T10-0-1\"}}, {\"citingPaper\": null}], \"next\": 1000}",
+  "cache/s2/83bb9467e63b3242b43bb9ffbd1658bba818e5754ab6ef69a76004cbf9e14b8f.json": "{\"data\": [{\"paperId\": \"P0\", \"title\": \"Outro\", \"citationCount\": 99}, {\"paperId\": \"T11\", \"title\": \"Alpha Study\", \"citationCount\": 1}, {\"paperId\": \"P9\", \"title\": \"ALPHA STUDY\", \"citationCount\": 50}]}",
+  "cache/s2/9417aa144ebc5d33c9c2de66a691b918f00bba98a22ab803667a40ef687062d9.json": "{\"paperId\": \"P1\", \"title\": \"Alpha Study\"}",
+  "cache/s2/9a6391f356f8f5b5ddaa04342700a10eb359cd21257115c27198c0d3c7273bfe.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"T10-1000-0\"}}, {\"citingPaper\": {\"paperId\": \"T10-1000-1\"}}, {\"citingPaper\": null}]}",
+  "cache/s2/9b71a2832020a81f5574469ed413c101fbf82cd4bd7d498c4ca418414da6996a.json": "{\"data\": [{\"paperId\": \"P0\", \"title\": \"Outro\", \"citationCount\": 99}, {\"paperId\": \"T11\", \"title\": \"Gamma: Ação\", \"citationCount\": 1}, {\"paperId\": \"P9\", \"title\": \"GAMMA: AÇÃO\", \"citationCount\": 50}]}",
+  "cache/s2/9bfad88ddf7787d4341f81d7a7305fe3347536be5ea37553978728cabcc4c1c2.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"P9-0-0\"}}, {\"citingPaper\": {\"paperId\": \"P9-0-1\"}}, {\"citingPaper\": null}], \"next\": 1000}",
+  "cache/s2/a551167f35e3665427892e20cb30d74d9a2f35a0e278ba1151d9c9848d00363f.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"T11-0-0\"}}, {\"citingPaper\": {\"paperId\": \"T11-0-1\"}}, {\"citingPaper\": null}], \"next\": 1000}",
+  "cache/s2/cb1d9dea2df6b7da33e60c161b1643f7811fd0aaf032f6b5e7e9b22df6bcf5b0.json": "null",
+  "cache/s2/daad6e81641fea7c552701a1a803f6e012de4d4f906b3b4bc8c8db67baaa43e9.json": "{\"data\": [{\"paperId\": \"P0\", \"title\": \"Outro\", \"citationCount\": 99}, {\"paperId\": \"T11\", \"title\": \"Gamma: Ação\", \"citationCount\": 1}]}",
+  "cache/s2/fb70958f568ee5aaf0ad7cb40f970914d1b83f1233b48191f02d328d121822a8.json": "{\"data\": [{\"citingPaper\": {\"paperId\": \"P9-1000-0\"}}, {\"citingPaper\": {\"paperId\": \"P9-1000-1\"}}, {\"citingPaper\": null}]}"
+ },
+ "fila": [
+  "fila/pendente/15_oc_W1",
+  "fila/pendente/15_oc_W3",
+  "fila/pendente/20_cit_W1",
+  "fila/pendente/20_cit_W3",
+  "fila/pendente/25_ocmeta",
+  "fila/pendente/26_instituicoes2",
+  "fila/pendente/27_planeja",
+  "fila/pendente/28_ind_0000",
+  "fila/pendente/30_instituicoes",
+  "fila/pendente/35_scholar",
+  "fila/pendente/40_s2_W1",
+  "fila/pendente/40_s2_W2",
+  "fila/pendente/40_s2_W3",
+  "fila/pendente/40_s2_W4"
+ ]
+}

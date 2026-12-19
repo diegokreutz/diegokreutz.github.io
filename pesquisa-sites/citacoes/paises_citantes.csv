@@ -1,0 +1,129 @@
+codigo,pais,trabalhos_citantes,trabalhos_sem_autocitacao,autores,instituicoes,obras_dk_citadas
+CN,China,1139,1139,3215,358,19
+US,Estados Unidos,886,885,1572,366,34
+IN,Índia,787,787,1633,352,23
+BR,Brasil,608,498,995,119,126
+GB,Reino Unido,388,387,562,104,14
+FR,França,327,324,438,174,17
+DE,Alemanha,321,319,553,110,18
+ES,Espanha,284,284,458,71,13
+IT,Itália,263,261,412,55,13
+CA,Canadá,254,254,356,61,9
+AU,Austrália,213,206,250,40,22
+KR,Coreia do Sul,207,207,376,70,7
+SA,Arábia Saudita,184,184,256,36,6
+TR,Turquia,158,158,211,69,5
+PK,Paquistão,152,152,330,73,9
+IR,Irã,128,128,204,45,8
+TW,Taiwan,128,128,260,53,2
+JP,Japão,121,121,219,74,6
+MY,Malásia,121,121,233,32,11
+PT,Portugal,114,105,184,40,20
+SE,Suécia,112,112,142,25,6
+FI,Finlândia,95,95,130,18,5
+ID,Indonésia,85,85,179,44,10
+IQ,Iraque,83,83,130,41,7
+PL,Polônia,78,78,102,22,5
+NO,Noruega,67,67,69,15,3
+NL,Países Baixos,66,66,116,25,8
+IE,Irlanda,65,65,101,23,5
+GR,Grécia,65,65,127,32,3
+RU,Rússia,64,64,119,37,5
+ZA,África do Sul,63,63,80,17,4
+TN,Tunísia,63,63,74,17,3
+HK,Hong Kong,59,59,63,5,6
+EG,Egito,59,59,112,29,5
+CO,Colômbia,52,52,74,19,5
+MA,Marrocos,52,52,105,17,5
+AE,Emirados Árabes Unidos,52,52,58,20,5
+VN,Vietnã,52,52,103,27,4
+BD,Bangladesh,50,50,113,29,6
+BE,Bélgica,49,49,83,11,2
+NG,Nigéria,46,46,104,40,4
+CH,Suíça,45,45,62,16,4
+JO,Jordânia,45,45,81,18,4
+NZ,Nova Zelândia,44,44,50,8,5
+SG,Singapura,43,43,62,9,4
+UA,Ucrânia,43,43,82,22,3
+AT,Áustria,40,40,43,10,4
+DZ,Argélia,39,39,61,17,4
+DK,Dinamarca,37,37,49,9,4
+RO,Romênia,33,33,72,13,6
+HU,Hungria,32,32,39,12,4
+LU,Luxemburgo,29,21,43,4,13
+EC,Equador,25,25,53,9,3
+IL,Israel,24,24,40,12,2
+MX,México,23,23,42,18,2
+LB,Líbano,21,21,31,11,3
+QA,Catar,17,17,20,5,2
+TH,Tailândia,16,16,26,8,3
+SK,Eslováquia,15,15,35,6,2
+RS,Sérvia,15,15,32,9,4
+BG,Bulgária,14,14,20,7,5
+LY,Líbia,13,13,19,8,4
+LK,Sri Lanka,13,13,35,6,2
+PH,Filipinas,12,12,28,9,1
+CZ,Tchéquia,11,11,25,9,2
+SD,Sudão,11,11,20,8,2
+ET,Etiópia,11,11,22,6,3
+KZ,Cazaquistão,11,11,28,3,2
+AZ,Azerbaijão,10,10,15,7,3
+HR,Croácia,10,10,22,9,3
+UZ,Uzbequistão,10,10,24,12,1
+EE,Estônia,9,9,7,2,1
+GH,Gana,9,9,26,5,2
+BA,Bósnia e Herzegovina,9,9,18,2,2
+KW,Kuwait,9,9,16,3,2
+NP,Nepal,8,8,14,4,1
+OM,Omã,8,8,14,3,2
+CY,Chipre,7,7,9,6,2
+SN,Senegal,7,7,11,4,2
+AR,Argentina,7,7,15,4,1
+UY,Uruguai,6,6,8,1,1
+YE,Iêmen,6,6,10,9,1
+PE,Peru,6,6,12,6,1
+PS,Palestina,6,6,11,4,1
+MO,Macau,5,5,7,2,1
+BN,Brunei,5,5,6,2,2
+CM,Camarões,5,5,8,1,1
+MK,Macedônia do Norte,5,5,11,2,1
+NA,Namíbia,4,4,5,1,2
+BW,Botsuana,4,4,13,2,2
+MT,Malta,4,4,9,1,1
+KE,Quênia,4,4,8,6,1
+LT,Lituânia,4,4,6,3,1
+BH,Bahrein,4,4,5,3,1
+CI,Costa do Marfim,4,4,9,4,1
+SI,Eslovênia,3,3,3,2,1
+BY,Belarus,3,3,4,2,1
+CU,Cuba,3,3,5,3,1
+CL,Chile,3,3,6,6,1
+PR,Porto Rico,3,3,5,3,2
+BF,Burkina Faso,3,3,6,3,2
+LV,Letônia,3,3,2,1,1
+TZ,Tanzânia,3,3,4,2,1
+SY,Síria,3,3,6,2,2
+MZ,Moçambique,2,2,4,2,2
+ML,Mali,2,2,3,2,1
+UG,Uganda,2,2,4,3,1
+VE,Venezuela,2,2,3,2,1
+PA,Panamá,2,2,4,2,2
+SO,Somália,2,2,5,2,2
+MM,Mianmar,2,2,3,2,2
+AL,Albânia,2,2,6,2,2
+TT,Trinidad e Tobago,1,1,2,1,1
+FJ,Fiji,1,1,3,1,1
+ZW,Zimbábue,1,1,1,1,1
+PY,Paraguai,1,1,2,1,1
+KH,Camboja,1,1,1,0,1
+MV,Maldivas,1,1,1,0,1
+CD,Congo (República Democrática),1,1,1,1,1
+MU,Maurício,1,1,3,1,1
+ME,Montenegro,1,1,3,1,1
+BJ,Benin,1,1,6,2,1
+CR,Costa Rica,1,1,2,1,1
+GM,Gâmbia,1,1,1,1,1
+RW,Ruanda,1,1,1,1,1
+SV,El Salvador,1,1,1,1,1
+CF,República Centro-Africana,1,1,3,1,1
+XK,Kosovo,1,1,1,1,1

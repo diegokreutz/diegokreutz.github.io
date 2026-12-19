@@ -1,0 +1,155 @@
+id,doi,titulo,ano,veiculo,autores,citacoes_recebidas
+S2:f4a643c019e0e5d21e8e7450b0fd95a3f3f35644,10.36371/mtjfbw62,GRU-based Federated Learning for Privacy-Preserving Intrusion Detection in SDN-Enabled IoT Networks,2026,Journal Port Science Research,Z. A. Alsarray,1
+S2:7fda299c039b3d452bb97f788d09d75e09a418fd,10.21203/rs.3.rs-10753480/v1,Implementation and Evaluation of a Dilithium-Based Post-Quantum Blockchain Prototype,2026,Research Square,A. Abd El-Latif; Eman K. Elsayed; Alaa Zaghloul; Khaled Abd El Salam,0
+S2:23b8f89e905bcae75dbe92c1adbf017763e3457c,10.5220/0014954000004015,Software Defined Networking Based Key Management for Quantum Key Distribution Networks: Architecture and Evaluation,2026,International Conference on Evaluation of Novel Approaches to Software Engineering,Charalampos Chatzinakis; Inès Arif; Jorge López; Johanna Sepúlveda,0
+S2:aaf2eac231e089edcc64fdc54a05a9dc4c141c0f,10.1109/mi-sta68962.2026.11511237,"Software-Defined Networking with SDN Controller: Implementation, Performance Analysis, and Comparative Study Using Cisco Packet Tracer 8.22",2026,2026 IEEE 5th International Maghreb Meeting of the Conference on Sciences and Techniques of Automatic Control and Computer Engineering (MI-STA),H. Alghamdi,0
+S2:8abcd8f70a6e56aa63860f2c7e92c07135ac7982,10.15587/1729-4061.2025.315248,Designing the structure and architecture of situation-aware security information systems for residential complexes,2025,Eastern-European Journal of Enterprise Technologies,N. Kunanets; Y. Zhovnir; Y. Burov; O. Duda; V. Pasichnyk,3
+S2:2c3510355b01a2869170eafaa2a7b71fd9acecb8,10.52783/jisem.v10i30s.4836,Quality of Service in Software Defined Network: Leveraging OpenFlow Protocol,2025,Journal of Information Systems Engineering & Management,Jagdish W. Bakal Medha N Kulkarni,0
+S2:c02e5ec45011e0ea1341645738af847b94ca7770,10.55248/gengpi.5.0624.1504,Navigating the Future: Unraveling the Potential of Software-Defined Networking,2024,International Journal of Research Publication and Reviews,Nazeer Shaik; C. Priya,1
+S2:8a14ecc6ff769a0e230773510db0f12790b9a6ff,,Software-Defined Networking for Scalable Cloud Infrastructure,2024,Global journal of multidisciplinary and applied sciences,Ahmed Raza,0
+S2:6285ba81a578038c64ea7717f1563c931997823f,,SDN FOR SECURING IOT SYSTEMS,2023,,Gaushil Patrick; G. H. Vardhan,0
+S2:6bb1253df07857fb9e43d88cba4d1a43b56ff46b,10.15587/2706-5448.2022.263235,Analysis of machine learning methods in the task of searching duplicates in the software code,2022,Technology audit and production reserves,Тетяна Калюжна; Yevhenii Kubiuk,2
+S2:6ae604a068aa8d7780082ce1fa7e40a4fe8626fe,,Internet-Draft University of Patras Intended status : Informational,2022,,K. Pentikousis,0
+S2:992a917bc523194f43e0fd38ba407d19561da058,,Research Challenges in Coupling Artificial Intelligence and Network Management,2022,,A. Clemm,6
+S2:83ef0ae64c11b42ecbe8d307efd4e5c317763afb,,"Delft University of Technology A survey on machine learning-based performance improvement of wireless networks PHY, MAC and network layer",2021,,M. Kulin; Tarik Kazaz; E. de Poorter; I. Moerman,0
+S2:3eac7e91a7e0dea4261d636ebce94b67876f9193,10.48550/arxiv.2102.03496,Distributed and Asynchronous Operational Optimization of Networked Microgrids,2021,arXiv.org,N. Nikmehr; Mikhail A. Bragin; P. Luh; Peng Zhang,1
+S2:094555869f042d14e6e92de105b2211e1814bb21,,IJNM PrePrint IJNM PrePrint IJNM PrePrint IJNM PrePrint,2021,,David S. S. Barreto; R. Reale; Joberto S. B. Martins,0
+S2:73468866f1a28b6ee93189781292f5352e641310,10.5220/0010573905760586,Inferring Flow Table State through Active Fingerprinting in SDN Environments: A Practical Approach,2021,International Conference on Security and Cryptography,Marcin Gregorczyk; W. Mazurczyk,2
+S2:3f890a60e60e48d20fd5ba71dbb5ce541c93a06f,10.1201/9781003107477,Machine Learning and Deep Learning Techniques in Wireless and Mobile Networking Systems,2021,,K. Suganthi; R. Karthik; G. Rajesh; Peter Ho Yin Ching,5
+S2:9e1ec2d01f0a6d942147b76e4b8004b3c1311849,10.5753/sbrc.2021.16742,Representação e Aplicação de Políticas de Segurança em Firewalls de Redes Híbridas,2021,Brazilian Symposium on Computer Networks and Distributed Systems,Maurício M. Fiorenza; Diego Kreutz; R. Mansilha; D. D. J. de Macedo; Eduardo L. Feitosa; Roger Immich,6
+S2:76606dcdc676b0b6a2ee6807ffbb0d238f22efb7,10.5220/0010575505870594,SecSDN: A Novel Architecture for a Secure SDN,2021,International Conference on Security and Cryptography,Parjanya Vyas; R. Shyamasundar,1
+S2:a83814f3faa7a2783883e5b77b06a2a0651fc62f,10.46904/eea.20.68.3.1108009,5G: the Network of the Future. Benefits and Perils,2020,"Electrotehnică, electronică, automatică",Titu-Marius Băjenescu I.,4
+S2:f4a38c4b4ce2144a66588666005dd9c2e1c35c3d,,Analysis and Evaluation of Virtual Network Function Chaining in Network Softwarization Scenarios Using Segment Routing,2020,,Vasco Moniz da Cunha,0
+S2:31c4f4e12c0b1081a937493749bc1dfc2d5825b5,,Cloud Computing and IoT Convergence,2020,,Rushabh Koradia; Chinmayee Khavale; Sujata Jaiswar; Manasi Mhatre,0
+S2:43a56b55e62ecc2c7bdc0f47610ce81e172f4ce1,,Detection Of UDP Attacks In Software Defined Networks Using Fuzzy Logic,2020,,G. O. Ogunleye; Fasan Oluwabukola,0
+S2:d25a40fb72b1164216ea8d409787cf6b954a6e87,10.1007/978-981-15-6186-3,Edge AI: Convergence of Edge Computing and Artificial Intelligence,2020,,Xiao-Fei Wang; Yi-Wen Han; Victor C. M. Leung; D. Niyato; Xueqiang Yan; Xu Chen,52
+S2:9401b770cc5b9ba0142ff51609bf2a16680e9184,10.30534/ijatcse/2020/3191.22020,Feasibility of Software Defined Network in a SOHO Network,2020,International Journal of Advanced Trends in Computer Science and Engineering,Nitheesh Murugan Kaliyamurthy,0
+S2:b0cd9df36f15c3ca370a8f73c50a253412a7834f,10.1007/978-3-662-55232-2,Kommunikation und Bildverarbeitung in der Automation,2020,Technologien für die intelligente Automation,J. Jasperneite; V. Lohweg,18
+S2:af080c9fa21c4fe52b44218669664c96616cf1da,10.48550/arxiv.2009.09955,Length-Bounded Paths Interdiction in Continuous Domain for Network Performance Assessment,2020,arXiv.org,Lan N. Nguyen; M. Thai,0
+S2:d002567f0d1560c5ab2c57b1d0917763f7d208ba,10.47392/irjash.2020.149,Load balancing using openday light SDN controller: Case study,2020,International Research Journal on Advanced Science Hub,Vijaya Eligar; Nalini C. Iyer; Nihal N. D.; Nikhil S.Hugar; YashwantKumar P; M. Manjunath,4
+S2:2fe0270f0047375778fb112bf0e6f84b710d6401,10.1007/978-981-15-4412-5,Mission-Critical Application Driven Intelligent Maritime Networks,2020,Springer Briefs in Computer Science,Ting-Ting Yang; X. Shen,4
+S2:a66d514505a07fe0b3c8df74ce8fe2b34b97baf4,,Modelo de U-learning basado en plataformas de TV everywhere,2020,,Moreno López; Gustavo Alberto,27
+S2:108a07cd18a76f381ea4e93aa9a9ac8f3d406ae4,,Multi-layer Online Resource Allocation and Offline Planning in Metropolitan Networks.,2020,,A. Bravalheri; N. Uniyal; R. Nejabati; O. de Dios; P. Mariño,14
+S2:bdf8dccf4a97da300a5d6564d2efae1900d39f0f,10.1007/978-3-662-59895-5_18,Plug&Produce durch Software-defined Networking,2020,Technologien für die intelligente Automation,Thomas Kobzan; A. Boschmann; Simon Althoff; Immanuel Blöcher; S. Schriegel; J. Michels; J. Jasperneite,2
+S2:f247c452aaf59f87c9bf77576278a57e0520c4f7,,Provisioning Using Opendaylight OVSDB Into Openstack: Experiments,2020,,Alexandra Eftimie,0
+S2:44aec3e0962039166e8b19d5a29710d9427d5ac7,10.36948/ijfmr.2020.v02i02.38540,SDN and NFV: A Case Study and Role in 5G and Beyond,2020,International Journal For Multidisciplinary Research,Abhishek Singh,1
+S2:3d9331734ef38e99bb1dbe4891cb0a95fc4056ec,10.35940/ijrte.b3433.079220,To eliminate the threat of a Single Point of Failure in the SDN by using the Multiple Controllers,2020,Regular,Deepjyot Kaur Ryait; Manmohan Sharma,4
+S2:9baf347eda98ebc0f14f00f1365bdcfc81450bb2,10.1007/978-3-030-52829-4,Towards Interoperable Research Infrastructures for Environmental and Earth Sciences: A Reference Model Guided Approach for Common Challenges,2020,Towards Interoperable Research Infrastructures for Environmental and Earth Sciences,Zhi-Ming Zhao; M. Hellstrom,7
+S2:26406131e34bd2153a7b04a3d0602e435d4d6168,10.25140/2411-5363-2020-4(22)-123-130,ІНЖИНІРИНГ ТРАФІКУ В DСN З РОЗГАЛУЖЕНОЮ ТОПОЛОГІЄЮ,2020,,Ю. О. Кулаков; D. Korenko,0
+S2:a5912c67c14f2486a3db70ac3ace7148283cad4c,,A Comprehensive Survey on Network Management System (NMS) by CISCO,2019,,Mrityunjaya D Hatagundi; Amruta Navadagi; H. Kumaraswamy,0
+S2:69a62157179097e001e55600c4f07a30002678b2,,A Framework for Cyber Vulnerability Assessments of InfiniBand Networks,2019,,Daryl Schmitt,4
+S2:01702d1013817a64ccb4ef42c21b6ec3a4467f7a,,Approximation Algorithms for Submodular Maximization and Network Design Problems,2019,,Gilad Kutiel; Roy Schwartz; D. Rawitz,0
+S2:f6de0136285f3234d950bd0e39c69912bcc915c5,,Automatic Generation of Adversarial Workload for Programmable Switches,2019,,Tibor Schneider; Roland Meier; Edgar Costa Molero; Dr. Laurent Vanbever,1
+S2:409addb76f2c7516153bb84c7ec64a731858a215,10.15359/cicen.1.75,Basic Security System requirements for IoT-based Smart City Network-layer,2019,Memorias del I Congreso Internacional de Ciencias Exactas y Naturales,Majid Bayani Abbasy,0
+S2:0267a77049e4dd02d61d032d061f29bd0e81b486,10.1007/978-3-030-13057-2,Deep Learning Applications for Cyber Security,2019,Advanced Sciences and Technologies for Security Applications,A. Masys; M. Alazab; Mingjian Tang,70
+S2:af59aae5c1e8f24af7fb8b79bdc313704a28e3d0,,Efficient multi-hop communications for software-defined wireless networks,2019,,Yu-Hui Yao,0
+S2:536e6ac84cea0822b2dfdd5329566aa6fadd41e4,,Enabling Edge Computing Using Container Orchestration and Software Defined Networking,2019,,Felipe Andres Rodriguez Yaguache,1
+S2:4e550628ad2dedd1596735c87b0eab08def294dc,10.3969/j.issn.1673-5188.2017.03.004,"Evolutionary Algorithms in Software Defined Networks: Techniques, Applications, and Issues",2019,,Lingxia Liao; Victor C. M. Leung; Chin-Feng Lai,13
+S2:9977694247df5e3edd058daae0be570daad7e20b,,Fingerprinting SDN Applications via Encrypted Control Traffic,2019,International Symposium on Recent Advances in Intrusion Detection,Jia-Hao Cao; Zijie Yang; Kun Sun; Qi Li; Ming-Wei Xu; Peiyi Han,27
+S2:1cb6c352ff0083d0ab0342eec034e5ced34a5c8d,,Future networks – Agile architecture-Network virtualisation,2019,,,0
+S2:ad569807bc39fd6d46bc4c280473b0a2f3ca1cad,,Guide From Occurrence To Data Plane 2 Fault Tolerance,2019,,Ali Malik; B. Aziz; A. Alhaj; M. Adda,0
+S2:58ef163c630a15da63563bf4187750aa80fc00ce,,"INFORMATION SECURITY AND PROSPERITY OF MOBILE NETWORK OPERATORS IN KENYA BY PATRICK NABWAYO NECHENJE A RESEARCH PROJECT SUBMITTED IN PARTIAL FULFILMENT OF THE REQUIREMENT FOR THE DEGREE OF MASTERS IN BUSINESS ADMINSTRATION, SCHOOL OF BUSINESS UNIVERSITY OF NAIROBI",2019,,,0
+S2:eb7a8b4bd9f023f8253a453b97ff7bd6228b33a7,10.32010/26166127.2019.2.2.97.112,INTRODUCING A NEW INTRUSION DETECTION METHOD IN THE SDN NETWORK TO INCREASE SECURITY USING DECISION TREE AND NEURAL NETWORK,2019,Azerbaijan Journal of High Performance Computing,Ebrahim Zaheri Abdevand; Shamsollah Ghanbari; Z. Umarova; Zhalgasbek Iztayev,2
+S2:c97b85e0f91fb3d45719b5728132793cbb601557,,Improving network flexibility,2019,,Olivier Tilmans,0
+S2:9be6dc80817fc96e1d96224d65671edba1afdc65,,Improving performance in software internet routers through compact lookup structures and efficient datapaths ; Poboljšanje izvedbe programskih internetskih usmjeritelja pomoću kompaktnih preglednih struktura i efikasnih podatkovnih staza,2019,,Marko Zec,3
+S2:6bd506ebe8371cb8b577d20dea4d71cdb9c69d82,,Integration of Smart Orchestration in an Open Source NFV Framework,2019,,Daniele Decaro,0
+S2:d7e379c59a3d8d9b2557c2802852883be5692850,,International Journal of Innovative Technology and Exploring Engineering (IJITEE),2019,,,0
+S2:47e1aa14add33bf79948ebd6365d2c5c600fa6e1,10.26686/wgtn.17136116,Modelling and Performance Analysis of OpenFlow Switches in Software-Defined Networking,2019,,Deepak Singh,0
+S2:dec524f8184c18a1c7c58ae1de67f3bb2866537b,,Offloading Real-time DDoS Attack Detection to Programmable Data Planes,2019,IFIP/IEEE Symposium on Integrated Network Management,Â. Lapolli; J. Marques; L. Gaspary,109
+S2:d8394b8ad6d1d767a119048ba37a6c78f21a82f9,,On the Feasibility of Deploying Highly Resilient Data Plane Forwarding Mechanisms Using Programmable Switches,2019,,Henrik Lindbøl Bjørseth,0
+S2:012b84ab305846bcda1e5eb10b17cb3d2592c9d2,10.35940/ijeat.a1001.1291s52019,Pixel based Classification of Poultry Farm using Satellite Images,2019,International Journal of Engineering and Advanced Technology,R. M.; V. Poompavai; K. Raj,0
+S2:5ec7c9a54c803bedc7a5a10d8fa5487fa39c0676,,Poster: SIMD: A SDN-based IP and MAC Dynamic Method against Reconnaissance,2019,,Pengchao Wang; Fucai Chen; Guozhen Cheng; Liren Miao,1
+S2:9be5143dc7668a25f3011421ca5e0975561f473d,,Programmation dynamique pour l’optimisation du clustering des configurations réseau,2019,,Yacine Al Najjar; Stefano Paris; J. Elias; J. Leguay; Walid; Benameur,0
+S2:e71370323013c84462d5bd64770a3e275e2d010f,,Seamless Handover In High Performance Enterprise Ieee 802.11 Networks Using Central Control M-Sdn-Nfv Technologies,2019,,G. Anandharaj; C. Porkodi,0
+S2:db11b1ebfe3f582269c2f588c4d2d0c421dd0791,10.1155/2019/8685418,Slicing in Modern Cellular Networks,2019,Wireless Communications and Mobile Computing,P. Zwierzykowski; P. Xiao; D. Vukobratović; A. Zakrzewska,0
+S2:2488f47af9749f40b63de413dc87f7b334dfad12,,Software-Defined Time-Shifted IPTV Architecture for TWDMA- PON,2019,,I. Hwang; Craiggs Tesi; Elaiyasuriyan Ganesan; A. Pakpahan; A. Liem,0
+S2:5f32f9e6972165028de0ecb17fe24410647b9aab,,Towards the development of an optimal SDN controller placement framework to expedite SDN deployment in emerging markets,2019,,Lusani Mamushiane,5
+S2:d67390e60f32fa608ec29219b5717fcdec91dd9a,,Uma abordagem para o gerenciamento de infraestruturas virtualizadas em ambientes de internet das coisas,2019,,A. D. de Lima,0
+S2:2e3a12f0f40375c596a4881b8b1f03d865c398d5,,Wired Network Analysis Using Ftp Server in Firewall Load balancing based on Round Robin Method,2019,,M. Kowsalya; A.Senthilrajan,0
+S2:05e5d1f76fc1173a3d0601938d4551690bda56e2,,A SECURITY ARCHITECTURE FOR SOFTWARE DEFINED NETWORK (SDN),2018,,O. A. Okunade,3
+S2:df4f62fe1f85f627e66e202a1c948a3516977fb7,,A Scalable Traffic Engineering Method in an SDN-based Data Center Network Using Decomposition Technique,2018,,Mostafa Bastam; M. Sabaei; R. Yousefpour,0
+S2:f9f855dec34c10df360c6a66f5cc1126ccbd997a,,"A Survey on Software Defined Networks: Technical Challenges, Recent Advances and Security Issues",2018,,J. A. A. Keziah; N. Saritakumar,0
+S2:d65c7442aac72dc6f85b7ea65ba70b5bc1c5bf56,10.1109/cc.2018.8424609,A controller-based architecture for information centric network construction and topology management,2018,China Communications,Zeinab Zali; M. Hashemi; I. Cianci; Alfredo L. Grieco; G. Boggia,13
+S2:85d4553d8572012ee8bb1768a0c5d3b05cd9e493,,AN UPDATED NEW SECURITY ARCHITECTURE FOR IOT NETWORK BASED ON SOFTWARE-DEFINED NETWORKING (SDN),2018,,Mohan Krishna Kagita,2
+S2:1e77de90a30a81ef7e55e5ec789f90c69abc1099,,Aalborg Universitet SD-EAR Energy Aware Routing in Software Defined Wireless Sensor Networks,2018,,A. Banerjee; Dil Akbar,0
+S2:340a35165ff71b9e8a54b0cdce6434e558e114c5,,An Effective Countermeasure Method against Freeloading Attack in Software Defined Networks,2018,,Reza Mohammadi; Mohammad Reza Parsaei; R. Javidan; R. Akbari,1
+S2:9fb4bc6ee74368bf36524004707ec6651f69e0ac,10.12783/dtcse/wcne2017/19881,An Efficient Energy Conservation Dynamic Consistency Algorithm for SDN Control Plane,2018,,Jiaqi Li; En-Chang Sun; Dong-ying Zhang; Yan-Hua Zhang,0
+S2:01cec4dea8632822bcfa3fad611432fb64008d8f,10.1360/n112017-00203,An overview of software-defined network measurement technologies,2018,,Heng Zhang,4
+S2:8e6a7d1ca6edf8f29f4fe2a6010f38b33b9cc6c6,,Análise da Vulnerabilidade de Sites Web,2018,,Débora Cordeiro; S. Fernandes,1
+S2:f8819474b37abdd44b077c34aaf72d4c6ebbe031,10.1049/pbpc015e_ch21,Big Data helps SDN to improve application specific quality of service,2018,,Susanna Schwarzmann; Andreas Blenk; Ognjen Dobrijevic; M. Jarschel; A. Hotho; T. Zinner; F. Wamser,2
+S2:b0f4ce4d1831fe3582317b391675310eea8b3309,,Chapter # : Fog Orchestration and Simulation for IoT Services,2018,,Ren-Yu Yang; Zhen-Yu Wen; David McKee; Tao; Lin; Jie Xu; Peter Garraghan,0
+S2:e924f52dff814b2b9ebea6726d43035c18fb94b3,,CyberShip Project Cyber resilience for the shipping industry Work Package 2 Report,2018,,Rishikesh Sahay; Sepúlveda Estay; Daniel Alberto,0
+S2:27551210d0bfa6b2646cd949ca4ff714d7d42d81,,CyberShip Project Cyber resilience for the shipping industry Work Package 3 & 4 Report,2018,,Rishikesh Sahay; Sepúlveda Estay; Daniel Alberto,0
+S2:91114318bff4cbbcf60faea1b6ad2e40023ca611,,Detecting Suspicious Behavior of SDN Switches by Statistics Gathering with Time,2018,,Takahiro Shimizu; Naoya Kitagawa; Kohta Ohshima; N. Yamai,1
+S2:9b7a25ffaa0def010efd03a0137a9e88964a7232,,Energy-efficient Transitional Near-* Computing,2018,,Pablo Graubner,0
+S2:bce6521de70d90b326c14ad5eee12a5574f31d25,,IMPLEMENTASI OPENVSWITCH BERBASIS SDN(SOFTWARE DIFINED NETWORKING) MENGGUNAKAN OPENDAYLIGHT,2018,,S. Persyaratan; Guna Meraih; G. Sarjana; Fajar Kasyfurahman; J. Elektro; F. Teknik; Kata Pengantar; Rahmat Dan Hidayah-nya; Lembar Persembahan; Daftar Tabel,0
+S2:3d06d816e066172911c13423228ef5278b5882bb,,Network Softwarization for IACS Security Applications,2018,,Miguel Freitas,3
+S2:14f6478303f462676a42684c39e22c27e5dabd38,10.5220/0006847800250033,New Approach for Mobility Management in Openflow/Software-Defined Networks,2018,"International Conference on Simulation and Modeling Methodologies, Technologies and Applications",Nouri Omheni; F. Zarai; B. Sadoun; M. Obaidat,2
+S2:25b799cda1bf0a6660d1324805a81b811da62054,10.18576/amis/120401,New SDN-Oriented Distributed Network Security System,2018,Applied Mathematics & Information Sciences,F. Nife; Z. Kotulski; O. Reyad,17
+S2:c2d3741dbdd9172c1017297bc5fbe88eb96ac6fd,,Resilient communications in smart grids,2018,,Pedro P. C. Maia,0
+S2:2826006f192ac74114d2b14c4ab081994706a7fe,,SDN and NFV in 5G: Advancements and Challenges,2018,,Swati Yadav; Sugandha Singh,11
+S2:88db62d4639fe8ad21fce7ce9b51d758ff259541,,SOFTWARE DEFINED NETWORK– AN EMERGING NETWORK PARADIGM,2018,,Bonyl Santhmayor; Jayson Ruzario; J. Joseph; Siddhant Sawant,0
+S2:8016caca84eb30f9883fe25dcafacf44a95c23f7,,Study and Analysis of Software Defined Networking ( SDN ) using Open Source Tools and Techniques,2018,,R. Vedhapriyavadhana; E. Rani; M. Theepa,0
+S2:9e833e65b19d40744fe1d7bdd758e6a312eef7af,,THE MINISTRY OF SCIENCE AND HIGHER EDUCATION OF THE RUSSIAN FEDERATION,2018,,R. Yusupov; S. Abramov; D. Arseniev; V. Zaborovsky,4
+S2:f69d1d3ffda7474f3f9b4b46d1769c058e5e885a,10.1007/978-3-319-97643-3,Versatile Cybersecurity,2018,Advances in Information Security,S. Jajodia; G. Mason; M. Conti; R. Poovendran,1
+S2:837089b7b6bc370b6a2ef066b8b6c173faba1505,,"Wireless Communications and Mobile Computing Green Internet of Things ( IoT ) : Enabling Technologies , Architectures , Performance , and Design Issues",2018,,L. Guest; W. Guibène; Sudarshan Guruacharya,1
+S2:d9d12a00b11a72b130ad88d14ff0a0c3877f1600,,Work Package 2 Report - Cyber resilience for the shipping industry,2018,,Rishikesh Sahay; Daniel Alberto Sepúlveda Estay,2
+S2:a37aa631d109b4c67082ee25351b365909eabf97,,A Best-Practice Mobile E-Learning Approach for Application Prototyping,2017,,Sigrid Schefer-Wenzl; I. Miladinovic,6
+S2:1c7d1e83e6ba0c3d348cc1f074f65a9159be6c5f,,A Probabilistic Software Framework for Scalable Data Storage and Integrity Check,2017,,Sisi Xiong,0
+S2:898849f818441c7de52747e6ddf55906b51102b0,,A comparative CAPEX Techno-economic Analysis of NFV Applicability on the ground segment of GEO / MEO / LEO Satellite Systems,2017,,,5
+S2:677d0b33e36bae69b608d8fb1b07ecbdc94eda0f,,Analisis Simulasi Penerapan Algoritma OSPF Menggunakan RouteFlow Pada Jaringan Software Defined Network (SDN),2017,,R. Negara; Rohmat Tulloh,12
+S2:df7bab6701ca08143fdba2111e75a81ca02289cf,,Centralized Controllers of SDN and its problem spaces,2017,,S. Vinod,2
+S2:c6833e85d339d07f7ae2feba34052d23cfd7147b,,Design and Development of the Reactive BGP peering in Software-Defined Routing Exchanges,2017,,Hao Liu; Pang-Wei Tsai; Wu-Hsien Chang; Chu-Sing Yang,1
+S2:3a5f83c469c0f2ceacf2ccb91b25e67e1f9f6e1e,10.17265/1537-1514/2017.10.004,Design and Simulation of NFC-Based M2M Payment Model for Mobile Phone With Trusted Platform Module,2017,,C. G. Kennedy; D. Cho,1
+S2:f5e031521b1ca91aaac3585bc7e4a8f581307c61,,Design of a flow monitoring solution for OpenFlow Software-Defined networks,2017,,José Suárez-Varela,0
+S2:5393be27e1456e764f2a76a5ecfa1ca14fd7c787,,Evaluation of SDN in Small Wireless-capable and Resource-constrained Devices,2017,,Million Aregawi Beyene,1
+S2:9d68041a96d4df3124370b489e0b211cb2390916,10.5120/ijais2017451714,Improved Extended Dijkstra’s Algorithm for Software Defined Networks,2017,,A. Abdulaziz; E. A. Adedokun; Sani Man-Yahya,8
+S2:dbe2afe4ffa4f366fda7ef471ef2b49bbd44424a,,Network Attack Detection and Defense – Security Challenges and Opportunities of Software-Defined Networking,2017,,M. Dacier; S. Dietrich; Frank Kargl; H. König,10
+S2:6947de72c338a4d47795636cdf2789b68fedd0fd,,Optimization Placement for SDN Controller: Bell Canada as a Case Study,2017,,Ibrahim Elabani,3
+S2:d8e8df1c8f7a1e83cce15aa24736f3a127b1d9a1,,"SDN PROGRAMOZÁS , A PYRETIC PROGRAMOZÁSI NYELV SDN PROGRAMMING , THE PYRETIC PROGRAMMING LANGUAGE",2017,,A. András; Johanyák Zsolt Csaba; Halczman Szilvia,0
+S2:ea33d5c39deb8fc498ba775e9efecc2fa2bbaede,,Software Defined Networking (SDN) and Network Function Virtualization (NFV) for C-RAN systems,2017,,M. Condoluci; Toktam Mahmoodi; G. Araniti,1
+S2:02a218c00f372918ef8699a947b11ac6dcc58c73,,The 8 th International Conference on Emerging Ubiquitous Systems and Pervasive Networks ( EUSPN 2017 ) Cost Analysis of SDN / NFV Architecture over 4 G Infrastructure,2017,,Khaled Almustafaa; Mamdouh Alenezia,0
+S2:4fec2a9d1a48025d11fbdde2fbab9f12bec785b8,,Using software defined networking for flexible network measurements,2017,,Catarina Pires da Silva,0
+S2:01fa67355022773bf024d894be57e3f347fc8e01,10.1007/978-3-319-61382-6,Wired/Wireless Internet Communications,2017,Lecture Notes in Computer Science,J. Kittler; J. Mitchell; M. Naor,0
+S2:1601f864ddbf2772f7598397f47f1a13fb77a765,,Wireless Cellular Technologies and Convergence,2017,,S. Azeem; Satyendra Sharma,1
+S2:22f8d6b48acbe9f934fef2038f5b639b7a263feb,,A Novel Pre-Shared Information Defense Mechanism for Spoofed IP Attack in SDN – A Review,2016,,Manisha Lalotra; Meenakashi Sharma; Gurjeet Kaur,0
+S2:dbe76cffb2dd798ab89a375e5057cc6189de42b3,,"A Taxonomy for Software Defined Networking, Man In The Middle Attacks",2016,,Briana D. Fischer; A. M. Lato,1
+S2:dbb9fd1919ecf726e2d9fb91f0059afbf3fed547,,"Abstracted, Uniform and Centralized Global View of the Network State and Configuration",2016,,M. Arghavani; M. Ahmadi,1
+S2:234d0aa87c5328f2e07950e28c327828c6adebab,10.17485/ijst/2016/v9i44/89812,Application of Artificial Intelligence to Software Defined Networking A Survey,2016,,Majd Latah; Levent Toker,33
+S2:c8c34b45bde95dadc418b8ca3bfe2eb3bccfb105,,Computer Software Augmentation of Network Administration through Software Define Networks (SDN),2016,,S. Srivastava,0
+S2:ec4295b66d7b33b4ddd0d44bb813bc4fc4ec0de6,,DDoS Spyware for Cloud Computing Environment,2016,,Harish K. Barapatre; J. Deshmukh; Vikrant Kapse; Pritam H. Patil,0
+S2:d8e83ffca28bb89ad9049e071403396524b3bb12,,Design and Implementation of Monitoring Schemes for Software-Defined Routing over a Federated Multi-domain SDN Testbed,2016,,Pang-Wei Tsai; A. Risdianto; T. Ling; Jongwon Kim; Chu-Sing Yang,4
+S2:75eb27fb7270f6a465fc18913237e9b899dad2ef,,Fault Isolation in Software Defined Networks,2016,,João Miranda,1
+S2:81b6a60b5b57315fccb6ca870745e212b90d4011,10.18419/opus-9355,Local data plane event handling in software-defined networking,2016,,M. Fetzer,2
+S2:85f471810307e4fdcbd1e8def14adffab4605339,10.48550/arxiv.1611.08725,Machine-to-Machine (M2M) Communications in Software-defined and Virtualized Cellular Networks,2016,arXiv.org,Meng Li; F. Yu; P. Si; En-Chang Sun; Yan-Hua Zhang; Hai-Peng Yao,1
+S2:b31276b368b67487de52c5c917a0d72372755b0f,10.21311/002.31.5.01,Minimization of Communication Cost between Controller Domains with Graph Partitioning Algorithms,2016,,Shivaleela Arlimatti,5
+S2:8196ffbb1088f565d7f5e8b3161b43be7967521c,,NFVIaaS Architectural Framework for Policy Based Resource Placement and Scheduling,2016,,R. Krishnan; N. Figueira; Arun Yerra; Timothy L. Hinrichs; R. Krishnaswamy; D. Krishnaswamy; S. Wright; D. López,4
+S2:0fe9cda9e9d712e21b79936f781d67b621ae4419,10.1109/mic.2016.112,Network Function Virtualization,2016,IEEE Internet Computing,Kaustubh R. Joshi; Theophilus A. Benson,99
+S2:18e118258a1ab354c9d87caff279b3899f74cadd,,Network programmability using software defined networking,2016,International Conference on Computing for Sustainable Global Development,Vipin Gupta; Karamjeet Kaur; S. Kaur,4
+S2:59ba2a5ec50723867c3f69503aa802056f657c59,,Predpomnjenje v programsko definiranih brezžičnih omrežjih na podlagi predvidevanja konteksta,2016,,Nejc Bizjak,0
+S2:c7316e121bc85acf8620456076ea5968c29c42a3,,Prototipo de redes IPV6 definidas por software mediante MININET,2016,,Bryan Valencia Suárez; Santiago Santacruz Pareja,1
+S2:0d0b72ab15065152dad2caf0fcb7573816b21773,,SDN solutions for switching dedicated long-haul connections: Measurements and comparative analysis,2016,,N. Rao,4
+S2:1f14dfd0ee11a02a391b8351b5042d657418304b,,Sixth International Conference on Emerging trends in Engineering and Technology ( ICETET ' 16 ),2016,,J. V. Anchitaalgammai; G. G. Sharmi,0
+S2:ae6aa88fdb0b64d36044c28b307d310dea9ab0cf,,Tartalom / Contents,2016,,G. Sallai,1
+S2:4f86cae86b2d87b20956c60b8d02d8e6fcc5b79e,,Testing tool of SDN controllers’ performance,2016,,Eduardo Berrueta Irigoyen,0
+S2:23db20695fe174c2c3d5015c7bcf3e4dcc0d2ee1,,Adoption of open source software by the telecommunications industry in Kenya,2015,,Alex N. Kamiru,0
+S2:020f1b8551c684c9bf0a605b5543ec534b7b325e,,An Adaptive Random Heuri sti c in Vir tual Networks: Dependa bili ty Analysis,2015,,Marcelo Santos; Ricardo Martins; Matheus Santana,0
+S2:92d358fd44bbd8f60a931639050db9317209b863,,Capítulo 1 Applying Software-defined Networks to Cloud Computing,2015,,Bruno Medeiros de Barros; M. Simplício; T. C. M. de Brito Carvalho; M. A. T. Rojas; F. Redígolo; Ewerton R. Andrade; D. Magri,3
+S2:5f447a9377b41f559ef953128a4191c10e5e55ee,,Centralizing Routing Control Across Domains: Architectural Approach and Prominent Use Cases,2015,,Vasileios Kotronis Diss,1
+S2:634a07981a415b429aee27118b6f9ffd5e6e52a1,,Contrôleur de mise en réseau définie par logiciel,2015,,I. Oliver; S. Holtmanns,0
+S2:b653fe044cbb99dc540a0a6e421004c3d5f2d8c1,,Network Traffic Control Using Distributed Control Plane of Software Defined Networks,2015,,Sachin; Ashok Vanjari; R. Ingle; P. Student,3
+S2:911c14a9d58a25665287992df63d2068fbb3fecc,,On t FlowM,2015,,,0
+S2:5f5ace2fb042369dd231267ce6e41e02df3a3222,10.17487/rfc7426,Software-Defined Networking (SDN): Layers and Architecture Terminology,2015,Request for Comments,E. Haleplidis; K. Pentikousis; S. Denazis; J. Salim; D. Meyer; O. Koufopavlou,339
+S2:6800af2f4f0f0b1f661a7ceb916eb681a17701c8,10.1109/tla.2015.7112029,Virtual Data Center Embedding: A Survey,2015,IEEE Latin America Transactions,Eder Samir Correa; L. Fletscher; J. Botero,17
+S2:a6dc6340ad2042c55055518e632efde1aaf1aeb0,,ction using Software D Networking,2015,,Udaya Wijesing,0
+S2:b6b2b49741dc1a6e5b2c3644f82c4eb381478df1,,软件定义网络（SDN）研究进展,2015,,Jian-Ping Wu; Chao-Kun Zhang; Yong Cui; He-He Tang,0
+S2:d34db2e18a2e7741f17f55755d0367ae93958c8a,,WORK PACKAGE 4 : Interconnection of Biobanks and Clouds,2013,,A. Bessani; V. Cogo; P. Veríssimo; Ricardo Mendes; Tiago Oliveira; R. Fonseca; Fernando M. V. Ramos; Nuno Neves Ffcul,0
+S2:130d6b5203840f20bf38d23bbc529a2dc73ca006,,An Enterprise-Grade SDN/NFV Architecture for IoT Environments Leveraging Juniper Networks Components,,,Kranti Kumar,0
+S2:61f7afbe652a204c7ee3e2876b8ff117ec27f1a5,,Computer and Decision Making,,,N. Senthilkumaran; R. Sankarasubramanian,0
+S2:5958f57a4cb1a1898e111ae2351c337abecbe35e,,Future Generation Computer Systems,,,P. Zeng; Zhao-Wei Wang; Zheng-Yi Jia; Ling-He Kong; Dong Li; Xi Jin,440
+S2:b6dba13fae66aa844f358a85b8278ad5b41cf66c,,Improving performance in software internet routers through compact lookup structures and efficient datapaths,,,Datapaths; Zec,1
+S2:b3cf5442420eeadeb6bfc5558456223a69d5f5eb,,OpenFlow Version Roadmap,,,Ching-Hao; Chang; Ying-Dar Lin,8
+S2:5e85623d40c1419e42836749f2a75427fb58fda8,,Performance Evaluation and Quality of Service (QoS) in Wireless Networks,,,C. Ramakristanaiah; K. Indraveni; C. Murthy,1
+S2:209445c0dbdfe0c44d792bd31f504e1a6680da1e,,"SDN : Development , Adoption and Research Trends ( A Survey of Research Issues in SDN )",,,L. Gupta,4
+S2:c81a314c30dc328760ecefbba9012dae9f709c36,,Software-Defined Assisted PON Multi-DDF Protection and Recovery,,,A. Pakpahan,3
+S2:9441822affdb6450d2dd29711b685a969936680c,,"The Intersection of Artificial Intelligence and Software-Defined Networking: Advancements, Challenges and Future Directions",,,Ubaid Ul; Zeeshan Mannan Mohammed; A. Mohammed; A. J. Mohammed; Muneeruddin Mohammed; M. Mohammed; Zeeshan Ahmed Mohammed,2

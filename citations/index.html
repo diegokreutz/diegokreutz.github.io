@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Citações · Diego Kreutz</title>
+    <meta
+      name="description"
+      content="Quem cita os trabalhos de Diego Kreutz: mapa dos países, cidades e instituições de onde vêm as citações, impacto de cada trabalho, veículos, autores e o catálogo completo dos trabalhos que citam."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://server.arcgisonline.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="preload"
+      as="style"
+      onload="this.rel='stylesheet'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin
+    />
+    <link rel="stylesheet" href="estilo.css" />
+    <script
+      defer
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin
+    ></script>
+    <script>
+      /* dados.js tem cerca de 4 MB: só começa a baixar depois que a página aparece, para não atrasar o primeiro desenho */
+      window.addEventListener("load", () => {
+        ["dados.js", "mapa.js"].forEach((src) => {
+          const sc = document.createElement("script");
+          sc.src = src;
+          sc.async = false;
+          sc.addEventListener("error", () => {
+            document.querySelector("#lide").textContent = "Não foi possível carregar os dados das citações.";
+          });
+          document.head.append(sc);
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <header class="topo">
+      <a class="topo__marca" href="../">Diego Kreutz</a>
+      <nav class="topo__nav" aria-label="Principal">
+        <a href="../#publications">Publicações</a>
+        <a href="../papers/">Artigos</a>
+        <a href="../students/">Alunos</a>
+        <a href="../colaboradores/">Colaboradores</a>
+        <a class="ativo" href="./" aria-current="page">Citações</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="palco">
+        <section class="painel" aria-labelledby="titulo">
+          <p class="painel__sobre">Citações</p>
+          <h1 id="titulo">Quem cita meus trabalhos</h1>
+          <p class="painel__lide" id="lide">Carregando os dados…</p>
+          <ul class="numeros" id="numeros" aria-label="Resumo"></ul>
+
+          <fieldset class="camadas">
+            <legend>No mapa</legend>
+            <div class="camadas__opcoes">
+              <label class="opcao"><input type="radio" name="camada" value="paises" checked /> <span>Países</span></label>
+              <label class="opcao"><input type="radio" name="camada" value="cidades" /> <span>Instituições por cidade</span></label>
+            </div>
+            <label class="chave">
+              <input id="fios-cidades" type="checkbox" />
+              <span>Fios até as cidades com mais trabalhos citantes</span>
+            </label>
+          </fieldset>
+
+          <div class="legenda" id="legenda"></div>
+
+          <label class="busca">
+            <span class="sr">Buscar país, instituição ou cidade</span>
+            <input id="busca" type="search" placeholder="Buscar país, instituição ou cidade" autocomplete="off" />
+          </label>
+
+          <div id="lista" class="lista" aria-live="polite"></div>
+
+          <p class="nota" id="nota-mapa"></p>
+        </section>
+
+        <div class="mapa-area">
+          <section id="mapa" class="mapa" aria-label="Mapa dos países, cidades e instituições de onde vêm as citações, com fios saindo de Alegrete"></section>
+          <div class="vistas" role="group" aria-label="Enquadramentos do mapa">
+            <button type="button" data-vista="mundo" class="ativo">Mundo</button>
+            <button type="button" data-vista="americas">Américas</button>
+            <button type="button" data-vista="europa">Europa</button>
+            <button type="button" data-vista="asia">Ásia e Oceania</button>
+            <button type="button" data-vista="br">Brasil</button>
+          </div>
+          <figure class="encarte" aria-hidden="true">
+            <div id="encarte" class="encarte__mapa"></div>
+            <figcaption>o mundo inteiro · clique para ir</figcaption>
+          </figure>
+          <aside id="cartao" class="cartao" aria-live="polite" tabindex="-1" hidden></aside>
+        </div>
+      </div>
+
+      <nav class="indice" aria-label="Seções da página">
+        <a href="#impacto">Impacto</a>
+        <a href="#obras">Trabalhos</a>
+        <a href="#veiculos">Onde fui citado</a>
+        <a href="#instituicoes">Instituições</a>
+        <a href="#paises">Países</a>
+        <a href="#autores">Autores</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#metodo">Como foi feito</a>
+      </nav>
+
+      <div class="corpo">
+        <section id="impacto" class="secao" aria-labelledby="t-impacto">
+          <h2 id="t-impacto">Impacto</h2>
+          <ul class="cartoes" id="cartoes" aria-label="Números de impacto"></ul>
+          <figure class="grafico">
+            <div id="anos" class="anos"></div>
+            <figcaption>Trabalhos que citam algum dos meus, por ano de publicação.<span id="anos-nota"></span></figcaption>
+          </figure>
+          <div class="explica">
+            <h3 id="t-explica">Citações diretas e indiretas</h3>
+            <div id="explica-indiretas"></div>
+          </div>
+        </section>
+
+        <section id="obras" class="secao" aria-labelledby="t-obras">
+          <h2 id="t-obras">Mapa de impacto dos trabalhos</h2>
+          <p class="secao__lide">
+            Cada círculo é um trabalho meu: à direita, mais trabalhos o citam diretamente; para cima, mais citações esses trabalhos receberam (citações indiretas, sem contar as
+            recebidas por trabalhos que eu mesmo assino). O tamanho acompanha o número de países de onde vêm as citações. Clique num trabalho para ver, no catálogo, quem o cita.
+          </p>
+          <figure class="grafico">
+            <div id="dispersao" class="dispersao"></div>
+            <figcaption>
+              Escalas logarítmicas nos dois eixos. Na linha do zero ficam os trabalhos cujos citantes, deixando de lado os que eu assino, ainda não foram citados. Rótulos nos
+              trabalhos com mais citações diretas.
+            </figcaption>
+          </figure>
+          <p class="secao__lide">
+            Na tabela, “Diretas” e “Indiretas com autocitação” incluem os trabalhos que eu assino; as colunas “sem autocitação” deixam esses trabalhos de fora (a diferença está
+            explicada em <a href="#t-explica">Citações diretas e indiretas</a>). As três últimas colunas mostram, para comparação, quantas citações cada base registra para o
+            trabalho; no Semantic Scholar, quando o registro de lá parecia ser de outro trabalho, contam só os citantes confirmados pelas outras fontes.
+          </p>
+          <div id="t-obras-tab" class="tabela"></div>
+        </section>
+
+        <section id="veiculos" class="secao" aria-labelledby="t-veiculos">
+          <h2 id="t-veiculos">Onde fui citado</h2>
+          <p class="secao__lide" id="veiculos-lide"></p>
+          <div class="duas">
+            <div>
+              <h3>Conferências</h3>
+              <div id="t-conf" class="tabela"></div>
+            </div>
+            <div>
+              <h3>Periódicos</h3>
+              <div id="t-per" class="tabela"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="instituicoes" class="secao" aria-labelledby="t-instituicoes">
+          <h2 id="t-instituicoes">Instituições</h2>
+          <p class="secao__lide" id="inst-lide">Instituições declaradas nas afiliações dos autores dos trabalhos que citam os meus.</p>
+          <div id="t-inst" class="tabela"></div>
+        </section>
+
+        <section id="paises" class="secao" aria-labelledby="t-paises">
+          <h2 id="t-paises">Países</h2>
+          <p class="secao__lide" id="paises-lide"></p>
+          <div id="t-pais" class="tabela"></div>
+        </section>
+
+        <section id="autores" class="secao" aria-labelledby="t-autores">
+          <h2 id="t-autores">Autores que citam</h2>
+          <p class="secao__lide">Pessoas que assinam trabalhos que citam os meus, com a instituição e o país mais frequentes nas suas afiliações.</p>
+          <div id="t-aut" class="tabela"></div>
+        </section>
+
+        <section id="catalogo" class="secao" aria-labelledby="t-catalogo">
+          <h2 id="t-catalogo">Catálogo de trabalhos que citam</h2>
+          <div class="filtros-cat" id="filtros-cat" role="group" aria-label="Filtros do catálogo">
+            <label class="campo campo--largo">
+              <span>Buscar no título, veículo ou autores</span>
+              <input id="cat-busca" type="search" autocomplete="off" />
+            </label>
+            <label class="campo campo--largo">
+              <span>Trabalho meu citado</span>
+              <select id="cat-obra"></select>
+            </label>
+            <label class="campo">
+              <span>Tipo de veículo</span>
+              <select id="cat-classe"></select>
+            </label>
+            <label class="campo">
+              <span>País</span>
+              <select id="cat-pais"></select>
+            </label>
+            <label class="campo">
+              <span>Ano</span>
+              <select id="cat-ano"></select>
+            </label>
+            <label class="campo">
+              <span>Ordem</span>
+              <select id="cat-ordem">
+                <option value="c">mais citados primeiro</option>
+                <option value="novo">mais recentes primeiro</option>
+                <option value="velho">mais antigos primeiro</option>
+              </select>
+            </label>
+            <label class="chave">
+              <input id="cat-auto" type="checkbox" />
+              <span>Ocultar autocitações</span>
+            </label>
+            <button type="button" class="limpar" id="cat-limpar">Limpar filtros</button>
+          </div>
+          <p class="contagem" id="cat-contagem" aria-live="polite"></p>
+          <ol class="catalogo" id="cat-lista"></ol>
+          <div id="cat-pag"></div>
+        </section>
+
+        <section id="metodo" class="secao" aria-labelledby="t-metodo">
+          <h2 id="t-metodo">Como foi feito</h2>
+          <div id="metodo-texto" class="metodo"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <p id="rodape">Diego Kreutz · Universidade Federal do Pampa (UNIPAMPA), Alegrete</p>
+    </footer>
+  </body>
+</html>
