@@ -943,7 +943,19 @@
   /* ------------------------------------------------------------------ mapa */
   const mapa = (() => {
     const L = window.L;
-    const M = { modo: "paises", fiosPais: new Map(), camadaPais: new Map(), paisAtivo: null, cidadeAtiva: null, grupos: [] };
+    const M = { modo: "paises", fiosPais: new Map(), halosPais: new Map(), camadaPais: new Map(), paisAtivo: null, cidadeAtiva: null, grupos: [], regiao: null };
+    /* países de cada vista: ao escolher uma região, só ficam as arestas dos países dela
+       (Turquia, Rússia e Chipre aparecem na Europa e na Ásia); o Brasil não tem aresta de país,
+       então "br" só mantém as arestas das cidades brasileiras */
+    const REGIOES = {
+      americas: new Set("BR US CA MX AR UY PE EC CO CL CU PR VE PA TT PY CR SV".split(" ")),
+      europa: new Set("GB FR DE ES IT PT SE FI PL NO NL IE GR RU UA BE CH AT DK RO HU LU SK RS BG CZ HR EE BA CY MK LT SI BY LV AL ME MT XK TR".split(" ")),
+      africa: new Set("ZA TN EG MA NG DZ LY SD ET GH SN CM NA BW KE CI BF TZ MZ ML UG SO ZW CD MU BJ GM RW CF".split(" ")),
+      asia: new Set("CN IN KR SA TR PK IR TW JP MY ID IQ RU HK AE VN BD JO SG IL LB QA TH LK PH KZ AZ UZ KW NP OM CY YE PS MO BN BH SY MM KH MV".split(" ")),
+      oceania: new Set(["AU", "NZ", "FJ"]),
+      br: new Set(["BR"]),
+    };
+    const naRegiao = (cc) => !M.regiao || !REGIOES[M.regiao] || REGIOES[M.regiao].has(cc);
     const VISTAS = {
       mundo: [
         [-50, -150],
@@ -957,9 +969,17 @@
         [35, -12],
         [62, 35],
       ],
+      africa: [
+        [-36, -19],
+        [38, 60],
+      ],
       asia: [
-        [-44, 62],
-        [55, 178],
+        [-11, 25],
+        [56, 150],
+      ],
+      oceania: [
+        [-48, 112],
+        [-8, 180],
       ],
       br: [
         [-34.5, -74],
@@ -1159,6 +1179,7 @@
     function desenharFiosPaises() {
       M.camadaFios.clearLayers();
       M.fiosPais.clear();
+      M.halosPais.clear();
       DADOS.paises
         .slice()
         .sort((a, b) => a.t - b.t)
@@ -1169,11 +1190,12 @@
           }
           const pts = curva(M.casa, centro);
           const w = larguraFio(p.t);
-          L.polyline(pts, { color: "#fff", weight: w + 2.2, opacity: 0.5, interactive: false, lineCap: "round" }).addTo(M.camadaFios);
+          const halo = L.polyline(pts, { color: "#fff", weight: w + 2.2, opacity: 0.5, interactive: false, lineCap: "round" }).addTo(M.camadaFios);
           const fio = L.polyline(pts, { color: "#0f5f5f", opacity: 0.72, weight: w, className: "fio", lineCap: "round" }).addTo(M.camadaFios);
           fio.on("click", () => abrirPais(p.cc, false));
           fio.bindTooltip(`${p.nome}: ${comSemAuto(p)}`, { className: "dica", sticky: true });
           M.fiosPais.set(p.cc, fio);
+          M.halosPais.set(p.cc, halo);
         });
       marcarPaisAtivo();
     }
@@ -1186,7 +1208,22 @@
       });
     }
 
+    /* a aresta fica se o país é da região escolhida ou se é o país aberto no cartão */
+    function filtrarFios() {
+      M.fiosPais.forEach((fio, cc) => {
+        const ver = naRegiao(cc) || cc === M.paisAtivo;
+        [M.halosPais.get(cc), fio].forEach((l) => {
+          if (ver && !M.camadaFios.hasLayer(l)) {
+            M.camadaFios.addLayer(l);
+          } else if (!ver && M.camadaFios.hasLayer(l)) {
+            M.camadaFios.removeLayer(l);
+          }
+        });
+      });
+    }
+
     function marcarPaisAtivo() {
+      filtrarFios();
       M.fiosPais.forEach((fio, cc) => {
         const el = fio.getElement();
         if (el) {
@@ -1298,7 +1335,7 @@
         return;
       }
       DADOS.cidades
-        .filter((c) => c.lat !== null && c.lat !== undefined)
+        .filter((c) => c.lat !== null && c.lat !== undefined && naRegiao(c.cc))
         .slice()
         .sort((a, b) => b.t - a.t)
         .slice(0, FIOS_CIDADES)
@@ -1352,10 +1389,21 @@
     function irPara(vista) {
       M.mapa.flyToBounds(VISTAS[vista], { duration: 0.9, paddingTopLeft: paddingPainel(), paddingBottomRight: [20, 50] });
       document.querySelectorAll(".vistas button").forEach((b) => b.classList.toggle("ativo", b.dataset.vista === vista));
+      mudarRegiao(vista === "mundo" ? null : vista);
+    }
+
+    function mudarRegiao(regiao) {
+      if (M.regiao === regiao) {
+        return;
+      }
+      M.regiao = regiao;
+      marcarPaisAtivo();
+      desenharFiosCidades($("#fios-cidades").checked);
     }
 
     function limparVistas() {
       document.querySelectorAll(".vistas button").forEach((b) => b.classList.remove("ativo"));
+      mudarRegiao(null);
     }
 
     /* ------------------------------ cartão */
