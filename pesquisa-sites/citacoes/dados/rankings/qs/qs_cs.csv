@@ -1,0 +1,850 @@
+posicao,posicao_texto,nome,pais,edicao
+1,1,Massachusetts Institute of Technology (MIT),United States,2026
+2,2,Stanford University,United States,2026
+3,3,Carnegie Mellon University,United States,2026
+4,=4,National University of Singapore (NUS),Singapore,2026
+4,=4,University of Oxford,United Kingdom,2026
+6,6,"University of California, Berkeley (UCB)",United States,2026
+7,7,Harvard University,United States,2026
+8,8,University of Cambridge,United Kingdom,2026
+9,9,"Nanyang Technological University, Singapore (NTU Singapore)",Singapore,2026
+10,10,ETH Zurich,Switzerland,2026
+11,11,Tsinghua University,China,2026
+12,12,Imperial College London,United Kingdom,2026
+13,13,University of Toronto,Canada,2026
+14,14,Princeton University,United States,2026
+15,15,EPFL – École polytechnique fédérale de Lausanne,Switzerland,2026
+16,16,Peking University,China,2026
+17,17,Cornell University,United States,2026
+18,18,Institute of Science Tokyo,Japan,2026
+19,19,"University of California, Los Angeles (UCLA)",United States,2026
+20,20,UCL,United Kingdom,2026
+21,21,Yale University,United States,2026
+22,=22,Columbia University,United States,2026
+22,=22,New York University (NYU),United States,2026
+22,=22,The University of Edinburgh,United Kingdom,2026
+22,=22,University of Washington,United States,2026
+26,26,Technical University of Munich,Germany,2026
+27,=27,The University of Hong Kong,Hong Kong SAR China,2026
+27,=27,University of British Columbia,Canada,2026
+27,=27,University of Waterloo,Canada,2026
+30,30,Shanghai Jiao Tong University,China,2026
+31,31,The University of Melbourne,Australia,2026
+32,32,University of Illinois Urbana-Champaign,United States,2026
+33,33,The Hong Kong University of Science and Technology,Hong Kong SAR China,2026
+34,=34,Georgia Institute of Technology,United States,2026
+34,=34,Zhejiang University,China,2026
+36,36,University of Pennsylvania,United States,2026
+37,37,The Chinese University of Hong Kong (CUHK),Hong Kong SAR China,2026
+38,38,The University of Sydney,Australia,2026
+39,39,University of Texas at Austin,United States,2026
+40,40,California Institute of Technology (Caltech),United States,2026
+41,41,The University of Tokyo,Japan,2026
+42,42,"University of California, San Diego (UCSD)",United States,2026
+43,43,McGill University,Canada,2026
+44,44,Indian Institute of Technology Bombay (IITB),India,2026
+45,45,Indian Institute of Technology Delhi (IITD),India,2026
+46,46,King's College London,United Kingdom,2026
+47,47,Seoul National University,South Korea,2026
+48,48,Australian National University (ANU),Australia,2026
+49,49,Fudan University,China,2026
+50,50,Delft University of Technology,Netherlands,2026
+51,51,Monash University,Australia,2026
+52,=52,Sorbonne University,France,2026
+52,=52,University of Michigan-Ann Arbor,United States,2026
+54,54,The University of New South Wales (UNSW Sydney),Australia,2026
+55,55,The University of Technology Sydney (UTS),Australia,2026
+56,=56,Institut Polytechnique de Paris,France,2026
+56,=56,Université de Montréal,Canada,2026
+58,=58,Politecnico di Milano,Italy,2026
+58,=58,The University of Manchester,United Kingdom,2026
+60,60,Tecnológico de Monterrey,Mexico,2026
+61,61,KTH Royal Institute of Technology,Sweden,2026
+62,62,University of Amsterdam,Netherlands,2026
+63,63,KU Leuven,Belgium,2026
+64,64,University of Chicago,United States,2026
+65,65,Indian Institute of Technology Kanpur (IITK),India,2026
+66,66,Purdue University,United States,2026
+67,=67,City University of Hong Kong (CityUHK),Hong Kong SAR China,2026
+67,=67,Indian Institute of Technology Kharagpur (IIT-KGP),India,2026
+67,=67,Johns Hopkins University,United States,2026
+70,70,The Hong Kong Polytechnic University,Hong Kong SAR China,2026
+71,71,Universidade de São Paulo,Brazil,2026
+72,72,Sapienza University of Rome,Italy,2026
+73,=73,Adelaide University,Australia,2026
+73,=73,University of Southern California,United States,2026
+73,=73,Université Paris-Saclay,France,2026
+76,=76,Technische Universität Berlin (TU Berlin),Germany,2026
+76,=76,Université PSL,France,2026
+78,78,Queen Mary University of London,United Kingdom,2026
+79,79,Indian Institute of Technology Madras (IITM),India,2026
+80,=80,Nanjing University,China,2026
+80,=80,Yonsei University,South Korea,2026
+82,=82,Korea University,South Korea,2026
+82,=82,University of Science and Technology of China,China,2026
+84,84,University of Warwick,United Kingdom,2026
+85,85,Harbin Institute of Technology,China,2026
+86,=86,Universiti Malaya (UM),Malaysia,2026
+86,=86,"Vellore Institute of Technology (VIT), Vellore, India",India,2026
+88,=88,National Taiwan University (NTU),Taiwan,2026
+88,=88,"University of Maryland, College Park",United States,2026
+90,90,Beijing Institute of Technology,China,2026
+91,=91,Duke University,United States,2026
+91,=91,Ludwig-Maximilians-Universität München,Germany,2026
+93,=93,Lomonosov Moscow State University,Russia,2026
+93,=93,The University of Auckland,New Zealand,2026
+95,=95,Alma Mater Studiorum - Università di Bologna,Italy,2026
+95,=95,Boston University,United States,2026
+95,=95,Kyoto University,Japan,2026
+95,=95,Pennsylvania State University,United States,2026
+99,=99,Technische Universität Wien,Austria,2026
+99,=99,The University of Queensland,Australia,2026
+101,101,"Macquarie University (Sydney, Australia)",Australia,2026
+102,102,Universidad Nacional Autónoma de México  (UNAM),Mexico,2026
+103,103,University of Alberta,Canada,2026
+104,104,King Abdulaziz University (KAU),Saudi Arabia,2026
+105,105,Universidade Estadual de Campinas (Unicamp),Brazil,2026
+106,=106,KFUPM,Saudi Arabia,2026
+106,=106,University of Jordan,Jordan,2026
+108,108,Arizona State University,United States,2026
+109,109,King Saud University,Saudi Arabia,2026
+110,110,"KIT, Karlsruhe Institute of Technology",Germany,2026
+111,=111,Brown University,United States,2026
+111,=111,Eindhoven University of Technology,Netherlands,2026
+111,=111,University of Bristol,United Kingdom,2026
+114,=114,National University of Sciences & Technology (NUST) Islamabad,Pakistan,2026
+114,=114,RWTH Aachen University,Germany,2026
+116,116,Indian Institute of Science (IISc) Bangalore,India,2026
+117,117,RMIT University,Australia,2026
+118,=118,Northwestern University,United States,2026
+118,=118,Universidad de Chile,Chile,2026
+118,=118,University of Zurich,Switzerland,2026
+121,=121,Pohang University of Science And Technology (POSTECH),South Korea,2026
+121,=121,"Trinity College Dublin, The University of Dublin",Ireland,2026
+121,=121,"University of California, Irvine",United States,2026
+124,=124,King Abdullah University of Science & Technology (KAUST),Saudi Arabia,2026
+124,=124,Politecnico di Torino,Italy,2026
+124,=124,Singapore Management University,Singapore,2026
+127,=127,Universitat de Barcelona,Spain,2026
+127,=127,University of Birmingham,United Kingdom,2026
+127,=127,University of Illinois Chicago (UIC),United States,2026
+130,=130,Universitat Politècnica de Catalunya - BarcelonaTech (UPC),Spain,2026
+130,=130,Universiti Teknologi Malaysia (UTM),Malaysia,2026
+130,=130,University of Glasgow,United Kingdom,2026
+130,=130,Virginia Polytechnic Institute and State University,United States,2026
+134,=134,National Tsing Hua University (NTHU),Taiwan,2026
+134,=134,Universidad Politécnica de Madrid (UPM),Spain,2026
+136,136,Cairo University,Egypt,2026
+137,=137,Khalifa University,United Arab Emirates,2026
+137,=137,University of Massachusetts Amherst,United States,2026
+139,139,Pontificia Universidad Católica de Chile (UC),Chile,2026
+140,140,Texas A&M University,United States,2026
+141,141,University of Wisconsin-Madison,United States,2026
+142,142,Aalto University,Finland,2026
+143,143,Chalmers University of Technology,Sweden,2026
+144,=144,Duy Tan University,Vietnam,2026
+144,=144,University of Pisa,Italy,2026
+146,146,Wuhan University,China,2026
+147,=147,Middle East Technical University,Türkiye,2026
+147,=147,University of Copenhagen,Denmark,2026
+149,=149,Humboldt-Universität zu Berlin,Germany,2026
+149,=149,Sun Yat-sen University,China,2026
+149,=149,Waseda University,Japan,2026
+152,=152,Istanbul Technical University,Türkiye,2026
+152,=152,Northeastern University,United States,2026
+154,=154,Beihang University (former BUAA),China,2026
+154,=154,Technion - Israel Institute of Technology,Israel,2026
+156,=156,Lancaster University,United Kingdom,2026
+156,=156,Technical University of Darmstadt,Germany,2026
+158,=158,Huazhong University of Science and Technology,China,2026
+158,=158,University of Liverpool,United Kingdom,2026
+160,=160,Indian Institute of Technology Roorkee (IITR),India,2026
+160,=160,Qatar University,Qatar,2026
+160,=160,Queensland University of Technology (QUT),Australia,2026
+160,=160,Universidad de los Andes - Colombia,Colombia,2026
+160,=160,Universiti Sains Malaysia (USM),Malaysia,2026
+160,=160,Université catholique de Louvain (UCLouvain),Belgium,2026
+160,=160,Utrecht University,Netherlands,2026
+160,=160,Vrije Universiteit Amsterdam,Netherlands,2026
+168,168,Complutense University of Madrid,Spain,2026
+169,=169,Michigan State University,United States,2026
+169,=169,The University of Sheffield,United Kingdom,2026
+171,171,Multimedia University (MMU),Malaysia,2026
+172,=172,Deakin University,Australia,2026
+172,=172,Jordan University of Science & Technology,Jordan,2026
+172,=172,Oxford Brookes University,United Kingdom,2026
+172,=172,Queen's University at Kingston,Canada,2026
+172,=172,University College Dublin,Ireland,2026
+172,=172,University of Florida,United States,2026
+178,=178,University of Electronic Science and Technology of China,China,2026
+178,=178,University of Southampton,United Kingdom,2026
+180,=180,COMSATS University Islamabad,Pakistan,2026
+180,=180,Newcastle University,United Kingdom,2026
+180,=180,Xi’an Jiaotong University,China,2026
+183,=183,The University of Osaka,Japan,2026
+183,=183,University of Oslo,Norway,2026
+185,=185,Universidade Federal do Rio de Janeiro,Brazil,2026
+185,=185,University of Helsinki,Finland,2026
+185,=185,University of Nottingham,United Kingdom,2026
+188,=188,University of Leeds,United Kingdom,2026
+188,=188,University of Warsaw,Poland,2026
+190,=190,Aarhus University,Denmark,2026
+190,=190,Technical University of Denmark,Denmark,2026
+190,=190,University of Surrey,United Kingdom,2026
+193,193,Universiti Kebangsaan Malaysia (UKM),Malaysia,2026
+194,=194,Indian Institute of Technology Guwahati (IITG),India,2026
+194,=194,Keio University,Japan,2026
+194,=194,Leiden University,Netherlands,2026
+194,=194,Universidad Carlos III de Madrid (UC3M),Spain,2026
+198,=198,"University of California, Santa Barbara (UCSB)",United States,2026
+198,=198,University of Granada,Spain,2026
+200,200,"Birla Institute of Technology and Science, Pilani",India,2026
+201,201-250,Al-Ahliyya Amman University,Jordan,2026
+201,201-250,American University of Beirut (AUB),Lebanon,2026
+201,201-250,Bauman Moscow State Technical University,Russia,2026
+201,201-250,Beijing University of Posts and Telecommunications,China,2026
+201,201-250,Czech Technical University in Prague,Czechia,2026
+201,201-250,Durham University,United Kingdom,2026
+201,201-250,Federal University of Minas Gerais (UFMG),Brazil,2026
+201,201-250,Freie Universitaet Berlin,Germany,2026
+201,201-250,HSE University,Russia,2026
+201,201-250,Hanyang University,South Korea,2026
+201,201-250,IMT Atlantique,France,2026
+201,201-250,Instituto Politécnico Nacional (IPN),Mexico,2026
+201,201-250,National Cheng Kung University (NCKU),Taiwan,2026
+201,201-250,National Technical University of Athens,Greece,2026
+201,201-250,National Yang Ming Chiao Tung University (NYCU Taiwan),Taiwan,2026
+201,201-250,Norwegian University of Science And Technology,Norway,2026
+201,201-250,Renmin (People's) University of China,China,2026
+201,201-250,Rheinische Friedrich-Wilhelms-Universität Bonn,Germany,2026
+201,201-250,Rutgers University–New Brunswick,United States,2026
+201,201-250,Shanghai University,China,2026
+201,201-250,Sichuan University,China,2026
+201,201-250,Simon Fraser University,Canada,2026
+201,201-250,South China University of Technology,China,2026
+201,201-250,Sungkyunkwan University (SKKU),South Korea,2026
+201,201-250,Swansea University,United Kingdom,2026
+201,201-250,Taylor's University,Malaysia,2026
+201,201-250,Technische Universität Dresden,Germany,2026
+201,201-250,The Ohio State University,United States,2026
+201,201-250,Tohoku University,Japan,2026
+201,201-250,Tongji University,China,2026
+201,201-250,Universidad Autónoma de Madrid,Spain,2026
+201,201-250,Universidad Nacional de Colombia,Colombia,2026
+201,201-250,Universidad de Buenos Aires (UBA),Argentina,2026
+201,201-250,Universitat Autònoma de Barcelona,Spain,2026
+201,201-250,Universitat Politecnica de Valencia,Spain,2026
+201,201-250,Universiti Putra Malaysia (UPM),Malaysia,2026
+201,201-250,Universiti Teknologi PETRONAS (UTP),Malaysia,2026
+201,201-250,University of Calgary,Canada,2026
+201,201-250,"University of California, Davis",United States,2026
+201,201-250,University of Chinese Academy of Sciences (UCAS),China,2026
+201,201-250,University of Lisbon,Portugal,2026
+201,201-250,University of North Carolina at Chapel Hill,United States,2026
+201,201-250,University of Ottawa,Canada,2026
+201,201-250,University of Pittsburgh,United States,2026
+201,201-250,University of Trento,Italy,2026
+201,201-250,University of Vienna,Austria,2026
+201,201-250,University of Virginia,United States,2026
+201,201-250,University of York,United Kingdom,2026
+201,201-250,Università di Padova,Italy,2026
+201,201-250,Universität Heidelberg,Germany,2026
+201,201-250,Université Grenoble Alpes,France,2026
+201,201-250,Uppsala University,Sweden,2026
+251,251-300,Aalborg University,Denmark,2026
+251,251-300,Anna University,India,2026
+251,251-300,Beijing Jiaotong University,China,2026
+251,251-300,Beijing Normal University,China,2026
+251,251-300,Bilkent University,Türkiye,2026
+251,251-300,Boğaziçi University,Türkiye,2026
+251,251-300,Chandigarh University (Punjab),India,2026
+251,251-300,Charles University,Czechia,2026
+251,251-300,Concordia University,Canada,2026
+251,251-300,Eberhard Karls Universität Tübingen,Germany,2026
+251,251-300,Ghent University,Belgium,2026
+251,251-300,ITMO University,Russia,2026
+251,251-300,Indian Institute of Technology BHU Varanasi (IIT BHU Varanasi),India,2026
+251,251-300,Indiana University Bloomington,United States,2026
+251,251-300,Koç University,Türkiye,2026
+251,251-300,Kyung Hee University,South Korea,2026
+251,251-300,Loughborough University,United Kingdom,2026
+251,251-300,Lund University,Sweden,2026
+251,251-300,McMaster University,Canada,2026
+251,251-300,Moscow Institute of Physics and Technology (MIPT / Moscow Phystech),Russia,2026
+251,251-300,National Taiwan University of Science and Technology (Taiwan Tech),Taiwan,2026
+251,251-300,National and Kapodistrian University of Athens,Greece,2026
+251,251-300,Pontifícia Universidade Católica do Rio de Janeiro,Brazil,2026
+251,251-300,Queen's University Belfast,United Kingdom,2026
+251,251-300,Rice University,United States,2026
+251,251-300,Rochester Institute of Technology (RIT),United States,2026
+251,251-300,SRM Institute of Science and Technology,India,2026
+251,251-300,Sejong University,South Korea,2026
+251,251-300,Shenzhen University,China,2026
+251,251-300,Singapore University of Technology and Design,Singapore,2026
+251,251-300,Southeast University,China,2026
+251,251-300,"Stony Brook University, State University of New York",United States,2026
+251,251-300,Tel Aviv University,Israel,2026
+251,251-300,The University of Western Australia,Australia,2026
+251,251-300,UCSI University,Malaysia,2026
+251,251-300,USI - Università della Svizzera italiana,Switzerland,2026
+251,251-300,United Arab Emirates University,United Arab Emirates,2026
+251,251-300,Universitas Indonesia,Indonesia,2026
+251,251-300,Universitat Pompeu Fabra (Barcelona),Spain,2026
+251,251-300,University of Bath,United Kingdom,2026
+251,251-300,University of Delhi,India,2026
+251,251-300,University of Groningen,Netherlands,2026
+251,251-300,University of Macau,Macao SAR China,2026
+251,251-300,University of Milan,Italy,2026
+251,251-300,University of Porto,Portugal,2026
+251,251-300,University of Science and Technology Beijing,China,2026
+251,251-300,University of Sharjah,United Arab Emirates,2026
+251,251-300,Universität Stuttgart,Germany,2026
+251,251-300,Université Paris 1 Panthéon-Sorbonne,France,2026
+251,251-300,Université Paris Cité,France,2026
+251,251-300,Victoria University of Wellington,New Zealand,2026
+251,251-300,Warsaw University of Technology,Poland,2026
+251,251-300,Western University,Canada,2026
+251,251-300,Xiamen University,China,2026
+301,301-350,Ajman University,United Arab Emirates,2026
+301,301-350,Aristotle University of Thessaloniki,Greece,2026
+301,301-350,Asia Pacific University of Technology and Innovation (APU) Malaysia,Malaysia,2026
+301,301-350,Bina Nusantara University (BINUS),Indonesia,2026
+301,301-350,Bocconi University,Italy,2026
+301,301-350,Brunel University of London,United Kingdom,2026
+301,301-350,Cardiff University,United Kingdom,2026
+301,301-350,Dublin City University,Ireland,2026
+301,301-350,Escuela Superior Politécnica del Litoral (ESPOL),Ecuador,2026
+301,301-350,Friedrich-Alexander-Universität Erlangen-Nürnberg,Germany,2026
+301,301-350,George Washington University,United States,2026
+301,301-350,Graz University of Technology,Austria,2026
+301,301-350,Heriot-Watt University,United Kingdom,2026
+301,301-350,Institut National des Sciences Appliquées de Lyon (INSA),France,2026
+301,301-350,Institut polytechnique de Grenoble - Grenoble Institute of Technology,France,2026
+301,301-350,Japan Advanced Institute of Science and Technology,Japan,2026
+301,301-350,Kyushu University,Japan,2026
+301,301-350,Lebanese American University,Lebanon,2026
+301,301-350,Linköping University,Sweden,2026
+301,301-350,Nagoya University,Japan,2026
+301,301-350,North Carolina State University,United States,2026
+301,301-350,Northwestern Polytechnical University,China,2026
+301,301-350,Pontificia Universidad Javeriana,Colombia,2026
+301,301-350,RUDN University,Russia,2026
+301,301-350,Saarland University,Germany,2026
+301,301-350,Saint Petersburg State University,Russia,2026
+301,301-350,Southern University of Science and Technology (SUSTech),China,2026
+301,301-350,Stockholm University,Sweden,2026
+301,301-350,Thapar Institute of Engineering & Technology,India,2026
+301,301-350,The University of Arizona,United States,2026
+301,301-350,UNESP,Brazil,2026
+301,301-350,University of Central Florida,United States,2026
+301,301-350,University of Colorado Boulder,United States,2026
+301,301-350,University of Geneva,Switzerland,2026
+301,301-350,University of Genoa,Italy,2026
+301,301-350,University of Minnesota (System),United States,2026
+301,301-350,University of Notre Dame,United States,2026
+301,301-350,"University of Rome ""Tor Vergata""",Italy,2026
+301,301-350,University of Strathclyde,United Kingdom,2026
+301,301-350,University of Tartu,Estonia,2026
+301,301-350,University of Texas at Dallas,United States,2026
+301,301-350,University of Tsukuba,Japan,2026
+301,301-350,University of Victoria (UVic),Canada,2026
+301,301-350,Universität Hamburg,Germany,2026
+301,301-350,Université de Rennes,France,2026
+301,301-350,Yarmouk University,Jordan,2026
+301,301-350,York University,Canada,2026
+301,301-350,École Normale Supérieure de Lyon,France,2026
+351,351-400,"Ain Shams University in Cairo (ASU, Cairo)",Egypt,2026
+351,351-400,Al-Balqa Applied University,Jordan,2026
+351,351-400,Albert-Ludwigs-Universitaet Freiburg,Germany,2026
+351,351-400,American University of Sharjah,United Arab Emirates,2026
+351,351-400,Budapest University of Technology and Economics,Hungary,2026
+351,351-400,Carleton University,Canada,2026
+351,351-400,Chulalongkorn University,Thailand,2026
+351,351-400,Chung-Ang University (CAU),South Korea,2026
+351,351-400,"City St George’s, University of London",United Kingdom,2026
+351,351-400,East China Normal University,China,2026
+351,351-400,Gadjah Mada University,Indonesia,2026
+351,351-400,Georgia State University,United States,2026
+351,351-400,Hong Kong Baptist University,Hong Kong SAR China,2026
+351,351-400,Illinois Institute of Technology,United States,2026
+351,351-400,Indian Institute of Technology Hyderabad (IITH),India,2026
+351,351-400,Maastricht University,Netherlands,2026
+351,351-400,Management and Science University,Malaysia,2026
+351,351-400,Nankai University,China,2026
+351,351-400,Sabanci University,Türkiye,2026
+351,351-400,Sultan Qaboos University,Oman,2026
+351,351-400,Swinburne University of Technology,Australia,2026
+351,351-400,Symbiosis International (Deemed University),India,2026
+351,351-400,Tallinn University of Technology (TalTech),Estonia,2026
+351,351-400,Tampere University,Finland,2026
+351,351-400,The Hebrew University of Jerusalem,Israel,2026
+351,351-400,Tianjin University,China,2026
+351,351-400,Universidad Técnica Federico Santa María (USM),Chile,2026
+351,351-400,Universidad de Guadalajara (UDG),Mexico,2026
+351,351-400,Universidade Federal do Rio Grande Do Sul,Brazil,2026
+351,351-400,Universidade Nova de Lisboa,Portugal,2026
+351,351-400,Universite libre de Bruxelles,Belgium,2026
+351,351-400,University at Buffalo SUNY,United States,2026
+351,351-400,University of Antwerp,Belgium,2026
+351,351-400,University of Bordeaux,France,2026
+351,351-400,University of Calabria,Italy,2026
+351,351-400,University of Engineering & Technology (UET) Lahore,Pakistan,2026
+351,351-400,University of Galway,Ireland,2026
+351,351-400,University of Oulu,Finland,2026
+351,351-400,University of Rochester,United States,2026
+351,351-400,University of Sussex,United Kingdom,2026
+351,351-400,University of Turin,Italy,2026
+351,351-400,University of Twente,Netherlands,2026
+351,351-400,University of Utah,United States,2026
+351,351-400,University of Wollongong,Australia,2026
+351,351-400,University of the Punjab,Pakistan,2026
+351,351-400,Université Paul Sabatier Toulouse III,France,2026
+351,351-400,Vrije Universiteit Brussel (VUB),Belgium,2026
+351,351-400,Washington State University,United States,2026
+401,401-450,Aix-Marseille University,France,2026
+401,401-450,Farabi University,Kazakhstan,2026
+401,401-450,Auckland University of Technology (AUT),New Zealand,2026
+401,401-450,Coventry University,United Kingdom,2026
+401,401-450,Curtin University,Australia,2026
+401,401-450,Daegu Gyeongbuk Institute of Science and Technology (DGIST),South Korea,2026
+401,401-450,Dalhousie University,Canada,2026
+401,401-450,Dartmouth College,United States,2026
+401,401-450,Florida State University,United States,2026
+401,401-450,Griffith University,Australia,2026
+401,401-450,Hacettepe University,Türkiye,2026
+401,401-450,INTI International University,Malaysia,2026
+401,401-450,Indian Institute of Technology Indore,India,2026
+401,401-450,"Indraprastha Institute of Information Technology, Delhi",India,2026
+401,401-450,Institut Teknologi Sepuluh Nopember (ITS Surabaya),Indonesia,2026
+401,401-450,Iowa State University,United States,2026
+401,401-450,Jadavpur University,India,2026
+401,401-450,Kyungpook National University,South Korea,2026
+401,401-450,La Trobe University,Australia,2026
+401,401-450,Lahore University of Management Sciences (LUMS),Pakistan,2026
+401,401-450,Leibniz University Hannover,Germany,2026
+401,401-450,Macau University of Science and Technology,Macao SAR China,2026
+401,401-450,Nanjing University of Posts and Telecommunications,China,2026
+401,401-450,Nottingham Trent University,United Kingdom,2026
+401,401-450,Pontificia Universidad Catolica del Peru (PUCP),Peru,2026
+401,401-450,Quaid-i-Azam University,Pakistan,2026
+401,401-450,Radboud University,Netherlands,2026
+401,401-450,Sharif University of Technology,Iran,2026
+401,401-450,TU Dortmund University,Germany,2026
+401,401-450,"The University of Newcastle, Australia (UON)",Australia,2026
+401,401-450,Universidade Federal de Pernambuco (UFPE),Brazil,2026
+401,401-450,University College Cork,Ireland,2026
+401,401-450,University of Bergen,Norway,2026
+401,401-450,University of Canterbury | Te Whare Wānanga o Waitaha,New Zealand,2026
+401,401-450,University of Exeter,United Kingdom,2026
+401,401-450,University of Houston,United States,2026
+401,401-450,University of Leicester,United Kingdom,2026
+401,401-450,University of Luxembourg,Luxembourg,2026
+401,401-450,University of Naples - Federico II,Italy,2026
+401,401-450,University of Salerno,Italy,2026
+401,401-450,University of St.Gallen,Switzerland,2026
+401,401-450,University of Tehran,Iran,2026
+401,401-450,Université du Québec,Canada,2026
+401,401-450,Viet Nam National University Ho Chi Minh City (VNU-HCM),Vietnam,2026
+401,401-450,Washington University in St. Louis,United States,2026
+401,401-450,Wroclaw University of Science and Technology (Wrocław Tech),Poland,2026
+401,401-450,Xidian University,China,2026
+451,451-500,Alexandria University,Egypt,2026
+451,451-500,Amity University,India,2026
+451,451-500,Azerbaijan State Oil and Industry University,Azerbaijan,2026
+451,451-500,Bangladesh University of Engineering and Technology,Bangladesh,2026
+451,451-500,Beijing University of Technology,China,2026
+451,451-500,Brno University of Technology,Czechia,2026
+451,451-500,Chitkara University,India,2026
+451,451-500,City University of New York,United States,2026
+451,451-500,Florida International University (FIU),United States,2026
+451,451-500,George Mason University,United States,2026
+451,451-500,German Jordanian University,Jordan,2026
+451,451-500,Guru Gobind Singh Indraprastha University,India,2026
+451,451-500,Hamad Bin Khalifa University (HBKU),Qatar,2026
+451,451-500,Imam Abdulrahman Bin Faisal University (IAU),Saudi Arabia,2026
+451,451-500,Institut Teknologi Bandung (ITB),Indonesia,2026
+451,451-500,International Islamic University Malaysia (IIUM),Malaysia,2026
+451,451-500,King Faisal University,Saudi Arabia,2026
+451,451-500,King Khalid University,Saudi Arabia,2026
+451,451-500,Lovely Professional University (LPU),India,2026
+451,451-500,Macao Polytechnic University,Macao SAR China,2026
+451,451-500,Manchester Metropolitan University,United Kingdom,2026
+451,451-500,"Manipal Academy of Higher Education, Manipal, Karnataka, India",India,2026
+451,451-500,Nanjing University of Aeronautics and Astronautics,China,2026
+451,451-500,"National Technical University of Ukraine ""Igor Sikorsky Kyiv Polytechnic Institute""",Ukraine,2026
+451,451-500,Princess Sumaya University for Technology,Jordan,2026
+451,451-500,Ruhr-Universität Bochum,Germany,2026
+451,451-500,Shandong University,China,2026
+451,451-500,Sogang University,South Korea,2026
+451,451-500,The American University in Cairo,Egypt,2026
+451,451-500,UWE Bristol (University of the West of England),United Kingdom,2026
+451,451-500,Universidad de Sevilla,Spain,2026
+451,451-500,University of Aveiro,Portugal,2026
+451,451-500,University of Bern,Switzerland,2026
+451,451-500,"University of California, Santa Cruz",United States,2026
+451,451-500,University of Coimbra,Portugal,2026
+451,451-500,University of Gothenburg,Sweden,2026
+451,451-500,University of Johannesburg,South Africa,2026
+451,451-500,University of Limerick,Ireland,2026
+451,451-500,University of Milano-Bicocca,Italy,2026
+451,451-500,University of Otago,New Zealand,2026
+451,451-500,University of Patras,Greece,2026
+451,451-500,University of Salamanca,Spain,2026
+451,451-500,University of St Andrews,United Kingdom,2026
+451,451-500,University of Turku,Finland,2026
+451,451-500,University of Waikato,New Zealand,2026
+451,451-500,University of the Philippines,Philippines,2026
+451,451-500,Université Côte d'Azur,France,2026
+451,451-500,Université de Lille,France,2026
+451,451-500,Vanderbilt University,United States,2026
+451,451-500,Western Sydney University,Australia,2026
+451,451-500,Zagazig University,Egypt,2026
+501,501-550,AGH University of Krakow,Poland,2026
+501,501-550,Ajou University,South Korea,2026
+501,501-550,American University of the Middle East,Kuwait,2026
+501,501-550,Applied Science Private University - Jordan,Jordan,2026
+501,501-550,Athens University of Economics and Business,Greece,2026
+501,501-550,Binghamton University SUNY,United States,2026
+501,501-550,Cranfield University,United Kingdom,2026
+501,501-550,Daffodil International University,Bangladesh,2026
+501,501-550,Dongguk University,South Korea,2026
+501,501-550,Emory University,United States,2026
+501,501-550,"Essex, University of",United Kingdom,2026
+501,501-550,Eötvös Loránd University,Hungary,2026
+501,501-550,Goethe-University Frankfurt am Main,Germany,2026
+501,501-550,Ibn Tofail University,Morocco,2026
+501,501-550,"Indian Institute of Information Technology, Allahabad",India,2026
+501,501-550,Jagiellonian University,Poland,2026
+501,501-550,Jawaharlal Nehru University,India,2026
+501,501-550,Johannes Kepler University Linz,Austria,2026
+501,501-550,Kazan (Volga region) Federal University,Russia,2026
+501,501-550,Mansoura University,Egypt,2026
+501,501-550,Nanjing University of Science and Technology,China,2026
+501,501-550,National Research Nuclear University MEPhI (Moscow Engineering Physics Institute),Russia,2026
+501,501-550,National Taipei University of Technology,Taiwan,2026
+501,501-550,National University of Science and Technology POLITEHNICA Bucharest,Romania,2026
+501,501-550,New Jersey Institute of Technology (NJIT),United States,2026
+501,501-550,Rensselaer Polytechnic Institute,United States,2026
+501,501-550,Ritsumeikan University,Japan,2026
+501,501-550,"Royal Holloway, University of London",United Kingdom,2026
+501,501-550,Sant'Anna - Scuola Universitaria Superiore Pisa,Italy,2026
+501,501-550,Satbayev University,Kazakhstan,2026
+501,501-550,Sunway University,Malaysia,2026
+501,501-550,Taras Shevchenko National University of Kyiv,Ukraine,2026
+501,501-550,Technological University Dublin,Ireland,2026
+501,501-550,The University of Georgia,United States,2026
+501,501-550,Tilburg University,Netherlands,2026
+501,501-550,Universidad Nacional de La Plata (UNLP),Argentina,2026
+501,501-550,Universitat de Valencia,Spain,2026
+501,501-550,University of Anbar,Iraq,2026
+501,501-550,University of Baghdad,Iraq,2026
+501,501-550,University of Cape Town,South Africa,2026
+501,501-550,University of Florence,Italy,2026
+501,501-550,University of Göttingen,Germany,2026
+501,501-550,University of Ljubljana,Slovenia,2026
+501,501-550,"University of Missouri, Columbia",United States,2026
+501,501-550,University of Reading,United Kingdom,2026
+501,501-550,Universität Bremen,Germany,2026
+501,501-550,Université de Strasbourg,France,2026
+501,501-550,Université de Tunis El Manar,Tunisia,2026
+501,501-550,Ural Federal University - UrFU,Russia,2026
+501,501-550,Wageningen University & Research,Netherlands,2026
+551,551-600,Al-Azhar University,Egypt,2026
+551,551-600,Amman Arab University,Jordan,2026
+551,551-600,Ca' Foscari University of Venice,Italy,2026
+551,551-600,Chungbuk National University,South Korea,2026
+551,551-600,Dalian University of Technology,China,2026
+551,551-600,De La Salle University,Philippines,2026
+551,551-600,Gachon University,South Korea,2026
+551,551-600,Georgetown University,United States,2026
+551,551-600,Hanoi University of Science and Technology,Vietnam,2026
+551,551-600,Harbin Engineering University,China,2026
+551,551-600,Hokkaido University,Japan,2026
+551,551-600,Hunan University,China,2026
+551,551-600,International Institute of Information Technology - Hyderabad (IIIT-H),India,2026
+551,551-600,Kaunas University of Technology,Lithuania,2026
+551,551-600,"Kingston University, London",United Kingdom,2026
+551,551-600,L.N. Gumilyov Eurasian National University (ENU),Kazakhstan,2026
+551,551-600,Lebanese University,Lebanon,2026
+551,551-600,Masaryk University,Czechia,2026
+551,551-600,National Sun Yat-sen University (NSYSU),Taiwan,2026
+551,551-600,National Taiwan Normal University (NTNU),Taiwan,2026
+551,551-600,National University of Defense Technology,China,2026
+551,551-600,North South University,Bangladesh,2026
+551,551-600,Novosibirsk State University,Russia,2026
+551,551-600,Peter the Great St. Petersburg Polytechnic University,Russia,2026
+551,551-600,Sohar University,Oman,2026
+551,551-600,Stevens Institute of Technology,United States,2026
+551,551-600,Syracuse University,United States,2026
+551,551-600,Temple University,United States,2026
+551,551-600,"The University of Tennessee, Knoxville",United States,2026
+551,551-600,Ulsan National Institute of Science and Technology (UNIST),South Korea,2026
+551,551-600,Universidad Panamericana (UP),Mexico,2026
+551,551-600,Universidad de Antioquia,Colombia,2026
+551,551-600,Universidade Federal de São Carlos (UFSCar),Brazil,2026
+551,551-600,Universitat Ramon Llull,Spain,2026
+551,551-600,Universiti Teknologi MARA - UiTM,Malaysia,2026
+551,551-600,Universiti Utara Malaysia (UUM),Malaysia,2026
+551,551-600,University of Belgrade,Serbia,2026
+551,551-600,"University of California, Riverside",United States,2026
+551,551-600,University of Dhaka,Bangladesh,2026
+551,551-600,University of Kent,United Kingdom,2026
+551,551-600,University of South Florida,United States,2026
+551,551-600,University of Southern Queensland,Australia,2026
+551,551-600,Université Claude Bernard Lyon 1,France,2026
+551,551-600,Université Laval,Canada,2026
+551,551-600,Université Polytechnique Hauts‑de‑France,France,2026
+551,551-600,Université de Liège,Belgium,2026
+551,551-600,"Vietnam National University, Hanoi",Vietnam,2026
+551,551-600,Weizmann Institute of Science,Israel,2026
+551,551-600,Yildiz Technical University,Türkiye,2026
+551,551-600,Zayed University,United Arab Emirates,2026
+551,551-600,Zhejiang University of Technology,China,2026
+601,601-650,Abu Dhabi University,United Arab Emirates,2026
+601,601-650,Amrita Vishwa Vidyapeetham,India,2026
+601,601-650,Asia University Taiwan,Taiwan,2026
+601,601-650,Aston University,United Kingdom,2026
+601,601-650,"Bahria University, Islamabad. Pakistan",Pakistan,2026
+601,601-650,Baku State University,Azerbaijan,2026
+601,601-650,Ben-Gurion University of The Negev,Israel,2026
+601,601-650,Case Western Reserve University,United States,2026
+601,601-650,Catania University,Italy,2026
+601,601-650,Central South University,China,2026
+601,601-650,De Montfort University,United Kingdom,2026
+601,601-650,Galgotias University,India,2026
+601,601-650,Gazi Üniversitesi,Türkiye,2026
+601,601-650,Gdańsk University of Technology,Poland,2026
+601,601-650,"Ghulam Ishaq Khan (GIK), Institute of Engineering Sciences and Technology",Pakistan,2026
+601,601-650,Gwangju Institute of Science and Technology (GIST),South Korea,2026
+601,601-650,Indian Statistical Institute,India,2026
+601,601-650,Inha University,South Korea,2026
+601,601-650,Institut National des Sciences Appliquées de Rennes (INSA),France,2026
+601,601-650,Jamia Millia Islamia,India,2026
+601,601-650,Lviv Polytechnic National University,Ukraine,2026
+601,601-650,Mahidol University,Thailand,2026
+601,601-650,Massey University,New Zealand,2026
+601,601-650,Mutah University,Jordan,2026
+601,601-650,National Central University,Taiwan,2026
+601,601-650,National Research Tomsk Polytechnic University,Russia,2026
+601,601-650,Northumbria University QAHE- London campus,United Kingdom,2026
+601,601-650,Plekhanov Russian University of Economics,Russia,2026
+601,601-650,Prince Sultan University,Saudi Arabia,2026
+601,601-650,Princess Nourah bint Abdulrahman University,Saudi Arabia,2026
+601,601-650,Seoul National University of Science and Technology,South Korea,2026
+601,601-650,Technical University of Cluj-Napoca,Romania,2026
+601,601-650,Texas Tech University,United States,2026
+601,601-650,The University of Lahore,Pakistan,2026
+601,601-650,Toronto Metropolitan University (formerly Ryerson University),Canada,2026
+601,601-650,Umm Al-Qura University,Saudi Arabia,2026
+601,601-650,Universidad Adolfo Ibáñez,Chile,2026
+601,601-650,Universidad Autónoma de Nuevo León,Mexico,2026
+601,601-650,Universidad Rey Juan Carlos,Spain,2026
+601,601-650,Universidad de Santiago de Chile (USACH),Chile,2026
+601,601-650,Universidade Federal do Paraná - UFPR,Brazil,2026
+601,601-650,University of Aberdeen,United Kingdom,2026
+601,601-650,University of Bucharest,Romania,2026
+601,601-650,University of Cologne,Germany,2026
+601,601-650,University of Crete,Greece,2026
+601,601-650,University of Kentucky,United States,2026
+601,601-650,University of Lausanne,Switzerland,2026
+601,601-650,University of South Carolina,United States,2026
+601,601-650,Université de Montpellier,France,2026
+651,651-700,Air University Pakistan,Pakistan,2026
+651,651-700,Al Ain University,United Arab Emirates,2026
+651,651-700,American International University-Bangladesh (AIUB),Bangladesh,2026
+651,651-700,Ankara Üniversitesi,Türkiye,2026
+651,651-700,Canadian University Dubai,United Arab Emirates,2026
+651,651-700,Edinburgh Napier University,United Kingdom,2026
+651,651-700,Ewha Womans University,South Korea,2026
+651,651-700,Guangdong University of Technology,China,2026
+651,651-700,Ho Chi Minh City University of Technology (HUTECH),Vietnam,2026
+651,651-700,IT University of Copenhagen,Denmark,2026
+651,651-700,Industrial University of Ho Chi Minh City (IUH),Vietnam,2026
+651,651-700,Iran University of Science and Technology,Iran,2026
+651,651-700,Jilin University,China,2026
+651,651-700,Kharkiv National University of Radio Electronics,Ukraine,2026
+651,651-700,Nantes Université,France,2026
+651,651-700,National Dong Hwa University,Taiwan,2026
+651,651-700,National Institute of Technology Karnataka (NITK),India,2026
+651,651-700,National University of Computer and Emerging Sciences,Pakistan,2026
+651,651-700,Pontificia Universidad Católica de Valparaíso,Chile,2026
+651,651-700,Slovak University of Technology in Bratislava,Slovakia,2026
+651,651-700,Soochow University,China,2026
+651,651-700,The Open University,United Kingdom,2026
+651,651-700,The University of Texas at Arlington,United States,2026
+651,651-700,Tufts University,United States,2026
+651,651-700,UNIVERSITI TEKNIKAL MALAYSIA MELAKA,Malaysia,2026
+651,651-700,Ulster University,United Kingdom,2026
+651,651-700,Universidad de Concepción,Chile,2026
+651,651-700,Universidad de Málaga,Spain,2026
+651,651-700,Universidade de Brasília,Brazil,2026
+651,651-700,Universidade de Santiago de Compostela,Spain,2026
+651,651-700,Universidade de Vigo,Spain,2026
+651,651-700,Universitas Airlangga,Indonesia,2026
+651,651-700,University of Basel,Switzerland,2026
+651,651-700,University of Bradford,United Kingdom,2026
+651,651-700,University of Cincinnati,United States,2026
+651,651-700,University of Miami,United States,2026
+651,651-700,University of Minho,Portugal,2026
+651,651-700,University of Münster,Germany,2026
+651,651-700,University of Navarra,Spain,2026
+651,651-700,University of Pretoria,South Africa,2026
+651,651-700,University of Szeged,Hungary,2026
+651,651-700,Università degli studi Roma Tre,Italy,2026
+651,651-700,Université Toulouse 1 Capitole,France,2026
+651,651-700,University of Science and Technology Houari Boumediene (USTHB),Algeria,2026
+651,651-700,Victoria University,Australia,2026
+651,651-700,Vilnius University,Lithuania,2026
+651,651-700,WU (Vienna University of Economics and Business),Austria,2026
+651,651-700,École Centrale de Lyon,France,2026
+701,701-750,American University of Ras Al Khaimah,United Arab Emirates,2026
+701,701-750,Amirkabir University of Technology,Iran,2026
+701,701-750,Azerbaijan Technical University,Azerbaijan,2026
+701,701-750,Babes-Bolyai University,Romania,2026
+701,701-750,Banaras Hindu University,India,2026
+701,701-750,Beirut Arab University,Lebanon,2026
+701,701-750,Capital University – Egypt,Egypt,2026
+701,701-750,Chiang Mai University,Thailand,2026
+701,701-750,Chongqing University,China,2026
+701,701-750,Delta University for Science and Technology,Egypt,2026
+701,701-750,Edith Cowan University,Australia,2026
+701,701-750,Escuela Politécnica Nacional,Ecuador,2026
+701,701-750,Florida Atlantic University,United States,2026
+701,701-750,German University in Cairo,Egypt,2026
+701,701-750,Imam Mohammad Ibn Saud Islamic University – IMSIU,Saudi Arabia,2026
+701,701-750,Instituto Tecnológico Autónomo de México (ITAM),Mexico,2026
+701,701-750,Istanbul University,Türkiye,2026
+701,701-750,Jinan University (China),China,2026
+701,701-750,"Lingnan University, Hong Kong",Hong Kong SAR China,2026
+701,701-750,Lulea University of Technology,Sweden,2026
+701,701-750,MOTILAL NEHRU NATIONAL INSTITUTE OF TECHNOLOGY ALLAHABAD,India,2026
+701,701-750,Middlesex University,United Kingdom,2026
+701,701-750,Nara Institute of Science and Technology,Japan,2026
+701,701-750,Near East University,Northern Cyprus,2026
+701,701-750,Obuda University,Hungary,2026
+701,701-750,Pakistan Institute of Engineering and Applied Sciences (PIEAS),Pakistan,2026
+701,701-750,"Panjab University, Chandigarh",India,2026
+701,701-750,Poznan University of Technology,Poland,2026
+701,701-750,Prince Mohammad Bin Fahd university,Saudi Arabia,2026
+701,701-750,Pusan National University,South Korea,2026
+701,701-750,Riga Technical University,Latvia,2026
+701,701-750,Southwest Jiaotong University,China,2026
+701,701-750,Telkom University,Indonesia,2026
+701,701-750,Umea University,Sweden,2026
+701,701-750,Universidad Nacional de Córdoba - UNC,Argentina,2026
+701,701-750,Universidad Peruana de Ciencias Aplicadas (UPC),Peru,2026
+701,701-750,Universidad de Córdoba,Spain,2026
+701,701-750,Universidad de Zaragoza,Spain,2026
+701,701-750,Universidade Federal do Ceará (UFC),Brazil,2026
+701,701-750,Universiti Tenaga Nasional (UNITEN),Malaysia,2026
+701,701-750,University of Connecticut,United States,2026
+701,701-750,University of Guelph,Canada,2026
+701,701-750,University of Modena and Reggio Emilia,Italy,2026
+701,701-750,University of New Brunswick,Canada,2026
+701,701-750,University of Saskatchewan,Canada,2026
+701,701-750,University of the Basque Country,Spain,2026
+701,701-750,Università degli Studi di Pavia,Italy,2026
+701,701-750,Universität Innsbruck,Austria,2026
+701,701-750,Universität Mannheim,Germany,2026
+701,701-750,Université de Lorraine,France,2026
+701,701-750,Van Lang University,Vietnam,2026
+751,751-850,Aligarh Muslim University,India,2026
+751,751-850,Assiut University,Egypt,2026
+751,751-850,Azerbaijan State University of Economics (UNEC),Azerbaijan,2026
+751,751-850,Benha University - Egypt,Egypt,2026
+751,751-850,Brigham Young University,United States,2026
+751,751-850,China University of Mining and Technology,China,2026
+751,751-850,Colorado State University,United States,2026
+751,751-850,EURECOM,France,2026
+751,751-850,East China University of Science and Technology,China,2026
+751,751-850,Eastern Mediterranean University,Northern Cyprus,2026
+751,751-850,Ecole Centrale de Nantes,France,2026
+751,751-850,Feng Chia University,Taiwan,2026
+751,751-850,Future University in Egypt,Egypt,2026
+751,751-850,Hangzhou Dianzi University,China,2026
+751,751-850,Hasselt University,Belgium,2026
+751,751-850,Hong Kong Metropolitan University,Hong Kong SAR China,2026
+751,751-850,Institut National Polytechnique de Toulouse,France,2026
+751,751-850,"International Islamic University, Islamabad (IIU).",Pakistan,2026
+751,751-850,Jouf University,Saudi Arabia,2026
+751,751-850,Julius-Maximilians-Universität Würzburg,Germany,2026
+751,751-850,Kalasalingam Academy of Research and Education,India,2026
+751,751-850,King Mongkut's University of Technology Thonburi,Thailand,2026
+751,751-850,Kuwait University,Kuwait,2026
+751,751-850,Kyushu Institute of Technology,Japan,2026
+751,751-850,Liverpool John Moores University,United Kingdom,2026
+751,751-850,Louisiana State University,United States,2026
+751,751-850,Marwadi University,India,2026
+751,751-850,Mohamed Bin Zayed University of Artificial Intelligence,United Arab Emirates,2026
+751,751-850,National Chengchi University,Taiwan,2026
+751,751-850,National Chung Hsing University,Taiwan,2026
+751,751-850,"National Institute of Technology, Tiruchirappalli",India,2026
+751,751-850,National Technical University Kharkiv Polytechnic Institute,Ukraine,2026
+751,751-850,Northeastern University (China),China,2026
+751,751-850,Oregon State University,United States,2026
+751,751-850,Prince Sattam Bin Abdulaziz University,Saudi Arabia,2026
+751,751-850,Sathyabama Institute of Science and Technology (Deemed to be University),India,2026
+751,751-850,Saudi Electronic University,Saudi Arabia,2026
+751,751-850,"Saveetha Institute of Medical And Technical Sciences (SIMATS) , Tamil Nadu,India",India,2026
+751,751-850,Scuola Normale Superiore,Italy,2026
+751,751-850,Silesian University of Technology,Poland,2026
+751,751-850,Skolkovo Institute of Science and Technology Skoltech,Russia,2026
+751,751-850,"Sofia University ""St. Kliment Ohridski""",Bulgaria,2026
+751,751-850,Stellenbosch University,South Africa,2026
+751,751-850,Technical University of Crete,Greece,2026
+751,751-850,Technische Universität Braunschweig,Germany,2026
+751,751-850,Thammasat University,Thailand,2026
+751,751-850,The Hashemite University,Jordan,2026
+751,751-850,Tomsk State University,Russia,2026
+751,751-850,Ton Duc Thang University,Vietnam,2026
+751,751-850,Ulm University,Germany,2026
+751,751-850,Universidad Andrés Bello,Chile,2026
+751,751-850,Universidad EAFIT,Colombia,2026
+751,751-850,Universidad de Castilla-La Mancha,Spain,2026
+751,751-850,Universidad de Las Américas (UDLA) Ecuador,Ecuador,2026
+751,751-850,Universidad de la República (Udelar),Uruguay,2026
+751,751-850,Universidade Federal de Santa Catarina,Brazil,2026
+751,751-850,Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA),Malaysia,2026
+751,751-850,Universiti Tun Hussein Onn  Malaysia (UTHM),Malaysia,2026
+751,751-850,Universiti Tunku Abdul Rahman (UTAR),Malaysia,2026
+751,751-850,University of Alicante,Spain,2026
+751,751-850,University of Bari,Italy,2026
+751,751-850,University of Canberra,Australia,2026
+751,751-850,University of Cyprus (UCY),Cyprus,2026
+751,751-850,University of Debrecen,Hungary,2026
+751,751-850,University of Eastern Finland,Finland,2026
+751,751-850,"University of Engineering and Technology, Taxila",Pakistan,2026
+751,751-850,University of Huddersfield,United Kingdom,2026
+751,751-850,University of Iowa,United States,2026
+751,751-850,University of Jyväskylä,Finland,2026
+751,751-850,University of Kaiserslautern-Landau (RPTU),Germany,2026
+751,751-850,University of Klagenfurt,Austria,2026
+751,751-850,University of Malta,Malta,2026
+751,751-850,University of Management and Technology (UMT) Pakistan,Pakistan,2026
+751,751-850,University of Manitoba,Canada,2026
+751,751-850,"University of Maryland, Baltimore County",United States,2026
+751,751-850,University of Mons,Belgium,2026
+751,751-850,University of Mumbai,India,2026
+751,751-850,University of Piraeus,Greece,2026
+751,751-850,University of Portsmouth,United Kingdom,2026
+751,751-850,University of Salford,United Kingdom,2026
+751,751-850,University of Sfax,Tunisia,2026
+751,751-850,University of Siena,Italy,2026
+751,751-850,University of Southern Denmark (SDU),Denmark,2026
+751,751-850,University of Thessaly,Greece,2026
+751,751-850,University of Zagreb,Croatia,2026
+751,751-850,Universität Konstanz,Germany,2026
+751,751-850,Universität Paderborn,Germany,2026
+751,751-850,Universität Potsdam,Germany,2026
+751,751-850,Université de Technologie de Compiègne (UTC),France,2026
+751,751-850,V. N. Karazin Kharkiv National University,Ukraine,2026
+751,751-850,VILNIUS TECH (Vilnius Gediminas Technical University),Lithuania,2026
+751,751-850,VSB - Technical University of Ostrava,Czechia,2026
+751,751-850,Wayne State University,United States,2026
+751,751-850,William & Mary,United States,2026
+751,751-850,Worcester Polytechnic Institute,United States,2026
+751,751-850,Wuhan University of Technology,China,2026
+751,751-850,Xi'an Jiaotong Liverpool University,China,2026
+751,751-850,Yuan Ze University,Taiwan,2026
+751,751-850,École Centrale de Lille,France,2026
+751,751-850,École de technologie supérieure,Canada,2026
