@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diego Kreutz</title>
-<meta name="description" content="Diego Kreutz, Associate Professor at UNIPAMPA, Brazil: cybersecurity research in numbers. Publications, citations, co-authors, awards, funded projects and graduated students.">
+<meta name="description" content="Diego Kreutz, Associate Professor at UNIPAMPA, Brazil: cybersecurity research in numbers. Artifact awards, distinctions, citations, co-authors, community service, funded projects and open-source tools.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="design3/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -32,7 +32,6 @@
     --muted: #4a5563;
     --rule: #d3dbe1;
     --accent: #1f47b8;
-    --bar: #3e5422;
     --band: #cfe08a;
     --focus: #e0a100;
     --font-wide: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -215,6 +214,8 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .kpi--lead .kpi__num { color: var(--accent); }
+
   .kpi__label {
     display: block;
     margin-top: calc(var(--u) * 0.3);
@@ -236,7 +237,7 @@
     text-decoration: underline;
   }
 
-  /* ---------- Middle: highlights + chart ---------- */
+  /* ---------- Middle: highlights + awarded artifacts ---------- */
   .mid {
     display: grid;
     grid-template-columns: 1.7fr 1fr;
@@ -265,30 +266,13 @@
     color: var(--muted);
   }
 
-  .chart__svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .chart__svg .bar { fill: var(--bar); }
-
-  .chart__svg .bar:hover { fill: var(--ink); }
-
-  .chart__svg text {
+  .art__name {
     font-family: var(--font-wide);
-    font-size: 7px;
-    fill: var(--muted);
-  }
-
-  .chart__svg .chart__peak {
     font-weight: 700;
-    fill: var(--ink);
   }
 
-  .chart__note {
-    margin: calc(var(--u) * 0.3) 0 0;
-    font-size: calc(var(--u) * 1);
+  .art__prize {
+    display: inline-block;
     color: var(--muted);
   }
 
@@ -316,28 +300,9 @@
     white-space: nowrap;
   }
 
-  .geo { margin-top: calc(var(--u) * 1.4); }
+  .service { margin-top: calc(var(--u) * 1.4); }
 
-  .geo__list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: calc(var(--u) * 1.6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .geo__list li {
-    display: flex;
-    justify-content: space-between;
-    padding: calc(var(--u) * 0.3) 0;
-    border-top: 1px solid var(--rule);
-  }
-
-  .geo__list b {
-    font-family: var(--font-wide);
-    font-variant-numeric: tabular-nums;
-  }
+  .service .mini { margin-top: 0; }
 
   /* ---------- Explore: the three designs ---------- */
   .explore__grid {
@@ -452,7 +417,7 @@
 
     .kpi__num { font-size: 2.2rem; }
 
-    .kpi__label, .kpi__sub, .design__desc, .more, .chart__note { font-size: 0.95rem; }
+    .kpi__label, .kpi__sub, .design__desc, .more { font-size: 0.95rem; }
 
     .mid, .explore__grid { grid-template-columns: 1fr; }
 
@@ -509,11 +474,18 @@
     <section aria-labelledby="kpis-title">
       <h2 class="eyebrow" id="kpis-title" data-en="In numbers" data-pt="Em números" data-es="En números">In numbers</h2>
       <ul class="kpis">
+        <li class="kpi kpi--lead">
+          <a class="kpi__link" href="design3/#artifacts">
+            <span class="kpi__num">18</span>
+            <span class="kpi__label" data-en="Artifact awards" data-pt="Prêmios de artefatos" data-es="Premios de artefactos">Artifact awards</span>
+            <span class="kpi__sub" data-en="14 as author, 4 as reviewer, 2022–2026" data-pt="14 como autor, 4 como revisor, 2022–2026" data-es="14 como autor, 4 como revisor, 2022–2026">14 as author, 4 as reviewer, 2022–2026</span>
+          </a>
+        </li>
         <li class="kpi">
-          <a class="kpi__link" href="papers/">
-            <span class="kpi__num">287</span>
-            <span class="kpi__label" data-en="Publications" data-pt="Publicações" data-es="Publicaciones">Publications</span>
-            <span class="kpi__sub" data-en="192 conference and 32 journal papers, 2001–2026" data-pt="192 artigos em eventos e 32 em periódicos, 2001–2026" data-es="192 artículos en congresos y 32 en revistas, 2001–2026">192 conference and 32 journal papers, 2001–2026</span>
+          <a class="kpi__link" href="design3/#awards">
+            <span class="kpi__num">50+</span>
+            <span class="kpi__label" data-en="Awards and distinctions" data-pt="Prêmios e distinções" data-es="Premios y distinciones">Awards and distinctions</span>
+            <span class="kpi__sub" data-en="including best papers and thesis" data-pt="incluindo melhores artigos e tese" data-es="incluidos mejores artículos y tesis">including best papers and thesis</span>
           </a>
         </li>
         <li class="kpi">
@@ -525,9 +497,16 @@
         </li>
         <li class="kpi">
           <a class="kpi__link" href="citations/">
-            <span class="kpi__num" data-en="7,676" data-pt="7.676" data-es="7.676">7,676</span>
-            <span class="kpi__label" data-en="Citing works" data-pt="Trabalhos citantes" data-es="Trabajos citantes">Citing works</span>
-            <span class="kpi__sub" data-en="from 128 countries · see the map" data-pt="de 128 países · veja o mapa" data-es="de 128 países · vea el mapa">from 128 countries · see the map</span>
+            <span class="kpi__num">128</span>
+            <span class="kpi__label" data-en="Citing countries" data-pt="Países que citam" data-es="Países que citan">Citing countries</span>
+            <span class="kpi__sub" data-en="in 7,676 citing works · see the map" data-pt="em 7.676 trabalhos citantes · veja o mapa" data-es="en 7.676 trabajos citantes · vea el mapa">in 7,676 citing works · see the map</span>
+          </a>
+        </li>
+        <li class="kpi">
+          <a class="kpi__link" href="citations/#instituicoes">
+            <span class="kpi__num" data-en="3,251" data-pt="3.251" data-es="3.251">3,251</span>
+            <span class="kpi__label" data-en="Citing institutions" data-pt="Instituições que citam" data-es="Instituciones que citan">Citing institutions</span>
+            <span class="kpi__sub" data-en="in 1,641 cities, by author affiliation" data-pt="em 1.641 cidades, pela afiliação dos autores" data-es="en 1.641 ciudades, según la afiliación de los autores">in 1,641 cities, by author affiliation</span>
           </a>
         </li>
         <li class="kpi">
@@ -535,20 +514,6 @@
             <span class="kpi__num">281</span>
             <span class="kpi__label" data-en="Co-authors" data-pt="Colaboradores" data-es="Colaboradores">Co-authors</span>
             <span class="kpi__sub" data-en="in 44 cities and 10 countries · see the map" data-pt="em 44 cidades e 10 países · veja o mapa" data-es="en 44 ciudades y 10 países · vea el mapa">in 44 cities and 10 countries · see the map</span>
-          </a>
-        </li>
-        <li class="kpi">
-          <a class="kpi__link" href="design3/#awards">
-            <span class="kpi__num">50+</span>
-            <span class="kpi__label" data-en="Awards" data-pt="Prêmios" data-es="Premios">Awards</span>
-            <span class="kpi__sub" data-en="and distinctions · 18 artifact awards, 2022–2026" data-pt="e distinções · 18 prêmios de artefatos, 2022–2026" data-es="y distinciones · 18 premios de artefactos, 2022–2026">and distinctions · 18 artifact awards, 2022–2026</span>
-          </a>
-        </li>
-        <li class="kpi">
-          <a class="kpi__link" href="students/">
-            <span class="kpi__num">4</span>
-            <span class="kpi__label" data-en="Master's graduates" data-pt="Mestres formados" data-es="Magísteres titulados">Master's graduates</span>
-            <span class="kpi__sub" data-en="PPGES/UNIPAMPA, 2026 · 2 more defenses on Dec 28" data-pt="PPGES/UNIPAMPA, 2026 · mais 2 defesas em 28/12" data-es="PPGES/UNIPAMPA, 2026 · 2 defensas más el 28/12">PPGES/UNIPAMPA, 2026 · 2 more defenses on Dec 28</span>
           </a>
         </li>
       </ul>
@@ -610,56 +575,41 @@
       </section>
 
       <div>
-        <section aria-labelledby="chart-title">
-          <h2 class="eyebrow" id="chart-title" data-en="Publications per year" data-pt="Publicações por ano" data-es="Publicaciones por año">Publications per year</h2>
-          <svg class="chart__svg" viewBox="0 0 260 90" role="img" aria-labelledby="chart-desc">
-            <title id="chart-desc">Publications per year, 2001 to 2026: under 10 per year until 2018, 17 in 2019, 18 a year from 2021 to 2023, 33 in 2024, 35 in 2025 and 53 in 2026.</title>
-            <line x1="0" y1="78.5" x2="260" y2="78.5" stroke="#c5cfd6" stroke-width="1"/>
-            <path class="bar" d="M1 78V76.75q0 -1.25 1.25 -1.25h5.5q1.25 0 1.25 1.25V78z"><title>2001: 1</title></path>
-            <path class="bar" d="M21 78V73.8q0 -2 2 -2h4q2 0 2 2V78z"><title>2003: 5</title></path>
-            <path class="bar" d="M31 78V76.3q0 -2 2 -2h4q2 0 2 2V78z"><title>2004: 3</title></path>
-            <path class="bar" d="M41 78V77.5q0 -2 2 -2h4q2 0 2 2V78z"><title>2005: 2</title></path>
-            <path class="bar" d="M51 78V75q0 -2 2 -2h4q2 0 2 2V78z"><title>2006: 4</title></path>
-            <path class="bar" d="M61 78V76.75q0 -1.25 1.25 -1.25h5.5q1.25 0 1.25 1.25V78z"><title>2007: 1</title></path>
-            <path class="bar" d="M81 78V76.3q0 -2 2 -2h4q2 0 2 2V78z"><title>2009: 3</title></path>
-            <path class="bar" d="M91 78V76.75q0 -1.25 1.25 -1.25h5.5q1.25 0 1.25 1.25V78z"><title>2010: 1</title></path>
-            <path class="bar" d="M101 78V77.5q0 -2 2 -2h4q2 0 2 2V78z"><title>2011: 2</title></path>
-            <path class="bar" d="M111 78V73.8q0 -2 2 -2h4q2 0 2 2V78z"><title>2012: 5</title></path>
-            <path class="bar" d="M121 78V73.8q0 -2 2 -2h4q2 0 2 2V78z"><title>2013: 5</title></path>
-            <path class="bar" d="M131 78V68.8q0 -2 2 -2h4q2 0 2 2V78z"><title>2014: 9</title></path>
-            <path class="bar" d="M141 78V76.3q0 -2 2 -2h4q2 0 2 2V78z"><title>2015: 3</title></path>
-            <path class="bar" d="M151 78V76.3q0 -2 2 -2h4q2 0 2 2V78z"><title>2016: 3</title></path>
-            <path class="bar" d="M161 78V76.75q0 -1.25 1.25 -1.25h5.5q1.25 0 1.25 1.25V78z"><title>2017: 1</title></path>
-            <path class="bar" d="M171 78V72.5q0 -2 2 -2h4q2 0 2 2V78z"><title>2018: 6</title></path>
-            <path class="bar" d="M181 78V58.8q0 -2 2 -2h4q2 0 2 2V78z"><title>2019: 17</title></path>
-            <path class="bar" d="M191 78V66.3q0 -2 2 -2h4q2 0 2 2V78z"><title>2020: 11</title></path>
-            <path class="bar" d="M201 78V57.6q0 -2 2 -2h4q2 0 2 2V78z"><title>2021: 18</title></path>
-            <path class="bar" d="M211 78V57.6q0 -2 2 -2h4q2 0 2 2V78z"><title>2022: 18</title></path>
-            <path class="bar" d="M221 78V57.6q0 -2 2 -2h4q2 0 2 2V78z"><title>2023: 18</title></path>
-            <path class="bar" d="M231 78V38.9q0 -2 2 -2h4q2 0 2 2V78z"><title>2024: 33</title></path>
-            <path class="bar" d="M241 78V36.4q0 -2 2 -2h4q2 0 2 2V78z"><title>2025: 35</title></path>
-            <path class="bar" d="M251 78V14q0 -2 2 -2h4q2 0 2 2V78z"><title>2026: 53</title></path>
-            <text class="chart__peak" x="255" y="9" text-anchor="middle">53</text>
-            <text x="235" y="33" text-anchor="middle">33</text>
-            <text x="205" y="53" text-anchor="middle">18</text>
-            <text x="0" y="88">2001</text>
-            <text x="95" y="88" text-anchor="middle">2010</text>
-            <text x="195" y="88" text-anchor="middle">2020</text>
-            <text x="260" y="88" text-anchor="end">2026</text>
-          </svg>
-          <p class="chart__note" data-en="121 papers in the last three years (2024–2026), almost half of the total." data-pt="121 artigos nos últimos três anos (2024–2026), quase metade do total." data-es="121 artículos en los últimos tres años (2024–2026), casi la mitad del total.">121 papers in the last three years (2024–2026), almost half of the total.</p>
+        <section aria-labelledby="art-title">
+          <h2 class="eyebrow" id="art-title" data-en="Award-winning artifacts and tools" data-pt="Artefatos e ferramentas premiados" data-es="Artefactos y herramientas premiados">Award-winning artifacts and tools</h2>
+          <ul class="hl__list">
+            <li class="hl__item"><span class="hl__year">2026</span>
+              <span><b class="art__name">AnonShield</b>
+                <span class="art__prize" data-en="Best Artifact, SBRC" data-pt="Melhor Artefato, SBRC" data-es="Mejor Artefacto, SBRC">Best Artifact, SBRC</span></span></li>
+            <li class="hl__item"><span class="hl__year">2026</span>
+              <span><b class="art__name">AdminForge</b>
+                <span class="art__prize" data-en="Honorable Mention, SBSeg Tools" data-pt="Menção Honrosa, Ferramentas do SBSeg" data-es="Mención de Honor, Herramientas de SBSeg">Honorable Mention, SBSeg Tools</span></span></li>
+            <li class="hl__item"><span class="hl__year">2025</span>
+              <span><b class="art__name">MalDataGen, VulnSyncAI</b>
+                <span class="art__prize" data-en="Featured Artifacts, SBSeg and SBRC" data-pt="Artefatos Destaque, SBSeg e SBRC" data-es="Artefactos Destacados, SBSeg y SBRC">Featured Artifacts, SBSeg and SBRC</span></span></li>
+            <li class="hl__item"><span class="hl__year">2024</span>
+              <span><b class="art__name">IWSHAP, MH-AutoML, MH-FSF, MalSynGen, SigAPI AutoCraft</b>
+                <span class="art__prize" data-en="five Featured Artifacts, SBSeg" data-pt="cinco Artefatos Destaque, SBSeg" data-es="cinco Artefactos Destacados, SBSeg">five Featured Artifacts, SBSeg</span></span></li>
+          </ul>
         </section>
 
-        <section class="geo" aria-labelledby="geo-title">
-          <h2 class="eyebrow" id="geo-title" data-en="Where citing works come from" data-pt="De onde vêm os trabalhos citantes" data-es="De dónde vienen los trabajos citantes">Where citing works come from</h2>
-          <ol class="geo__list">
-            <li><span data-en="China" data-pt="China" data-es="China">China</span> <b data-en="1,139" data-pt="1.139" data-es="1.139">1,139</b></li>
-            <li><span data-en="United States" data-pt="Estados Unidos" data-es="Estados Unidos">United States</span> <b>886</b></li>
-            <li><span data-en="India" data-pt="Índia" data-es="India">India</span> <b>787</b></li>
-            <li><span data-en="Brazil" data-pt="Brasil" data-es="Brasil">Brazil</span> <b>608</b></li>
-          </ol>
+        <section class="service" aria-labelledby="service-title">
+          <h2 class="eyebrow" id="service-title"><a href="design3/#service" data-en="Service to the community" data-pt="Serviço à comunidade" data-es="Servicio a la comunidad">Service to the community</a></h2>
+          <ul class="mini">
+            <li class="mini__item">
+              <span class="mini__num">16+</span>
+              <span data-en="journals as reviewer" data-pt="periódicos como revisor" data-es="revistas como revisor">journals as reviewer</span>
+            </li>
+            <li class="mini__item">
+              <span class="mini__num">17</span>
+              <span data-en="chair and coordination roles" data-pt="funções de coordenação" data-es="funciones de coordinación">chair and coordination roles</span>
+            </li>
+            <li class="mini__item">
+              <span class="mini__num">50+</span>
+              <span data-en="event committees" data-pt="comitês de eventos" data-es="comités de eventos">event committees</span>
+            </li>
+          </ul>
         </section>
-
       </div>
     </div>
 
@@ -695,9 +645,9 @@
         <span data-en="Also:" data-pt="Veja também:" data-es="Vea también:">Also:</span>
         <a href="colaboradores/" data-en="co-author map" data-pt="mapa de colaboradores" data-es="mapa de colaboradores">co-author map</a> ·
         <a href="citations/" data-en="citation map" data-pt="mapa de citações" data-es="mapa de citas">citation map</a> ·
-        <a href="papers/" data-en="recent papers" data-pt="artigos recentes" data-es="artículos recientes">recent papers</a> ·
+        <a href="papers/" data-en="selected papers from 2026" data-pt="artigos selecionados de 2026" data-es="artículos seleccionados de 2026">selected papers from 2026</a> ·
         <a href="students/" data-en="students" data-pt="alunos" data-es="estudiantes">students</a> ·
-        <a href="slides/" data-en="talks and slides" data-pt="palestras e slides" data-es="charlas y diapositivas">talks and slides</a>
+        <a href="slides/" data-en="Diego Kreutz in slides" data-pt="Diego Kreutz em slides" data-es="Diego Kreutz en diapositivas">Diego Kreutz in slides</a>
       </p>
     </nav>
 
