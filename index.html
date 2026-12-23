@@ -173,9 +173,14 @@
     color: var(--paper);
   }
 
+  /* Seven links in two rows: the width cap keeps this column as narrow as
+     before, so the sentence beside it still fits in two lines. */
   .links {
     display: flex;
-    gap: calc(var(--u) * 1.1);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: calc(var(--u) * 0.9) calc(var(--u) * 1.1);
+    max-width: calc(var(--u) * 16);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -399,6 +404,8 @@
       align-items: center;
     }
 
+    .links { justify-content: flex-start; }
+
     .top__name { font-size: 2.2rem; }
 
     .top__photo {
@@ -451,9 +458,9 @@
            data-en="Associate Professor · Federal University of Pampa (UNIPAMPA) · Alegrete, Brazil"
            data-pt="Professor Associado · Universidade Federal do Pampa (UNIPAMPA) · Alegrete, Brasil"
            data-es="Profesor Asociado · Universidad Federal de Pampa (UNIPAMPA) · Alegrete, Brasil">Associate Professor · Federal University of Pampa (UNIPAMPA) · Alegrete, Brazil</p>
-        <p class="top__tag"><strong data-en="Cybersecurity" data-pt="Cibersegurança" data-es="Ciberseguridad">Cybersecurity</strong><span data-en=", distributed systems and AI: systems that stay trustworthy under attack, and research that others can reproduce."
-                data-pt=", sistemas distribuídos e IA: sistemas que continuam confiáveis sob ataque e pesquisa que outros conseguem reproduzir."
-                data-es=", sistemas distribuidos e IA: sistemas que siguen siendo confiables bajo ataque e investigación que otros pueden reproducir.">, distributed systems and AI: systems that stay trustworthy under attack, and research that others can reproduce.</span></p>
+        <p class="top__tag"><strong data-en="Cybersecurity" data-pt="Cibersegurança" data-es="Ciberseguridad">Cybersecurity</strong><span data-en=", AI, ML, Language Models, Agentic AI, distributed systems, resilient systems (systems that stay trustworthy under attack), and research that others can reproduce."
+                data-pt=", IA, aprendizado de máquina, modelos de linguagem, IA agêntica, sistemas distribuídos, sistemas resilientes (que continuam confiáveis sob ataque) e pesquisa que outros conseguem reproduzir."
+                data-es=", IA, aprendizaje automático, modelos de lenguaje, IA agéntica, sistemas distribuidos, sistemas resilientes (que siguen siendo confiables bajo ataque) e investigación que otros pueden reproducir.">, AI, ML, Language Models, Agentic AI, distributed systems, resilient systems (systems that stay trustworthy under attack), and research that others can reproduce.</span></p>
       </div>
       <div class="top__side">
         <div class="lang" role="group" aria-label="Language / Idioma">
@@ -463,8 +470,11 @@
         </div>
         <ul class="links">
           <li><a href="https://scholar.google.com/citations?user=JcL8biEAAAAJ" target="_blank" rel="noopener">Scholar</a></li>
+          <li><a href="https://dblp.org/pid/72/10127.html" target="_blank" rel="noopener">DBLP</a></li>
+          <li><a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kreutz,+D" target="_blank" rel="noopener">arXiv</a></li>
           <li><a href="https://orcid.org/0000-0003-0830-0238" target="_blank" rel="noopener">ORCID</a></li>
           <li><a href="http://lattes.cnpq.br/2781747995973774" target="_blank" rel="noopener">Lattes</a></li>
+          <li><a href="https://www.linkedin.com/in/diegokreutz/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="mailto:diegokreutz@unipampa.edu.br">Email</a></li>
         </ul>
       </div>
@@ -510,7 +520,7 @@
         </li>
         <li class="kpi">
           <a class="kpi__link" href="colaboradores/">
-            <span class="kpi__num">280+</span>
+            <span class="kpi__num">200+</span>
             <span class="kpi__label" data-en="Co-authors" data-pt="Colaboradores" data-es="Colaboradores">Co-authors</span>
             <span class="kpi__sub" data-en="in 44 cities and 10 countries · see the map" data-pt="em 44 cidades e 10 países · veja o mapa" data-es="en 44 ciudades y 10 países · vea el mapa">in 44 cities and 10 countries · see the map</span>
           </a>
@@ -554,9 +564,9 @@
       <ul class="mini" aria-label="Research, tools and data">
         <li class="mini__item">
           <span class="mini__num" data-en="R$ 5+ M" data-pt="R$ 5+ mi" data-es="R$ 5+ M">R$ 5+ M</span>
-          <span data-en="in 8 projects: CNPq, FAPERGS, RNP and Motorola"
-                data-pt="em 8 projetos: CNPq, FAPERGS, RNP e Motorola"
-                data-es="en 8 proyectos: CNPq, FAPERGS, RNP y Motorola">in 8 projects: CNPq, FAPERGS, RNP and Motorola</span>
+          <span data-en="in 8 recent projects: CNPq, FAPERGS, RNP and Motorola"
+                data-pt="em 8 projetos recentes: CNPq, FAPERGS, RNP e Motorola"
+                data-es="en 8 proyectos recientes: CNPq, FAPERGS, RNP y Motorola">in 8 recent projects: CNPq, FAPERGS, RNP and Motorola</span>
         </li>
         <li class="mini__item">
           <span class="mini__num">20+</span>
@@ -642,8 +652,8 @@
       </div>
       <p class="more">
         <span data-en="Also:" data-pt="Veja também:" data-es="Vea también:">Also:</span>
-        <a href="colaboradores/" data-en="co-author map" data-pt="mapa de colaboradores" data-es="mapa de colaboradores">co-author map</a> ·
         <a href="citations/" data-en="citation map" data-pt="mapa de citações" data-es="mapa de citas">citation map</a> ·
+        <a href="colaboradores/" data-en="co-author map" data-pt="mapa de colaboradores" data-es="mapa de colaboradores">co-author map</a> ·
         <a href="papers/" data-en="selected papers from 2026" data-pt="artigos selecionados de 2026" data-es="artículos seleccionados de 2026">selected papers from 2026</a> ·
         <a href="students/" data-en="students" data-pt="alunos" data-es="estudiantes">students</a> ·
         <a href="slides/" data-en="Diego Kreutz in slides" data-pt="Diego Kreutz em slides" data-es="Diego Kreutz en diapositivas">Diego Kreutz in slides</a>

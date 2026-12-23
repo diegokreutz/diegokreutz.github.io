@@ -300,7 +300,8 @@ a:hover {
 /* The field is the headline: it leads the sentence, set large and wide,
    with a band of field green behind its lower half. */
 .hero__field {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin-bottom: 0.35rem;
   padding-inline: 0.05em;
   font-family: var(--font-wide);

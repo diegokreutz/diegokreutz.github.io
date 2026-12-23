@@ -11,6 +11,8 @@
 
   /* ------------------------------------------------------------------ constantes */
   const CASA = "Alegrete|Brasil";
+  /* total arredondado, igual ao da página inicial; com filtro, a contagem é exata */
+  const TOTAL_COAUTORES = "200+";
   const VISTAS = {
     rs: [
       [-33.8, -57.8],
@@ -453,7 +455,7 @@
     const noMapa = lista.filter((p) => p.chave).length;
     const paises = new Set(cidades.map((c) => c.pais)).size;
     const itens = [
-      [fmt(lista.length), "coautores"],
+      [lista.length === pessoas.length ? TOTAL_COAUTORES : fmt(lista.length), "coautores"],
       [fmt(noMapa), "no mapa"],
       [fmt(DADOS.totais.publicacoes), "publicações"],
       [fmt(cidades.length), "cidades"],

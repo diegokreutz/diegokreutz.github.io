@@ -342,8 +342,9 @@ main,
   }
 }
 
-/* Short desktop screens: keep the whole nav visible without scrolling */
-@media (width >= 64rem) and (height < 62rem) {
+/* Short desktop screens: keep the whole nav visible without scrolling. The
+   full sidebar, with the areas list, needs about 78rem of height. */
+@media (width >= 64rem) and (height < 78rem) {
   .side__areas {
     display: none;
   }
@@ -373,7 +374,16 @@ main,
 
   .side__links {
     grid-column: 1 / -1;
+    row-gap: 0.2rem;
     margin-top: 0.9rem;
+  }
+
+  .side__nav a {
+    padding-block: 0.17rem;
+  }
+
+  .side__group {
+    margin-top: 0.65rem;
   }
 }
 
