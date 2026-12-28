@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diego Kreutz: números, conquistas e destaques</title>
-<meta name="claude:search" content="Apresentação de slides em 3D, animada, com números, prêmios, projetos e destaques da carreira acadêmica de um professor de cibersegurança. Navegação por teclado, clique ou toque, com notas do apresentador. Fundo branco, maquetes WebGL à direita e texto grande à esquerda, no estilo de um pitch deck.">
-<meta name="description" content="Apresentação 3D animada com os números, as conquistas e os destaques da carreira de Diego Kreutz, Professor Associado da UNIPAMPA.">
+<title data-en="Diego Kreutz: numbers, achievements and highlights" data-pt="Diego Kreutz: números, conquistas e destaques" data-es="Diego Kreutz: números, logros y destacados">Diego Kreutz: numbers, achievements and highlights</title>
+<meta name="claude:search" content="Apresentação de slides em 3D, animada, com números, prêmios, projetos e destaques da carreira acadêmica de um professor de cibersegurança, em inglês, português e espanhol. Navegação por teclado, clique ou toque, com notas do apresentador. Fundo branco, maquetes WebGL à direita e texto grande à esquerda, no estilo de um pitch deck.">
+<meta name="description" content="Animated 3D presentation of the numbers, achievements and highlights of the career of Diego Kreutz, Associate Professor at UNIPAMPA, in English, Portuguese and Spanish.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,207 +20,208 @@
 <div class="veu" id="veu"></div>
 <div class="progresso" id="progresso"></div>
 
+<!-- Texto em inglês no HTML; data-pt e data-es trazem as outras versões, e o palco.js troca o idioma. Elementos com data-en, data-pt e data-es não podem ter elementos filhos: a troca reescreve o texto inteiro. -->
 <main class="palco" id="palco">
 
   <!-- 1. CAPA -->
-  <section class="slide" data-cena="rede" aria-label="Capa">
-    <p class="rot r" style="--i:0">CIBERSEGURANÇA · IA · ML · MODELOS DE LINGUAGEM<br>IA AGÊNTICA · SISTEMAS DISTRIBUÍDOS E RESILIENTES</p>
+  <section class="slide" data-cena="rede" aria-label="Cover" data-aria-en="Cover" data-aria-pt="Capa" data-aria-es="Portada">
+    <p class="rot r" style="--i:0"><span data-en="CYBERSECURITY · AI · ML · LANGUAGE MODELS" data-pt="CIBERSEGURANÇA · IA · ML · MODELOS DE LINGUAGEM" data-es="CIBERSEGURIDAD · IA · ML · MODELOS DE LENGUAJE">CYBERSECURITY · AI · ML · LANGUAGE MODELS</span><br><span data-en="AGENTIC AI · DISTRIBUTED AND RESILIENT SYSTEMS" data-pt="IA AGÊNTICA · SISTEMAS DISTRIBUÍDOS E RESILIENTES" data-es="IA AGÉNTICA · SISTEMAS DISTRIBUIDOS Y RESILIENTES">AGENTIC AI · DISTRIBUTED AND RESILIENT SYSTEMS</span></p>
     <h1 class="manchete manchete--nome">
       <span class="linha-revela" style="--i:1"><span>Diego</span></span>
       <span class="linha-revela" style="--i:2"><span class="destaque">Kreutz</span></span>
     </h1>
     <hr class="filete r" style="--i:4">
-    <p class="texto r" style="--i:5">Professor Associado da Universidade Federal do Pampa (UNIPAMPA). Pesquisa em segurança que se mede, se publica e se reproduz.</p>
-    <p class="selo r" style="--i:6">Doutor por Luxemburgo · Pós-doutor pela Monash</p>
-    <div class="oculto notas-texto">Abertura. Cada ponto da esfera é um nó de uma rede distribuída, e os pulsos azuis são mensagens circulando: o fio condutor de toda a trajetória, de SDN a blockchain e IA.</div>
+    <p class="texto r" style="--i:5" data-en="Associate Professor at the Federal University of Pampa (UNIPAMPA). Security research that is measured, published and reproduced." data-pt="Professor Associado da Universidade Federal do Pampa (UNIPAMPA). Pesquisa em segurança que se mede, se publica e se reproduz." data-es="Profesor Asociado de la Universidad Federal de Pampa (UNIPAMPA). Investigación en seguridad que se mide, se publica y se reproduce.">Associate Professor at the Federal University of Pampa (UNIPAMPA). Security research that is measured, published and reproduced.</p>
+    <p class="selo r" style="--i:6" data-en="Ph.D. from Luxembourg · Postdoc at Monash" data-pt="Doutor por Luxemburgo · Pós-doutor pela Monash" data-es="Doctor por Luxemburgo · Posdoctorado en Monash">Ph.D. from Luxembourg · Postdoc at Monash</p>
+    <div class="oculto notas-texto" data-en="Opening. Each point on the sphere is a node of a distributed network, and the blue pulses are messages in transit: the common thread of the whole career, from SDN to blockchain and AI." data-pt="Abertura. Cada ponto da esfera é um nó de uma rede distribuída, e os pulsos azuis são mensagens circulando: o fio condutor de toda a trajetória, de SDN a blockchain e IA." data-es="Apertura. Cada punto de la esfera es un nodo de una red distribuida, y los pulsos azules son mensajes que circulan: el hilo conductor de toda la trayectoria, de SDN a blockchain e IA.">Opening. Each point on the sphere is a node of a distributed network, and the blue pulses are messages in transit: the common thread of the whole career, from SDN to blockchain and AI.</div>
   </section>
 
   <!-- 2. TRAJETÓRIA -->
   <section class="slide" data-cena="trajetoria" aria-labelledby="t2">
-    <p class="rot r" style="--i:0">TRAJETÓRIA</p>
+    <p class="rot r" style="--i:0" data-en="CAREER" data-pt="TRAJETÓRIA" data-es="TRAYECTORIA">CAREER</p>
     <h2 class="manchete" id="t2">
-      <span class="linha-revela" style="--i:1"><span>De Luxemburgo</span></span>
-      <span class="linha-revela" style="--i:2"><span>ao <span class="destaque">Pampa.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="From Luxembourg" data-pt="De Luxemburgo" data-es="De Luxemburgo">From Luxembourg</span></span>
+      <span class="linha-revela" style="--i:2"><span><span data-en="to the " data-pt="ao " data-es="a la ">to the </span><span class="destaque">Pampa.</span></span></span>
     </h2>
     <ol class="marcos">
-      <li class="r" style="--i:4"><b>DOUTORADO</b><span>Universidade de Luxemburgo, tese com Excellent Thesis Award</span></li>
-      <li class="r" style="--i:5"><b>PÓS-DOUTORADO</b><span>Monash University, Austrália</span></li>
-      <li class="r" style="--i:6"><b>DOCÊNCIA</b><span>Professor Associado na UNIPAMPA, Alegrete (RS)</span></li>
-      <li class="r" style="--i:7"><b>LIDERANÇA</b><span>Coordenador da CESeg/SBC, 2026–2028</span></li>
+      <li class="r" style="--i:4"><b data-en="PH.D." data-pt="DOUTORADO" data-es="DOCTORADO">PH.D.</b><span data-en="University of Luxembourg, thesis with the Excellent Thesis Award" data-pt="Universidade de Luxemburgo, tese com Excellent Thesis Award" data-es="Universidad de Luxemburgo, tesis con Excellent Thesis Award">University of Luxembourg, thesis with the Excellent Thesis Award</span></li>
+      <li class="r" style="--i:5"><b data-en="POSTDOC" data-pt="PÓS-DOUTORADO" data-es="POSDOCTORADO">POSTDOC</b><span>Monash University, Australia</span></li>
+      <li class="r" style="--i:6"><b data-en="FACULTY" data-pt="DOCÊNCIA" data-es="DOCENCIA">FACULTY</b><span data-en="Associate Professor at UNIPAMPA, Alegrete, Brazil" data-pt="Professor Associado na UNIPAMPA, Alegrete (RS)" data-es="Profesor Asociado en la UNIPAMPA, Alegrete, Brasil">Associate Professor at UNIPAMPA, Alegrete, Brazil</span></li>
+      <li class="r" style="--i:7"><b data-en="LEADERSHIP" data-pt="LIDERANÇA" data-es="LIDERAZGO">LEADERSHIP</b><span data-en="Coordinator of CESeg/SBC, 2026–2028" data-pt="Coordenador da CESeg/SBC, 2026–2028" data-es="Coordinador de la CESeg/SBC, 2026–2028">Coordinator of CESeg/SBC, 2026–2028</span></li>
     </ol>
-    <div class="oculto notas-texto">Quatro marcos, quatro pilares na cena. O último, em âmbar, é a coordenação da Comissão Especial de Cibersegurança da SBC, de 2026 a 2028.</div>
+    <div class="oculto notas-texto" data-en="Four milestones, four pillars in the scene. The last one, in amber, is the coordination of the SBC Special Committee on Cybersecurity, from 2026 to 2028." data-pt="Quatro marcos, quatro pilares na cena. O último, em âmbar, é a coordenação da Comissão Especial de Cibersegurança da SBC, de 2026 a 2028." data-es="Cuatro hitos, cuatro pilares en la escena. El último, en ámbar, es la coordinación de la Comisión Especial de Ciberseguridad de la SBC, de 2026 a 2028.">Four milestones, four pillars in the scene. The last one, in amber, is the coordination of the SBC Special Committee on Cybersecurity, from 2026 to 2028.</div>
   </section>
 
   <!-- 3. NÚMEROS -->
   <section class="slide" data-cena="numeros" aria-labelledby="t3">
-    <p class="rot r" style="--i:0">EM NÚMEROS</p>
+    <p class="rot r" style="--i:0" data-en="IN NUMBERS" data-pt="EM NÚMEROS" data-es="EN NÚMEROS">IN NUMBERS</p>
     <h2 class="manchete" id="t3">
-      <span class="linha-revela" style="--i:1"><span>Produção que a</span></span>
-      <span class="linha-revela" style="--i:2"><span>comunidade <span class="destaque">cita.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Research the" data-pt="Produção que a" data-es="Producción que la">Research the</span></span>
+      <span class="linha-revela" style="--i:2"><span><span data-en="community " data-pt="comunidade " data-es="comunidad ">community </span><span class="destaque" data-en="cites." data-pt="cita." data-es="cita.">cites.</span></span></span>
     </h2>
     <dl class="numeros r" style="--i:4">
-      <div><dt><span data-contar="10" data-atraso="0.8">10</span>k+</dt><dd>citações no Google Scholar</dd></div>
-      <div><dt><span data-contar="100" data-atraso="0.9">100</span>+</dt><dd>artigos em conferências</dd></div>
-      <div><dt><span data-contar="30" data-atraso="1">30</span>+</dt><dd>artigos em periódicos</dd></div>
-      <div><dt><span data-contar="50" data-atraso="1.1">50</span>+</dt><dd>prêmios e distinções</dd></div>
+      <div><dt><span data-contar="10" data-atraso="0.8">10</span>k+</dt><dd data-en="citations on Google Scholar" data-pt="citações no Google Scholar" data-es="citas en Google Scholar">citations on Google Scholar</dd></div>
+      <div><dt><span data-contar="100" data-atraso="0.9">100</span>+</dt><dd data-en="conference papers" data-pt="artigos em conferências" data-es="artículos en congresos">conference papers</dd></div>
+      <div><dt><span data-contar="30" data-atraso="1">30</span>+</dt><dd data-en="journal articles" data-pt="artigos em periódicos" data-es="artículos en revistas">journal articles</dd></div>
+      <div><dt><span data-contar="50" data-atraso="1.1">50</span>+</dt><dd data-en="awards and distinctions" data-pt="prêmios e distinções" data-es="premios y distinciones">awards and distinctions</dd></div>
     </dl>
-    <p class="fonte r" style="--i:6">Fontes: Google Scholar e currículo Lattes. Valores arredondados para baixo.</p>
-    <div class="oculto notas-texto">Cada bloco da maquete é um artigo: os brancos são de conferências, os azuis, de periódicos.</div>
+    <p class="fonte r" style="--i:6" data-en="Sources: Google Scholar and Lattes CV. Values rounded down." data-pt="Fontes: Google Scholar e currículo Lattes. Valores arredondados para baixo." data-es="Fuentes: Google Scholar y currículum Lattes. Valores redondeados hacia abajo.">Sources: Google Scholar and Lattes CV. Values rounded down.</p>
+    <div class="oculto notas-texto" data-en="Each block in the model is a paper: the white ones are conference papers, the blue ones journal articles." data-pt="Cada bloco da maquete é um artigo: os brancos são de conferências, os azuis, de periódicos." data-es="Cada bloque de la maqueta es un artículo: los blancos son de congresos, los azules, de revistas.">Each block in the model is a paper: the white ones are conference papers, the blue ones journal articles.</div>
   </section>
 
   <!-- 4. SDN -->
   <section class="slide" data-cena="sdn" aria-labelledby="t4">
-    <p class="rot r" style="--i:0">FUNDAMENTOS</p>
+    <p class="rot r" style="--i:0" data-en="FOUNDATIONS" data-pt="FUNDAMENTOS" data-es="FUNDAMENTOS">FOUNDATIONS</p>
     <h2 class="manchete" id="t4">
-      <span class="linha-revela" style="--i:1"><span>Ajudou a definir as</span></span>
-      <span class="linha-revela" style="--i:2"><span>redes <span class="destaque">programáveis.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Helped lay the" data-pt="Ajudou a definir as" data-es="Ayudó a definir las">Helped lay the</span></span>
+      <span class="linha-revela" style="--i:2"><span><span data-en="groundwork for " data-pt="redes " data-es="redes ">groundwork for </span><span class="destaque" data-en="SDN." data-pt="programáveis." data-es="programables.">SDN.</span></span></span>
     </h2>
     <ul class="lista">
       <li class="r" style="--i:4"><b>Software-Defined Networking: A Comprehensive Survey</b><small>Proceedings of the IEEE, 2015</small></li>
       <li class="r" style="--i:5">The KISS Principle in SDN<small>IEEE Security &amp; Privacy, 2018</small></li>
-      <li class="r" style="--i:6">ANCHOR: segurança logicamente centralizada<small>ACM Transactions on Privacy and Security, 2019</small></li>
+      <li class="r" style="--i:6"><span data-en="ANCHOR: logically centralized security" data-pt="ANCHOR: segurança logicamente centralizada" data-es="ANCHOR: seguridad lógicamente centralizada">ANCHOR: logically centralized security</span><small>ACM Transactions on Privacy and Security, 2019</small></li>
     </ul>
-    <p class="selo r" style="--i:7">Artigo considerado para o Test of Time Award 2024 da ACM SIGCOMM</p>
-    <div class="oculto notas-texto">Na cena, o plano de controle replicado no alto programa os switches abaixo: a ideia de SDN segura e tolerante a falhas.</div>
+    <p class="selo r" style="--i:7" data-en="Paper considered for the 2024 ACM SIGCOMM Test of Time Award" data-pt="Artigo considerado para o Test of Time Award 2024 da ACM SIGCOMM" data-es="Artículo considerado para el Test of Time Award 2024 de ACM SIGCOMM">Paper considered for the 2024 ACM SIGCOMM Test of Time Award</p>
+    <div class="oculto notas-texto" data-en="In the scene, the replicated control plane at the top programs the switches below: the idea of secure, fault-tolerant SDN." data-pt="Na cena, o plano de controle replicado no alto programa os switches abaixo: a ideia de SDN segura e tolerante a falhas." data-es="En la escena, el plano de control replicado en lo alto programa los switches de abajo: la idea de una SDN segura y tolerante a fallos.">In the scene, the replicated control plane at the top programs the switches below: the idea of secure, fault-tolerant SDN.</div>
   </section>
 
   <!-- 5. LINHAS DE PESQUISA -->
   <section class="slide" data-cena="linhas" aria-labelledby="t5">
-    <p class="rot r" style="--i:0">PESQUISA</p>
+    <p class="rot r" style="--i:0" data-en="RESEARCH" data-pt="PESQUISA" data-es="INVESTIGACIÓN">RESEARCH</p>
     <h2 class="manchete" id="t5">
-      <span class="linha-revela" style="--i:1"><span>Quatro linhas, um fio:</span></span>
-      <span class="linha-revela" style="--i:2"><span class="destaque">segurança.</span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Four lines, one focus:" data-pt="Quatro linhas, um fio:" data-es="Cuatro líneas, un hilo:">Four lines, one focus:</span></span>
+      <span class="linha-revela" style="--i:2"><span class="destaque" data-en="security." data-pt="segurança." data-es="seguridad.">security.</span></span>
     </h2>
     <ul class="lista">
-      <li class="r" style="--i:4"><b>IA para segurança</b> e segurança da IA</li>
-      <li class="r" style="--i:5"><b>Malware</b> detectado com grandes bases de dados</li>
-      <li class="r" style="--i:6"><b>Pesquisa reprodutível</b> com artefatos abertos</li>
-      <li class="r" style="--i:7"><b>Sistemas distribuídos</b> resilientes e blockchain</li>
+      <li class="r" style="--i:4"><b data-en="AI for security" data-pt="IA para segurança" data-es="IA para la seguridad">AI for security</b><span data-en=" and security of AI" data-pt=" e segurança da IA" data-es=" y seguridad de la IA"> and security of AI</span></li>
+      <li class="r" style="--i:5"><b>Malware</b><span data-en=" detected with large datasets" data-pt=" detectado com grandes bases de dados" data-es=" detectado con grandes bases de datos"> detected with large datasets</span></li>
+      <li class="r" style="--i:6"><b data-en="Reproducible research" data-pt="Pesquisa reprodutível" data-es="Investigación reproducible">Reproducible research</b><span data-en=" with open artifacts" data-pt=" com artefatos abertos" data-es=" con artefactos abiertos"> with open artifacts</span></li>
+      <li class="r" style="--i:7"><b data-en="Resilient distributed systems" data-pt="Sistemas distribuídos" data-es="Sistemas distribuidos">Resilient distributed systems</b><span data-en=" and blockchain" data-pt=" resilientes e blockchain" data-es=" resilientes y blockchain"> and blockchain</span></li>
     </ul>
-    <div class="oculto notas-texto">As quatro linhas orbitam o mesmo núcleo. Exemplos recentes: vazamento de dados pessoais em modelos de linguagem quantizados (SBSeg 2026), jailbreaks universais (SBSeg 2025) e assinaturas pós-quânticas em blockchains (IEEE TrustCom 2025).</div>
+    <div class="oculto notas-texto" data-en="The four lines orbit the same core. Recent examples: personal-data leakage in quantized language models (SBSeg 2026), universal jailbreaks (SBSeg 2025) and post-quantum signatures on blockchains (IEEE TrustCom 2025)." data-pt="As quatro linhas orbitam o mesmo núcleo. Exemplos recentes: vazamento de dados pessoais em modelos de linguagem quantizados (SBSeg 2026), jailbreaks universais (SBSeg 2025) e assinaturas pós-quânticas em blockchains (IEEE TrustCom 2025)." data-es="Las cuatro líneas orbitan el mismo núcleo. Ejemplos recientes: fuga de datos personales en modelos de lenguaje cuantizados (SBSeg 2026), jailbreaks universales (SBSeg 2025) y firmas poscuánticas en blockchains (IEEE TrustCom 2025).">The four lines orbit the same core. Recent examples: personal-data leakage in quantized language models (SBSeg 2026), universal jailbreaks (SBSeg 2025) and post-quantum signatures on blockchains (IEEE TrustCom 2025).</div>
   </section>
 
   <!-- 6. DADOS ABERTOS -->
   <section class="slide" data-cena="dados" aria-labelledby="t6">
-    <p class="rot r" style="--i:0">DADOS ABERTOS</p>
+    <p class="rot r" style="--i:0" data-en="OPEN DATA" data-pt="DADOS ABERTOS" data-es="DATOS ABIERTOS">OPEN DATA</p>
     <h2 class="manchete manchete--media" id="t6">
-      <span class="linha-revela" style="--i:1"><span>Bases que a área <span class="destaque">reutiliza.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span><span data-en="Datasets the field " data-pt="Bases que a área " data-es="Bases que el área ">Datasets the field </span><span class="destaque" data-en="reuses." data-pt="reutiliza." data-es="reutiliza.">reuses.</span></span></span>
     </h2>
-    <p class="gigante gigante--medio r" style="--i:4"><span data-contar="1.34" data-dec="2" data-atraso="0.9" data-dur="2.6">1,34</span> mi</p>
-    <p class="texto texto--curto r" style="--i:5">aplicativos Android no MH-1M, publicado na Scientific Data (Nature), com mais de 400 GB abertos.</p>
+    <p class="gigante gigante--medio r" style="--i:4"><span data-contar="1.34" data-dec="2" data-atraso="0.9" data-dur="2.6">1.34</span><span data-en="M" data-pt=" mi" data-es=" M">M</span></p>
+    <p class="texto texto--curto r" style="--i:5" data-en="Android apps in MH-1M, published in Scientific Data (Nature), with over 400&nbsp;GB openly available." data-pt="aplicativos Android no MH-1M, publicado na Scientific Data (Nature), com mais de 400&nbsp;GB abertos." data-es="aplicaciones Android en MH-1M, publicado en Scientific Data (Nature), con más de 400&nbsp;GB abiertos.">Android apps in MH-1M, published in Scientific Data (Nature), with over 400&nbsp;GB openly available.</p>
     <dl class="numeros numeros--compacto r" style="--i:6">
-      <div><dt><span data-contar="52895" data-atraso="1.4">52.895</span></dt><dd>imagens Docker no ChimangoScan</dd></div>
-      <div><dt><span data-contar="60" data-atraso="1.5">60</span></dt><dd>ataques reprodutíveis no AttackZoo</dd></div>
+      <div><dt><span data-contar="52895" data-atraso="1.4">52,895</span></dt><dd data-en="Docker images in ChimangoScan" data-pt="imagens Docker no ChimangoScan" data-es="imágenes Docker en ChimangoScan">Docker images in ChimangoScan</dd></div>
+      <div><dt><span data-contar="60" data-atraso="1.5">60</span></dt><dd data-en="reproducible attacks in AttackZoo" data-pt="ataques reprodutíveis no AttackZoo" data-es="ataques reproducibles en AttackZoo">reproducible attacks in AttackZoo</dd></div>
     </dl>
-    <div class="oculto notas-texto">Mil cubos se juntam num bloco: cada um representa mais de mil aplicativos do MH-1M. Os vermelhos são malware.</div>
+    <div class="oculto notas-texto" data-en="A thousand cubes come together into one block: each stands for more than a thousand MH-1M apps. The red ones are malware." data-pt="Mil cubos se juntam num bloco: cada um representa mais de mil aplicativos do MH-1M. Os vermelhos são malware." data-es="Mil cubos se juntan en un bloque: cada uno representa más de mil aplicaciones de MH-1M. Los rojos son malware.">A thousand cubes come together into one block: each stands for more than a thousand MH-1M apps. The red ones are malware.</div>
   </section>
 
   <!-- 7. FERRAMENTAS -->
   <section class="slide" data-cena="ferramentas" aria-labelledby="t7">
-    <p class="rot r" style="--i:0">FERRAMENTAS ABERTAS</p>
+    <p class="rot r" style="--i:0" data-en="OPEN TOOLS" data-pt="FERRAMENTAS ABERTAS" data-es="HERRAMIENTAS ABIERTAS">OPEN TOOLS</p>
     <h2 class="manchete" id="t7">
-      <span class="linha-revela" style="--i:1"><span>Do artigo ao software</span></span>
-      <span class="linha-revela" style="--i:2"><span><span class="destaque">aberto a todos.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="From paper to code" data-pt="Do artigo ao software" data-es="Del artículo al código">From paper to code</span></span>
+      <span class="linha-revela" style="--i:2"><span class="destaque" data-en="open to all." data-pt="aberto a todos." data-es="abierto a todos.">open to all.</span></span>
     </h2>
     <dl class="numeros numeros--3 r" style="--i:4">
-      <div><dt><span data-contar="20" data-atraso="0.8">20</span>+</dt><dd>ferramentas e artefatos</dd></div>
-      <div><dt><span data-contar="9" data-atraso="0.9">9</span></dt><dd>ferramentas premiadas</dd></div>
-      <div><dt>5/5</dt><dd>destaques do SBSeg 2024</dd></div>
+      <div><dt><span data-contar="20" data-atraso="0.8">20</span>+</dt><dd data-en="tools and artifacts" data-pt="ferramentas e artefatos" data-es="herramientas y artefactos">tools and artifacts</dd></div>
+      <div><dt><span data-contar="9" data-atraso="0.9">9</span></dt><dd data-en="award-winning tools" data-pt="ferramentas premiadas" data-es="herramientas premiadas">award-winning tools</dd></div>
+      <div><dt>5/5</dt><dd data-en="Featured Artifacts at SBSeg 2024" data-pt="destaques do SBSeg 2024" data-es="destacados del SBSeg 2024">Featured Artifacts at SBSeg 2024</dd></div>
     </dl>
-    <p class="texto r" style="--i:6">AnonShield, MalDataGen, MH-FSF, AdminForge, ZeroLINC e MulitaMiner, nos Salões de Ferramentas da SBC.</p>
-    <div class="oculto notas-texto">Vinte blocos formam a pirâmide; os nove azuis são ferramentas premiadas. Os cinco Featured Artifacts do SBSeg 2024 vieram todos de ferramentas coautoradas por Diego.</div>
+    <p class="texto r" style="--i:6" data-en="AnonShield, MalDataGen, MH-FSF, AdminForge, ZeroLINC and MulitaMiner, at the SBC Tool Halls." data-pt="AnonShield, MalDataGen, MH-FSF, AdminForge, ZeroLINC e MulitaMiner, nos Salões de Ferramentas da SBC." data-es="AnonShield, MalDataGen, MH-FSF, AdminForge, ZeroLINC y MulitaMiner, en los Salones de Herramientas de la SBC.">AnonShield, MalDataGen, MH-FSF, AdminForge, ZeroLINC and MulitaMiner, at the SBC Tool Halls.</p>
+    <div class="oculto notas-texto" data-en="Twenty blocks form the pyramid; the nine blue ones are award-winning tools. All five Featured Artifacts at SBSeg 2024 came from tools co-authored by Diego." data-pt="Vinte blocos formam a pirâmide; os nove azuis são ferramentas premiadas. Os cinco Featured Artifacts do SBSeg 2024 vieram todos de ferramentas coautoradas por Diego." data-es="Veinte bloques forman la pirámide; los nueve azules son herramientas premiadas. Los cinco Featured Artifacts del SBSeg 2024 provienen de herramientas en coautoría con Diego.">Twenty blocks form the pyramid; the nine blue ones are award-winning tools. All five Featured Artifacts at SBSeg 2024 came from tools co-authored by Diego.</div>
   </section>
 
   <!-- 8. AVALIAÇÃO DE ARTEFATOS -->
   <section class="slide" data-cena="artefatos" aria-labelledby="t8">
-    <p class="rot r" style="--i:0">REPRODUTIBILIDADE</p>
+    <p class="rot r" style="--i:0" data-en="REPRODUCIBILITY" data-pt="REPRODUTIBILIDADE" data-es="REPRODUCIBILIDAD">REPRODUCIBILITY</p>
     <h2 class="manchete" id="t8">
-      <span class="linha-revela" style="--i:1"><span>Levou a avaliação de</span></span>
-      <span class="linha-revela" style="--i:2"><span><span class="destaque">artefatos</span> ao Brasil.</span></span>
+      <span class="linha-revela" style="--i:1"><span><span data-en="Brought " data-pt="Levou a avaliação de" data-es="Trajo la evaluación de">Brought </span><span class="destaque" data-en="artifact" data-pt="" data-es="">artifact</span></span></span>
+      <span class="linha-revela" style="--i:2"><span><span class="destaque" data-en="" data-pt="artefatos" data-es="artefactos"></span><span data-en="evaluation to Brazil." data-pt=" ao Brasil." data-es=" a Brasil.">evaluation to Brazil.</span></span></span>
     </h2>
-    <p class="texto r" style="--i:4">Desde 2022, com Tiago Heinrich, no SBSeg e no SBRC: avaliação aberta e educativa, com quatro selos de reprodutibilidade.</p>
+    <p class="texto r" style="--i:4" data-en="Since 2022, with Tiago Heinrich, at SBSeg and SBRC: an open, educational evaluation with four reproducibility badges." data-pt="Desde 2022, com Tiago Heinrich, no SBSeg e no SBRC: avaliação aberta e educativa, com quatro selos de reprodutibilidade." data-es="Desde 2022, con Tiago Heinrich, en el SBSeg y en el SBRC: evaluación abierta y educativa, con cuatro sellos de reproducibilidad.">Since 2022, with Tiago Heinrich, at SBSeg and SBRC: an open, educational evaluation with four reproducibility badges.</p>
     <dl class="numeros r" style="--i:5">
-      <div><dt><span data-contar="18" data-atraso="1">18</span></dt><dd>prêmios de artefatos, 2022–2026</dd></div>
-      <div><dt><span data-contar="4" data-atraso="1.1">4</span></dt><dd>prêmios de melhor avaliador</dd></div>
+      <div><dt><span data-contar="16" data-atraso="1">16</span>+</dt><dd data-en="artifact awards, 2022–2026" data-pt="prêmios de artefatos, 2022–2026" data-es="premios de artefactos, 2022–2026">artifact awards, 2022–2026</dd></div>
+      <div><dt><span data-contar="4" data-atraso="1.1">4</span></dt><dd data-en="best-reviewer awards" data-pt="prêmios de melhor avaliador" data-es="premios de mejor evaluador">best-reviewer awards</dd></div>
     </dl>
-    <p class="selo r" style="--i:7">Em 2026, chega à trilha principal do SBRC</p>
-    <div class="oculto notas-texto">Os quatro selos giram e se apresentam; a pilha ao lado tem dezoito moedas, uma por prêmio de artefato. O relato da experiência saiu na ACM SIGCOMM CCR em 2026.</div>
+    <p class="selo r" style="--i:7" data-en="In 2026, it reaches the SBRC main track" data-pt="Em 2026, chega à trilha principal do SBRC" data-es="En 2026, llega a la sesión principal del SBRC">In 2026, it reaches the SBRC main track</p>
+    <div class="oculto notas-texto" data-en="The four badges spin into view; in the stack beside them, each coin is an artifact award. The experience report appeared in ACM SIGCOMM CCR in 2026." data-pt="Os quatro selos giram e se apresentam; na pilha ao lado, cada moeda é um prêmio de artefato. O relato da experiência saiu na ACM SIGCOMM CCR em 2026." data-es="Los cuatro sellos giran y se presentan; en la pila de al lado, cada moneda es un premio de artefacto. El relato de la experiencia salió en ACM SIGCOMM CCR en 2026.">The four badges spin into view; in the stack beside them, each coin is an artifact award. The experience report appeared in ACM SIGCOMM CCR in 2026.</div>
   </section>
 
   <!-- 9. PRÊMIOS 2026 -->
   <section class="slide" data-cena="premios" aria-labelledby="t9">
-    <p class="rot r" style="--i:0">PRÊMIOS EM 2026</p>
+    <p class="rot r" style="--i:0" data-en="AWARDS IN 2026" data-pt="PRÊMIOS EM 2026" data-es="PREMIOS EN 2026">AWARDS IN 2026</p>
     <h2 class="manchete" id="t9">
-      <span class="linha-revela" style="--i:1"><span>Cinco prêmios</span></span>
-      <span class="linha-revela" style="--i:2"><span>em <span class="destaque">um só ano.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Five awards" data-pt="Cinco prêmios" data-es="Cinco premios">Five awards</span></span>
+      <span class="linha-revela" style="--i:2"><span><span data-en="in " data-pt="em " data-es="en ">in </span><span class="destaque" data-en="a single year." data-pt="um só ano." data-es="un solo año.">a single year.</span></span></span>
     </h2>
     <ul class="lista lista--premios">
-      <li class="r" style="--i:4">Melhor Artefato, <b>SBSeg 2026</b></li>
-      <li class="r" style="--i:5">Menção Honrosa (AdminForge), <b>SBSeg 2026</b></li>
-      <li class="r" style="--i:6">Melhor Artigo, <b>SBCUP 2026</b></li>
-      <li class="r" style="--i:7">Melhor Artigo, <b>CBlockchain 2026</b></li>
-      <li class="r" style="--i:8">Melhor Artefato (AnonShield), <b>SBRC 2026</b></li>
+      <li class="r" style="--i:4"><span data-en="Best Artifact, " data-pt="Melhor Artefato, " data-es="Mejor Artefacto, ">Best Artifact, </span><b>SBSeg 2026</b></li>
+      <li class="r" style="--i:5"><span data-en="Honorable Mention (AdminForge), " data-pt="Menção Honrosa (AdminForge), " data-es="Mención Honorífica (AdminForge), ">Honorable Mention (AdminForge), </span><b>SBSeg 2026</b></li>
+      <li class="r" style="--i:6"><span data-en="Best Paper, " data-pt="Melhor Artigo, " data-es="Mejor Artículo, ">Best Paper, </span><b>SBCUP 2026</b></li>
+      <li class="r" style="--i:7"><span data-en="Best Paper, " data-pt="Melhor Artigo, " data-es="Mejor Artículo, ">Best Paper, </span><b>CBlockchain 2026</b></li>
+      <li class="r" style="--i:8"><span data-en="Best Artifact (AnonShield), " data-pt="Melhor Artefato (AnonShield), " data-es="Mejor Artefacto (AnonShield), ">Best Artifact (AnonShield), </span><b>SBRC 2026</b></li>
     </ul>
-    <div class="oculto notas-texto">Cinco estrelas entram em órbita do troféu, uma por prêmio de 2026. Antes delas, o Google Award no SBSeg 2025 e o Best Paper no Salão de Ferramentas do SBRC 2025.</div>
+    <div class="oculto notas-texto" data-en="Five stars enter orbit around the trophy, one per 2026 award. Before them, the Google Award at SBSeg 2025 and the Best Paper at the SBRC 2025 Tool Hall." data-pt="Cinco estrelas entram em órbita do troféu, uma por prêmio de 2026. Antes delas, o Google Award no SBSeg 2025 e o Best Paper no Salão de Ferramentas do SBRC 2025." data-es="Cinco estrellas entran en órbita alrededor del trofeo, una por premio de 2026. Antes de ellas, el Google Award en el SBSeg 2025 y el Best Paper en el Salón de Herramientas del SBRC 2025.">Five stars enter orbit around the trophy, one per 2026 award. Before them, the Google Award at SBSeg 2025 and the Best Paper at the SBRC 2025 Tool Hall.</div>
   </section>
 
   <!-- 10. PROJETOS -->
   <section class="slide" data-cena="projetos" aria-labelledby="t10">
-    <p class="rot r" style="--i:0">PROJETOS FINANCIADOS</p>
+    <p class="rot r" style="--i:0" data-en="FUNDED PROJECTS" data-pt="PROJETOS FINANCIADOS" data-es="PROYECTOS FINANCIADOS">FUNDED PROJECTS</p>
     <h2 class="manchete" id="t10">
-      <span class="linha-revela" style="--i:1"><span>Pesquisa com</span></span>
-      <span class="linha-revela" style="--i:2"><span><span class="destaque">parceiros.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Research with" data-pt="Pesquisa com" data-es="Investigación con">Research with</span></span>
+      <span class="linha-revela" style="--i:2"><span class="destaque" data-en="partners." data-pt="parceiros." data-es="socios.">partners.</span></span>
     </h2>
-    <p class="gigante gigante--medio r" style="--i:4">R$ <span data-contar="4.8" data-dec="1" data-atraso="0.9" data-dur="2.4">4,8</span> mi+</p>
-    <p class="texto r" style="--i:5">em oito projetos recentes, com Motorola, RNP, CNPq e FAPERGS.</p>
-    <p class="selo r" style="--i:6">Malware Hunter (Motorola): R$ 3,5 milhões</p>
-    <div class="oculto notas-texto">Cada pilha de moedas é um projeto: Malware Hunter, GT-IoTEdu, GT-LFI, GT-Malware DataLab, CYBERGUARD, GT-Smart AgroRAF e duas bolsas da FAPERGS.</div>
+    <p class="gigante gigante--medio r" style="--i:4">R$ <span data-contar="5" data-atraso="0.9" data-dur="2.4">5</span>+ <span data-en="M" data-pt="mi" data-es="M">M</span></p>
+    <p class="texto r" style="--i:5" data-en="in eight recent projects, with Motorola, RNP, CNPq and FAPERGS." data-pt="em oito projetos recentes, com Motorola, RNP, CNPq e FAPERGS." data-es="en ocho proyectos recientes, con Motorola, RNP, CNPq y FAPERGS.">in eight recent projects, with Motorola, RNP, CNPq and FAPERGS.</p>
+    <p class="selo r" style="--i:6" data-en="Malware Hunter (Motorola): R$ 3.5 million" data-pt="Malware Hunter (Motorola): R$ 3,5 milhões" data-es="Malware Hunter (Motorola): R$ 3,5 millones">Malware Hunter (Motorola): R$ 3.5 million</p>
+    <div class="oculto notas-texto" data-en="Each stack of coins is a project: Malware Hunter, GT-IoTEdu, GT-LFI, GT-Malware DataLab, CYBERGUARD, GT-Smart AgroRAF and two FAPERGS grants." data-pt="Cada pilha de moedas é um projeto: Malware Hunter, GT-IoTEdu, GT-LFI, GT-Malware DataLab, CYBERGUARD, GT-Smart AgroRAF e duas bolsas da FAPERGS." data-es="Cada pila de monedas es un proyecto: Malware Hunter, GT-IoTEdu, GT-LFI, GT-Malware DataLab, CYBERGUARD, GT-Smart AgroRAF y dos ayudas de la FAPERGS.">Each stack of coins is a project: Malware Hunter, GT-IoTEdu, GT-LFI, GT-Malware DataLab, CYBERGUARD, GT-Smart AgroRAF and two FAPERGS grants.</div>
   </section>
 
   <!-- 11. COMUNIDADE -->
   <section class="slide" data-cena="comunidade" aria-labelledby="t11">
-    <p class="rot r" style="--i:0">SERVIÇO À COMUNIDADE</p>
+    <p class="rot r" style="--i:0" data-en="SERVICE TO THE COMMUNITY" data-pt="SERVIÇO À COMUNIDADE" data-es="SERVICIO A LA COMUNIDAD">SERVICE TO THE COMMUNITY</p>
     <h2 class="manchete" id="t11">
-      <span class="linha-revela" style="--i:1"><span>Liderança na</span></span>
-      <span class="linha-revela" style="--i:2"><span>comunidade <span class="destaque">SBC.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Leadership in the" data-pt="Liderança na" data-es="Liderazgo en la">Leadership in the</span></span>
+      <span class="linha-revela" style="--i:2"><span><span data-en="" data-pt="comunidade " data-es="comunidad "></span><span class="destaque" data-en="SBC" data-pt="SBC." data-es="SBC.">SBC</span><span data-en=" community." data-pt="" data-es=""> community.</span></span></span>
     </h2>
     <ul class="lista">
-      <li class="r" style="--i:4">Coordenador da <b>CESeg/SBC</b>, 2026–2028</li>
-      <li class="r" style="--i:5">Coordenador geral do <b>SBSeg 2024</b></li>
-      <li class="r" style="--i:6">Coordenador de programa do <b>SBSeg 2025</b> e do <b>SBCUP 2026</b></li>
-      <li class="r" style="--i:7">Revisor de periódicos como IEEE TDSC, ACM Computing Surveys e IEEE/ACM ToN</li>
+      <li class="r" style="--i:4"><span data-en="Coordinator of " data-pt="Coordenador da " data-es="Coordinador de la ">Coordinator of </span><b>CESeg/SBC</b>, 2026–2028</li>
+      <li class="r" style="--i:5"><span data-en="General Chair of " data-pt="Coordenador geral do " data-es="Coordinador general del ">General Chair of </span><b>SBSeg 2024</b></li>
+      <li class="r" style="--i:6"><span data-en="Program Chair of " data-pt="Coordenador de programa do " data-es="Coordinador de programa del ">Program Chair of </span><b>SBSeg 2025</b><span data-en=" and " data-pt=" e do " data-es=" y del "> and </span><b>SBCUP 2026</b></li>
+      <li class="r" style="--i:7" data-en="Reviewer for journals such as IEEE TDSC, ACM Computing Surveys and IEEE/ACM ToN" data-pt="Revisor de periódicos como IEEE TDSC, ACM Computing Surveys e IEEE/ACM ToN" data-es="Revisor de revistas como IEEE TDSC, ACM Computing Surveys e IEEE/ACM ToN">Reviewer for journals such as IEEE TDSC, ACM Computing Surveys and IEEE/ACM ToN</li>
     </ul>
-    <div class="oculto notas-texto">Anéis de pessoas se formam em volta do pódio: comitês de programa, de artefatos e de competições, de 2020 a 2026.</div>
+    <div class="oculto notas-texto" data-en="Rings of people form around the podium: program, artifact and competition committees, from 2020 to 2026." data-pt="Anéis de pessoas se formam em volta do pódio: comitês de programa, de artefatos e de competições, de 2020 a 2026." data-es="Anillos de personas se forman alrededor del podio: comités de programa, de artefactos y de competiciones, de 2020 a 2026.">Rings of people form around the podium: program, artifact and competition committees, from 2020 to 2026.</div>
   </section>
 
   <!-- 12. FORMAÇÃO E EXTENSÃO -->
   <section class="slide" data-cena="formacao" aria-labelledby="t12">
-    <p class="rot r" style="--i:0">FORMAÇÃO E EXTENSÃO</p>
+    <p class="rot r" style="--i:0" data-en="EDUCATION AND OUTREACH" data-pt="FORMAÇÃO E EXTENSÃO" data-es="FORMACIÓN Y EXTENSIÓN">EDUCATION AND OUTREACH</p>
     <h2 class="manchete" id="t12">
-      <span class="linha-revela" style="--i:1"><span>Formando a</span></span>
-      <span class="linha-revela" style="--i:2"><span><span class="destaque">próxima geração.</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Training the" data-pt="Formando a" data-es="Formando a la">Training the</span></span>
+      <span class="linha-revela" style="--i:2"><span class="destaque" data-en="next generation." data-pt="próxima geração." data-es="próxima generación.">next generation.</span></span>
     </h2>
     <dl class="numeros r" style="--i:4">
-      <div><dt><span data-contar="50" data-atraso="0.9">50</span>+</dt><dd>estudantes no UniHacker.Club</dd></div>
-      <div><dt><span data-contar="6" data-atraso="1">6</span></dt><dd>projetos de extensão e inovação, 2026–2029</dd></div>
+      <div><dt><span data-contar="50" data-atraso="0.9">50</span>+</dt><dd data-en="students in UniHacker.Club" data-pt="estudantes no UniHacker.Club" data-es="estudiantes en UniHacker.Club">students in UniHacker.Club</dd></div>
+      <div><dt><span data-contar="6" data-atraso="1">6</span></dt><dd data-en="outreach and innovation projects, 2026–2029" data-pt="projetos de extensão e inovação, 2026–2029" data-es="proyectos de extensión e innovación, 2026–2029">outreach and innovation projects, 2026–2029</dd></div>
     </dl>
-    <p class="texto r" style="--i:6">Pampa CTF, Pampa IA, IA na Sociedade, Codefolio e Pint of Science Alegrete.</p>
-    <div class="oculto notas-texto">Cinquenta estudantes avançam até a bandeira do CTF. O Pampa CTF é uma plataforma gratuita e gamificada de aprendizagem em cibersegurança, com competições abertas.</div>
+    <p class="texto r" style="--i:6" data-en="Pampa CTF, Pampa IA, AI in Society, Codefolio and Pint of Science Alegrete." data-pt="Pampa CTF, Pampa IA, IA na Sociedade, Codefolio e Pint of Science Alegrete." data-es="Pampa CTF, Pampa IA, IA en la Sociedad, Codefolio y Pint of Science Alegrete.">Pampa CTF, Pampa IA, AI in Society, Codefolio and Pint of Science Alegrete.</p>
+    <div class="oculto notas-texto" data-en="Fifty students march toward the CTF flag. Pampa CTF is a free, gamified cybersecurity learning platform with open competitions." data-pt="Cinquenta estudantes avançam até a bandeira do CTF. O Pampa CTF é uma plataforma gratuita e gamificada de aprendizagem em cibersegurança, com competições abertas." data-es="Cincuenta estudiantes avanzan hasta la bandera del CTF. Pampa CTF es una plataforma gratuita y gamificada de aprendizaje en ciberseguridad, con competiciones abiertas.">Fifty students march toward the CTF flag. Pampa CTF is a free, gamified cybersecurity learning platform with open competitions.</div>
   </section>
 
   <!-- 13. ENCERRAMENTO -->
   <section class="slide" data-cena="fim" aria-labelledby="t13">
-    <p class="rot r" style="--i:0">OBRIGADO</p>
+    <p class="rot r" style="--i:0" data-en="THANK YOU" data-pt="OBRIGADO" data-es="GRACIAS">THANK YOU</p>
     <h2 class="manchete" id="t13">
-      <span class="linha-revela" style="--i:1"><span>Vamos construir</span></span>
-      <span class="linha-revela" style="--i:2"><span><span class="destaque">juntos?</span></span></span>
+      <span class="linha-revela" style="--i:1"><span data-en="Shall we build" data-pt="Vamos construir" data-es="¿Construimos">Shall we build</span></span>
+      <span class="linha-revela" style="--i:2"><span class="destaque" data-en="together?" data-pt="juntos?" data-es="juntos?">together?</span></span>
     </h2>
     <div class="contato r" style="--i:4">
-      <img src="img/qr-site.svg" width="290" height="290" alt="QR Code para diegokreutz.github.io">
-      <p>diegokreutz.github.io<small>SITE PESSOAL</small><br>diegokreutz@unipampa.edu.br<small>E-MAIL</small></p>
+      <img src="img/qr-site.svg" width="290" height="290" alt="QR code for diegokreutz.github.io" data-alt-en="QR code for diegokreutz.github.io" data-alt-pt="QR Code para diegokreutz.github.io" data-alt-es="Código QR para diegokreutz.github.io">
+      <p>diegokreutz.github.io<small data-en="PERSONAL WEBSITE" data-pt="SITE PESSOAL" data-es="SITIO PERSONAL">PERSONAL WEBSITE</small><br>diegokreutz@unipampa.edu.br<small data-en="EMAIL" data-pt="E-MAIL" data-es="CORREO">EMAIL</small></p>
     </div>
-    <p class="fonte r" style="--i:6"><a href="https://scholar.google.com/citations?user=JcL8biEAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://dblp.org/pid/72/10127.html" target="_blank" rel="noopener">DBLP</a> · <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kreutz,+D" target="_blank" rel="noopener">arXiv</a> · <a href="https://orcid.org/0000-0003-0830-0238" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/diegokreutz/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://diegokreutz.github.io/" target="_blank" rel="noopener">Site</a></p>
-    <div class="oculto notas-texto">Encerramento. A rede volta, agora com todos os nós acesos. Convide para parcerias e deixe o QR Code na tela durante as perguntas.</div>
+    <p class="fonte r" style="--i:6"><a href="https://scholar.google.com/citations?user=JcL8biEAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://dblp.org/pid/72/10127.html" target="_blank" rel="noopener">DBLP</a> · <a href="https://arxiv.org/search/cs?searchtype=author&amp;query=Kreutz,+D" target="_blank" rel="noopener">arXiv</a> · <a href="https://orcid.org/0000-0003-0830-0238" target="_blank" rel="noopener">ORCID</a> · <a href="https://www.linkedin.com/in/diegokreutz/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://diegokreutz.github.io/" target="_blank" rel="noopener" data-en="Website" data-pt="Site" data-es="Sitio">Website</a></p>
+    <div class="oculto notas-texto" data-en="Closing. The network returns, now with every node lit. Invite partnerships and leave the QR code on screen during questions." data-pt="Encerramento. A rede volta, agora com todos os nós acesos. Convide para parcerias e deixe o QR Code na tela durante as perguntas." data-es="Cierre. La red vuelve, ahora con todos los nodos encendidos. Invite a colaborar y deje el código QR en pantalla durante las preguntas.">Closing. The network returns, now with every node lit. Invite partnerships and leave the QR code on screen during questions.</div>
   </section>
 
 </main>
@@ -228,36 +229,43 @@
 <p class="marca" id="marca">Diego Kreutz · UNIPAMPA</p>
 <p class="numero" id="numero" aria-live="polite">01</p>
 
-<nav class="controles" id="controles" aria-label="Navegação dos slides">
-  <button type="button" data-acao="inicio" aria-label="Primeiro slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="m18 6-7 6 7 6"/></svg></button>
-  <button type="button" data-acao="anterior" aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-  <button type="button" data-acao="proximo" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-  <button type="button" data-acao="fim" aria-label="Último slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14"/><path d="m6 6 7 6-7 6"/></svg></button>
-  <button type="button" data-acao="telaCheia" aria-label="Tela cheia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
+<nav class="controles" id="controles" aria-label="Slide navigation" data-aria-en="Slide navigation" data-aria-pt="Navegação dos slides" data-aria-es="Navegación de las diapositivas">
+  <button type="button" data-acao="inicio" aria-label="First slide" data-aria-en="First slide" data-aria-pt="Primeiro slide" data-aria-es="Primera diapositiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14"/><path d="m18 6-7 6 7 6"/></svg></button>
+  <button type="button" data-acao="anterior" aria-label="Previous slide" data-aria-en="Previous slide" data-aria-pt="Slide anterior" data-aria-es="Diapositiva anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button type="button" data-acao="proximo" aria-label="Next slide" data-aria-en="Next slide" data-aria-pt="Próximo slide" data-aria-es="Diapositiva siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button type="button" data-acao="fim" aria-label="Last slide" data-aria-en="Last slide" data-aria-pt="Último slide" data-aria-es="Última diapositiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14"/><path d="m6 6 7 6-7 6"/></svg></button>
+  <button type="button" data-acao="telaCheia" aria-label="Full screen" data-aria-en="Full screen" data-aria-pt="Tela cheia" data-aria-es="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></button>
 </nav>
 
-<aside class="notas" id="notas" aria-label="Notas do apresentador">
+<div class="idiomas" id="idiomas" role="group" aria-label="Language / Idioma">
+  <button type="button" data-idioma="en" aria-pressed="true">EN</button>
+  <button type="button" data-idioma="pt" aria-pressed="false">PT</button>
+  <button type="button" data-idioma="es" aria-pressed="false">ES</button>
+</div>
+
+<aside class="notas" id="notas" aria-label="Speaker notes" data-aria-en="Speaker notes" data-aria-pt="Notas do apresentador" data-aria-es="Notas del presentador">
   <p class="notas__meta" id="notas-meta">1/13 · 00:00</p>
   <p class="notas__fala" id="notas-fala"></p>
 </aside>
 
-<aside class="ajuda" id="ajuda" aria-label="Atalhos de teclado">
-  <h2>Atalhos</h2>
+<aside class="ajuda" id="ajuda" aria-label="Keyboard shortcuts" data-aria-en="Keyboard shortcuts" data-aria-pt="Atalhos de teclado" data-aria-es="Atajos de teclado">
+  <h2 data-en="Shortcuts" data-pt="Atalhos" data-es="Atajos">Shortcuts</h2>
   <dl>
-    <dt>→ espaço clique</dt><dd>avançar</dd>
-    <dt>← botão direito</dt><dd>voltar</dd>
-    <dt>número + Enter</dt><dd>ir ao slide</dd>
-    <dt>N</dt><dd>notas do apresentador</dd>
-    <dt>F</dt><dd>tela cheia</dd>
-    <dt>B</dt><dd>tela preta</dd>
-    <dt>?</dt><dd>esta ajuda</dd>
+    <dt data-en="→ space click" data-pt="→ espaço clique" data-es="→ espacio clic">→ space click</dt><dd data-en="next" data-pt="avançar" data-es="avanzar">next</dd>
+    <dt data-en="← right click" data-pt="← botão direito" data-es="← botón derecho">← right click</dt><dd data-en="back" data-pt="voltar" data-es="retroceder">back</dd>
+    <dt data-en="number + Enter" data-pt="número + Enter" data-es="número + Enter">number + Enter</dt><dd data-en="go to slide" data-pt="ir ao slide" data-es="ir a la diapositiva">go to slide</dd>
+    <dt>N</dt><dd data-en="speaker notes" data-pt="notas do apresentador" data-es="notas del presentador">speaker notes</dd>
+    <dt>F</dt><dd data-en="full screen" data-pt="tela cheia" data-es="pantalla completa">full screen</dd>
+    <dt>B</dt><dd data-en="black screen" data-pt="tela preta" data-es="pantalla negra">black screen</dd>
+    <dt>L</dt><dd data-en="language: EN, PT, ES" data-pt="idioma: EN, PT, ES" data-es="idioma: EN, PT, ES">language: EN, PT, ES</dd>
+    <dt>?</dt><dd data-en="this help" data-pt="esta ajuda" data-es="esta ayuda">this help</dd>
   </dl>
 </aside>
 
-<p class="girar" aria-hidden="true">Gire o celular para ver a apresentação em tela cheia.</p>
+<p class="girar" aria-hidden="true" data-en="Turn your phone sideways to see the presentation in full screen." data-pt="Gire o celular para ver a apresentação em tela cheia." data-es="Gire el teléfono para ver la presentación en pantalla completa.">Turn your phone sideways to see the presentation in full screen.</p>
 
 <div class="cortina" id="cortina"></div>
-<div class="carregando" id="carregando">CARREGANDO</div>
+<div class="carregando" id="carregando" data-en="LOADING" data-pt="CARREGANDO" data-es="CARGANDO">LOADING</div>
 
 </body>
 </html>

@@ -1,7 +1,11 @@
-/* Palco da apresentação: escala, navegação, notas do apresentador e contadores. */
+/* Palco da apresentação: escala, navegação, idioma, notas do apresentador e contadores. */
 {
   const LARG = 1920;
   const ALT = 1080;
+  /* Mesma chave das outras páginas do site: o idioma escolhido lá vale aqui. */
+  const CHAVE_IDIOMA = "dk-lang";
+  const IDIOMAS = ["en", "pt", "es"];
+  const LINGUAS = { en: "en", pt: "pt-BR", es: "es" };
   const $ = (id) => document.getElementById(id);
   const palco = $("palco");
   const slides = [...palco.querySelectorAll(".slide")];
@@ -17,11 +21,13 @@
     ajuda: $("ajuda"),
     cortina: $("cortina"),
     controles: $("controles"),
+    idiomas: $("idiomas"),
     carregando: $("carregando"),
   };
   const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const formatos = new Map();
-  const estado = { atual: -1, digitado: "", inicio: 0, ocioso: 0 };
+  const contados = new WeakSet();
+  const estado = { atual: -1, digitado: "", inicio: 0, ocioso: 0, idioma: "en" };
 
   /* ---------- escala do palco lógico ---------- */
 
@@ -42,31 +48,46 @@
 
   /* ---------- contadores ---------- */
 
+  /* O formato segue o idioma: 52,895 e 1.34 em inglês; 52.895 e 1,34 em português e espanhol. */
   const formato = (dec) => {
-    if (!formatos.has(dec)) {
-      formatos.set(dec, new Intl.NumberFormat("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+    const chave = `${estado.idioma}:${dec}`;
+    if (!formatos.has(chave)) {
+      formatos.set(chave, new Intl.NumberFormat(LINGUAS[estado.idioma], { minimumFractionDigits: dec, maximumFractionDigits: dec }));
     }
-    return formatos.get(dec);
+    return formatos.get(chave);
   };
 
   const contar = (alvoEl) => {
     const alvo = Number(alvoEl.dataset.contar);
-    const fmt = formato(Number(alvoEl.dataset.dec || 0));
+    const dec = Number(alvoEl.dataset.dec || 0);
     const atraso = Number(alvoEl.dataset.atraso || 0) * 1000;
     const dur = Number(alvoEl.dataset.dur || 2) * 1000;
+    contados.delete(alvoEl);
     if (reduzido) {
-      alvoEl.textContent = fmt.format(alvo);
+      alvoEl.textContent = formato(dec).format(alvo);
+      contados.add(alvoEl);
       return;
     }
     const t0 = performance.now();
     const passo = (agora) => {
       if (!alvoEl.closest(".ativo")) return;
       const k = Math.min(Math.max((agora - t0 - atraso) / dur, 0), 1);
-      alvoEl.textContent = fmt.format(alvo * (1 - (1 - k) ** 4));
+      alvoEl.textContent = formato(dec).format(alvo * (1 - (1 - k) ** 4));
       if (k < 1) requestAnimationFrame(passo);
+      else contados.add(alvoEl);
     };
-    alvoEl.textContent = fmt.format(0);
+    alvoEl.textContent = formato(dec).format(0);
     requestAnimationFrame(passo);
+  };
+
+  /* Depois de trocar o idioma, reescreve no formato novo os números que já terminaram de contar;
+     os que ainda contam pegam o formato novo no quadro seguinte. */
+  const reformatar = () => {
+    palco.querySelectorAll("[data-contar]").forEach((alvoEl) => {
+      if (contados.has(alvoEl)) {
+        alvoEl.textContent = formato(Number(alvoEl.dataset.dec || 0)).format(Number(alvoEl.dataset.contar));
+      }
+    });
   };
 
   /* ---------- navegação ---------- */
@@ -86,6 +107,11 @@
     botao("anterior").disabled = noInicio;
     botao("proximo").disabled = noFim;
     botao("fim").disabled = noFim;
+  };
+
+  const mostrarNota = () => {
+    const nota = estado.atual >= 0 ? slides[estado.atual].querySelector(".notas-texto") : null;
+    el.notasFala.textContent = nota ? nota.textContent.trim() : "";
   };
 
   const ativar = (slide) => {
@@ -111,8 +137,7 @@
     el.progresso.style.transform = `scaleX(${(novo + 1) / slides.length})`;
     atualizarControles();
     history.replaceState(null, "", `#${novo + 1}`);
-    const nota = slide.querySelector(".notas-texto");
-    el.notasFala.textContent = nota ? nota.textContent.trim() : "";
+    mostrarNota();
     atualizarMeta();
     document.dispatchEvent(new CustomEvent("dk:slide", { detail: { indice: novo, cena: slide.dataset.cena } }));
   };
@@ -129,6 +154,58 @@
       document.documentElement.requestFullscreen().catch(() => {});
     }
   };
+
+  /* ---------- idioma ---------- */
+
+  const lerIdiomaSalvo = () => {
+    try {
+      return localStorage.getItem(CHAVE_IDIOMA);
+    } catch {
+      return null;
+    }
+  };
+
+  /* ?lang=pt no endereço vence a escolha salva; sem nenhum dos dois, inglês. */
+  const idiomaInicial = () => {
+    const pedido = new URLSearchParams(location.search).get("lang");
+    if (IDIOMAS.includes(pedido)) return pedido;
+    const salvo = lerIdiomaSalvo();
+    return IDIOMAS.includes(salvo) ? salvo : "en";
+  };
+
+  const traduzir = (idioma) => {
+    document.querySelectorAll(`[data-${idioma}]`).forEach((no) => {
+      no.textContent = no.getAttribute(`data-${idioma}`);
+    });
+    document.querySelectorAll(`[data-aria-${idioma}]`).forEach((no) => {
+      no.setAttribute("aria-label", no.getAttribute(`data-aria-${idioma}`));
+    });
+    document.querySelectorAll(`[data-alt-${idioma}]`).forEach((no) => {
+      no.setAttribute("alt", no.getAttribute(`data-alt-${idioma}`));
+    });
+  };
+
+  const aplicarIdioma = (pedido) => {
+    const idioma = IDIOMAS.includes(pedido) ? pedido : "en";
+    estado.idioma = idioma;
+    document.documentElement.lang = LINGUAS[idioma];
+    traduzir(idioma);
+    el.idiomas.querySelectorAll("button[data-idioma]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.idioma === idioma));
+    });
+    try {
+      localStorage.setItem(CHAVE_IDIOMA, idioma);
+    } catch {
+      // Armazenamento bloqueado (janela privada): a troca vale só nesta visita.
+    }
+    mostrarNota();
+    reformatar();
+    document.dispatchEvent(new CustomEvent("dk:idioma", { detail: { idioma } }));
+  };
+
+  const proximoIdioma = () => aplicarIdioma(IDIOMAS[(IDIOMAS.indexOf(estado.idioma) + 1) % IDIOMAS.length]);
+
+  /* ---------- teclado, clique e toque ---------- */
 
   const ACOES_BOTAO = {
     inicio: () => irPara(0),
@@ -151,6 +228,7 @@
     n: () => el.notas.classList.toggle("aberta"),
     f: telaCheia,
     b: () => el.cortina.classList.toggle("fechada"),
+    l: proximoIdioma,
     "?": () => el.ajuda.classList.toggle("aberta"),
   };
 
@@ -184,6 +262,13 @@
     b.blur();
   };
 
+  const escolherIdioma = (ev) => {
+    const b = ev.target.closest("button[data-idioma]");
+    if (!b) return;
+    aplicarIdioma(b.dataset.idioma);
+    b.blur();
+  };
+
   const toque = () => {
     let x0 = null;
     window.addEventListener("touchstart", (ev) => {
@@ -210,6 +295,7 @@
     window.addEventListener("keydown", tecla);
     window.addEventListener("click", clique);
     el.controles.addEventListener("click", botao);
+    el.idiomas.addEventListener("click", escolherIdioma);
     document.addEventListener("fullscreenchange", () => {
       const b = el.controles.querySelector('[data-acao="telaCheia"]');
       b.setAttribute("aria-pressed", String(Boolean(document.fullscreenElement)));
@@ -225,6 +311,7 @@
   };
 
   const iniciar = async () => {
+    aplicarIdioma(idiomaInicial());
     slides.forEach((s) => {
       s.inert = true;
     });

@@ -177,8 +177,10 @@
       return s;
     };
 
-    /* Rótulo em 3D: texto em JetBrains Mono sobre fundo branco, sempre de frente para a câmera. */
-    const rotulo = (texto, cor = "#00153c", altura = 0.8) => {
+    /* Rótulo em 3D: texto em JetBrains Mono sobre fundo branco, sempre de frente para a câmera.
+       O texto pode ter uma versão por idioma ({ en, pt, es }); a troca de idioma redesenha a textura. */
+    const traduziveis = [];
+    const texturaRotulo = (texto, cor) => {
       const c = document.createElement("canvas");
       const x = c.getContext("2d");
       const fonte = '700 60px "JetBrains Mono", monospace';
@@ -197,11 +199,28 @@
       const tex = new T.CanvasTexture(c);
       tex.colorSpace = T.SRGBColorSpace;
       tex.anisotropy = 8;
-      const s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false }));
-      s.scale.set((altura * w) / 100, altura, 1);
+      return tex;
+    };
+
+    const desenharRotulo = (r) => {
+      const idioma = document.documentElement.lang.slice(0, 2);
+      const texto = typeof r.textos === "string" ? r.textos : r.textos[idioma] || r.textos.en;
+      const tex = texturaRotulo(texto, r.cor);
+      if (r.s.material.map) r.s.material.map.dispose();
+      r.s.material.map = tex;
+      r.s.scale.set((r.altura * tex.image.width) / 100, r.altura, 1);
+    };
+
+    const rotulo = (textos, cor = "#00153c", altura = 0.8) => {
+      const s = new T.Sprite(new T.SpriteMaterial({ transparent: true, depthWrite: false, fog: false }));
       s.renderOrder = 10;
+      const r = { s, textos, cor, altura };
+      desenharRotulo(r);
+      if (typeof textos !== "string") traduziveis.push(r);
       return s;
     };
+
+    const redesenharRotulos = () => traduziveis.forEach(desenharRotulo);
 
     const figura = (n) => ({
       corpo: multiplas(new T.CapsuleGeometry(0.26, 0.55, 6, 14), plastico(0xffffff), n),
@@ -216,7 +235,7 @@
     const ctx = {
       T, MAT, COR, v3, malha, multiplas, colocar, pintar, halo, rotulo, plastico, figura, colocarFigura, tmpObj, tmpCor,
     };
-    return { renderer, mundo, camera, sol, ctx };
+    return { renderer, mundo, camera, sol, ctx, redesenharRotulos };
   };
 
   /* ================= as maquetes ================= */
@@ -306,7 +325,7 @@
     const { T: Th, v3, COR: C } = ctx;
     const xs = [[-5.4, 1.8], [-1.8, -0.8], [1.8, 1.4], [5.4, -1.1]];
     const hs = [2.2, 3.4, 4.6, 6.1];
-    const nomes = ["LUXEMBURGO", "MONASH", "UNIPAMPA", "CESeg/SBC"];
+    const nomes = [{ en: "LUXEMBOURG", pt: "LUXEMBURGO", es: "LUXEMBURGO" }, "MONASH", "UNIPAMPA", "CESeg/SBC"];
     const base = ctx.malha(new Th.BoxGeometry(15, 0.24, 7.5), ctx.MAT.base);
     base.position.y = 0.12;
     g.add(base);
@@ -403,7 +422,7 @@
       faixa.position.set(x, 1.3, 0);
       plano.add(c, faixa);
     });
-    const rotCtrl = ctx.rotulo("CONTROLADOR", "#1240c8", 0.62);
+    const rotCtrl = ctx.rotulo({ en: "CONTROLLER", pt: "CONTROLADOR", es: "CONTROLADOR" }, "#1240c8", 0.62);
     rotCtrl.position.set(0, 2.75, 0);
     plano.add(rotCtrl);
     g.add(plano);
@@ -460,9 +479,9 @@
     });
     const ico = ctx.malha(new Th.IcosahedronGeometry(0.85, 0), new Th.MeshPhysicalMaterial({ color: C.verde, roughness: 0.3, clearcoat: 0.6, flatShading: true }));
     return [
-      { obj: ctx.malha(new Th.TorusKnotGeometry(0.62, 0.2, 160, 18), ctx.plastico(C.azul)), nome: "IA", cor: "#1240c8" },
+      { obj: ctx.malha(new Th.TorusKnotGeometry(0.62, 0.2, 160, 18), ctx.plastico(C.azul)), nome: { en: "AI", pt: "IA", es: "IA" }, cor: "#1240c8" },
       { obj: ctx.malha(new Th.OctahedronGeometry(0.9), ctx.plastico(C.vermelho)), nome: "MALWARE", cor: "#b3241f" },
-      { obj: ico, nome: "REPRODUTIBILIDADE", cor: "#00754a" },
+      { obj: ico, nome: { en: "REPRODUCIBILITY", pt: "REPRODUTIBILIDADE", es: "REPRODUCIBILIDAD" }, cor: "#00754a" },
       { obj: cadeia, nome: "BLOCKCHAIN", cor: "#a86400" },
     ];
   };
@@ -698,7 +717,11 @@
     const base = ctx.malha(new Th.BoxGeometry(15, 0.2, 3.6), ctx.MAT.base);
     base.position.y = 0.1;
     g.add(base);
-    const rotulos = [[4, "R$ 3,5 mi", "#1240c8"], [3, "R$ 600 mil", "#a86400"]].map(([s, txt, cor]) => {
+    const valoresRotulo = [
+      [4, { en: "R$ 3.5M", pt: "R$ 3,5 mi", es: "R$ 3,5 M" }, "#1240c8"],
+      [3, { en: "R$ 600K", pt: "R$ 600 mil", es: "R$ 600 mil" }, "#a86400"],
+    ];
+    const rotulos = valoresRotulo.map(([s, txt, cor]) => {
       const r = ctx.rotulo(txt, cor, 0.66);
       r.position.set((s - 3.5) * 1.75, 0.3 + pilhas[s] * 0.18 + 1, 0);
       g.add(r);
@@ -928,6 +951,7 @@
     }
     await new Promise((r) => setTimeout(r, 0));
     const base = montarMundo();
+    document.addEventListener("dk:idioma", base.redesenharRotulos);
     const cenas = new Map();
     const hash = Number(location.hash.slice(1)) - 1;
     const secoes = document.querySelectorAll(".slide");
